@@ -1,0 +1,16 @@
+/**
+ * Fake backend used by src/api/mock.ts when a route is mocked.
+ * Keys are "METHOD /path" (":param" segments allowed). A handler returns the JSON
+ * body, or throws ApiError to simulate a failure. State lives in memory only,
+ * so it resets on page reload.
+ *
+ * To add a domain: create <name>.mocks.ts exporting a MockRoutes map, then spread it below.
+ */
+import { authMocks } from './auth.mocks'
+import type { MockRoutes } from './helpers'
+
+export type { MockContext, MockHandler, MockRoutes } from './helpers'
+
+export const mockRoutes: MockRoutes = {
+  ...authMocks,
+}
