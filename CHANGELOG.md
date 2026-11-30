@@ -1,3 +1,16 @@
+# [1.1.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.0.0...v1.1.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* routes ([f93840b](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/f93840b765b9564d277edb9da877041ff0f99b04))
+
+
+### Features
+
+* added a default vue ([c4248e9](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/c4248e98f1901a10af06b5a6e31a0507b69ee838))
+* api + mocks ([e7d49e2](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/e7d49e261b68a8b13d48a4971f4f96e53eb5e8f6))
+
 # 1.0.0 (2026-11-17)
 
 
