@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-// import { resolveAuthRoute } from '@/hooks/useAuth'
 import { ROUTES } from '@/types/routes'
 
 const router = createRouter({
