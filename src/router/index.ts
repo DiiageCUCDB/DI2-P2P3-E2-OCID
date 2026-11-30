@@ -67,7 +67,7 @@ const router = createRouter({
     //   props: { kind: 'help' },
     //   meta: { title: 'Help' },
     // },
-    // { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },
+    { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },
   ],
 })
 
