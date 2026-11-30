@@ -1,0 +1,70 @@
+$radius: 12px;
+
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: #f5f6f8;
+  color: #1f2430;
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  width: min(420px, 100%);
+  padding: 2rem;
+  border-radius: $radius;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+}
+
+.title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: #6b7280;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eceef2;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e5e7eb;
+  font-size: 0.8rem;
+
+  &.on {
+    background: #d1fae5;
+    color: #065f46;
+  }
+}
+
+.button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: $radius;
+  background: #3b5bdb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #2f4ac0;
+  }
+}
