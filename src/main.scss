@@ -1,0 +1,40 @@
+:root {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --color-brand: #0078d4;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: #f9fafb;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #bae6fd;
+  color: #0c4a6e;
+}
+
+// Referenced by the spinners (`animation: spin ...`) of the component styles.
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,18 @@
+import type { Page } from '@/types'
+
+export const ROLES: unknown[] = [
+  { name: 'Administrator', desc: 'Full access: users, applications and settings.' },
+  { name: 'Developer', desc: 'Manage applications, API keys and logs.' },
+  { name: 'Viewer', desc: 'Read-only access.' },
+]
+
+export const DEFAULT_ROLES: unknown[] = ['Developer']
+
+export const AVATAR_COLORS = ['sky', 'violet', 'amber', 'rose', 'emerald']
+
+export const PAGE_TITLES: Record<Page, [string, string]> = {
+  dashboard: ['Dashboard', 'Overview of your workspace.'],
+  users: ['Users', 'Manage access and roles for your team.'],
+  applications: ['Client applications', 'Control integrations and their permissions.'],
+  logs: ['Logs & monitoring', 'Review recent events across your organization.'],
+}
