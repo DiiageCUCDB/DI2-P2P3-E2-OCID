@@ -1,0 +1,44 @@
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-logo__icon-box {
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.app-logo__icon-box--light {
+  background-color: #fff;
+}
+
+.app-logo__icon-box--dark {
+  background-color: #0078d4;
+}
+
+.app-logo__icon--light {
+  color: #0078d4;
+}
+
+.app-logo__icon--dark {
+  color: #fff;
+}
+
+.app-logo__text {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-logo__text--light {
+  color: #fff;
+}
+
+.app-logo__text--dark {
+  color: #111827;
+}

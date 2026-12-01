@@ -1,3 +1,6 @@
+@use './styles/reset';
+
+// Design tokens used by the stylesheets.
 :root {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono:
@@ -6,6 +9,7 @@
   --color-brand: #0078d4;
 }
 
+// Global element styles.
 html {
   font-family: var(--font-sans);
   background: #f9fafb;
