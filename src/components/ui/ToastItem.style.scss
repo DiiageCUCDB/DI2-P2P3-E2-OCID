@@ -1,0 +1,76 @@
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border-style: solid;
+  border-width: 1px;
+  background-color: #fff;
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  color: #111827;
+  box-shadow:
+    0 10px 15px -3px #0000001a,
+    0 4px 6px -4px #0000001a;
+}
+
+.toast-item__icon {
+  display: grid;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.5rem;
+}
+
+.toast-item__text {
+  min-width: 0;
+  flex: 1;
+  align-self: center;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.toast-item__icon-button {
+  border-radius: 0.375rem;
+  padding: 0.25rem;
+  color: #90a1b9;
+  &:hover {
+    background-color: #f1f5f9;
+    color: #314158;
+  }
+  &:focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-color: #0078d4;
+  }
+}
+
+.toast-item--success {
+  border-color: #22c55e4d;
+}
+
+.toast-item__icon--success {
+  background-color: #f0fdf4;
+  color: #22c55e;
+}
+
+.toast-item--error {
+  border-color: #dc26264d;
+}
+
+.toast-item__icon--error {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.toast-item--info {
+  border-color: #0078d44d;
+}
+
+.toast-item__icon--info {
+  background-color: #f0f9ff;
+  color: #0078d4;
+}

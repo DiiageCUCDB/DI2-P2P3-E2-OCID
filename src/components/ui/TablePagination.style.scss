@@ -1,0 +1,81 @@
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-color: #f1f5f9;
+  padding-inline: 1.25rem;
+  padding-block: 1rem;
+}
+
+.table-pagination__hint {
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  color: #90a1b9;
+}
+
+.table-pagination__row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.table-pagination__icon-button {
+  border-radius: 0.375rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #e2e8f0;
+  padding: 0.375rem;
+  color: #90a1b9;
+}
+
+.table-pagination__primary-button {
+  display: grid;
+  height: 1.75rem;
+  width: 1.75rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  background-color: #0078d4;
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  font-weight: 700;
+  color: #fff;
+}
+
+.table-pagination__button {
+  display: grid;
+  height: 1.75rem;
+  width: 1.75rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  color: #62748e;
+  &:hover {
+    background-color: #f1f5f9;
+  }
+}
+
+.table-pagination__button-2 {
+  display: grid;
+  height: 1.75rem;
+  width: 1.75rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  color: #62748e;
+  &:hover {
+    background-color: #f1f5f9;
+  }
+}
+
+.table-pagination__icon-button-2 {
+  border-radius: 0.375rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #e2e8f0;
+  padding: 0.375rem;
+  color: #62748e;
+}
