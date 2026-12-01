@@ -10,6 +10,12 @@ const router = createRouter({
       component: () => import('@/views/test.vue'),
       meta: { title: 'Sign in' },
     },
+    {
+      path: ROUTES.roles,
+      name: 'roles',
+      component: () => import('@/views/roles-view.vue'),
+      meta: { title: 'Roles' },
+    },
     { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },
   ],
 })
