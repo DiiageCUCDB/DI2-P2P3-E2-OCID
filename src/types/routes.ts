@@ -1,8 +1,7 @@
-import type { AuthScreen } from '@/types'
+import type { AuthScreen, Page } from '@/types'
 
 // Each auth screen is a URL route. The callback matches OIDC_REDIRECT_URI (/auth/callback).
-export const ROUTES: Record<AuthScreen | 'home', string> = {
-  home: '/',
+export const ROUTES: Record<AuthScreen | Page, string> = {
   signin: '/signin',
   register: '/register',
   setup2fa: '/setup-2fa',
@@ -12,4 +11,8 @@ export const ROUTES: Record<AuthScreen | 'home', string> = {
   terms: '/terms',
   privacy: '/privacy',
   help: '/help',
+  dashboard: '/dashboard',
+  users: '/users',
+  applications: '/applications',
+  logs: '/logs',
 }
