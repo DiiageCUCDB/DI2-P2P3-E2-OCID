@@ -51,6 +51,31 @@ const router = createRouter({
           component: () => import('@/views/role/RoleFormView.vue'),
           meta: { title: 'Edit role', page: 'roles' },
         },
+        {
+          path: ROUTES.applications,
+          name: 'applications',
+          component: () => import('@/views/application/ApplicationsView.vue'),
+          meta: { title: 'Applications', page: 'applications' },
+        },
+        // Declared before `:id` so that "create" is never read as an application id.
+        {
+          path: `${ROUTES.applications}/create`,
+          name: 'application-create',
+          component: () => import('@/views/application/ApplicationFormView.vue'),
+          meta: { title: 'New application', page: 'applications' },
+        },
+        {
+          path: `${ROUTES.applications}/:id`,
+          name: 'application-detail',
+          component: () => import('@/views/application/ApplicationDetailView.vue'),
+          meta: { title: 'Application', page: 'applications' },
+        },
+        {
+          path: `${ROUTES.applications}/:id/edit`,
+          name: 'application-edit',
+          component: () => import('@/views/application/ApplicationFormView.vue'),
+          meta: { title: 'Edit application', page: 'applications' },
+        },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },

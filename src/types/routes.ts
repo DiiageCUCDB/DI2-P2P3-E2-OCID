@@ -18,6 +18,14 @@ export const ROUTES: Record<AuthScreen | Page, string> = {
   help: '/help',
 }
 
+/** URLs of the application pages (`/applications`, `/applications/create`, `/applications/:id`, `.../edit`). */
+export const APPLICATION_ROUTES = {
+  list: ROUTES.applications,
+  create: `${ROUTES.applications}/create`,
+  detail: (id: string) => `${ROUTES.applications}/${encodeURIComponent(id)}`,
+  edit: (id: string) => `${ROUTES.applications}/${encodeURIComponent(id)}/edit`,
+}
+
 /** URLs of the role pages (`/roles`, `/roles/create`, `/roles/:id`, `/roles/:id/edit`). */
 export const ROLE_ROUTES = {
   list: ROUTES.roles,

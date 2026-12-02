@@ -1,0 +1,186 @@
+.application-form {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.application-form__card {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #e2e8f0;
+  background-color: #fff;
+}
+
+.application-form__card--empty {
+  display: flex;
+  max-width: 48rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+}
+
+.application-form__empty-text {
+  font-size: 0.875rem;
+  color: #62748e;
+}
+
+.application-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.application-form__header {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: #e2e8f0;
+  background-color: #f8fafc;
+  padding: 0.75rem 1.25rem;
+}
+
+.application-form__heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #62748e;
+}
+
+.application-form__picker {
+  padding: 1.25rem;
+}
+
+.application-form__note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #62748e;
+}
+
+.application-form__note-icon {
+  flex-shrink: 0;
+  color: #90a1b9;
+}
+
+.application-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.application-form__button {
+  display: inline-flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #e2e8f0;
+  background-color: #fff;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  color: #314158;
+  &:hover {
+    background-color: #f8fafc;
+  }
+}
+
+.application-form__button--primary {
+  border-color: #0078d4;
+  background-color: #0078d4;
+  font-weight: 700;
+  color: #fff;
+  &:hover {
+    background-color: #006cbe;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.application-form__spinner {
+  animation: spin 1s linear infinite;
+}
+
+.application-form__retry {
+  flex-shrink: 0;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.application-form__group {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.application-form__legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #314158;
+}
+
+.application-form__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.application-form__choice {
+  display: flex;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #e2e8f0;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  &:has(input:checked) {
+    border-color: #0078d4;
+    background-color: #f0f9ff;
+  }
+}
+
+.application-form__choice-input {
+  margin-top: 0.1875rem;
+  accent-color: #0078d4;
+}
+
+.application-form__choice-title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1d293d;
+}
+
+.application-form__choice-text {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: #62748e;
+}
+
+.application-form__readonly {
+  font-size: 0.875rem;
+  color: #45556c;
+}
+
+.application-form__hint {
+  margin-top: -0.75rem;
+  font-size: 0.8125rem;
+  color: #62748e;
+}

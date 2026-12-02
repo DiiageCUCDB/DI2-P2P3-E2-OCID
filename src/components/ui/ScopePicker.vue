@@ -3,7 +3,15 @@ import { Plus, Search, X } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import type { ScopeOption } from '@/types'
 
-const props = defineProps<{ options: readonly ScopeOption[]; disabled?: boolean }>()
+const props = withDefaults(
+  defineProps<{
+    options: readonly ScopeOption[]
+    disabled?: boolean
+    /** Hint shown while nothing is selected. */
+    emptyText?: string
+  }>(),
+  { disabled: false, emptyText: 'Use “Add scopes” to grant permissions to this role.' },
+)
 
 /** Names of the ticked scopes. */
 const model = defineModel<string[]>({ default: () => [] })
@@ -243,7 +251,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
 
       <div v-if="!selectedOptions.length" class="scope-picker__empty" data-testid="scope-empty">
         <p class="scope-picker__empty-title">No scopes</p>
-        <p class="scope-picker__empty-text">Use “Add scopes” to grant permissions to this role.</p>
+        <p class="scope-picker__empty-text">{{ emptyText }}</p>
       </div>
 
       <ul v-else class="scope-picker__selected">
