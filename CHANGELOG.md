@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.4.0...v1.5.0) (2026-12-02)
+
+
+### Features
+
+* enhance Azure deployment workflow with input ref and update Docker workflow outputs ([2698203](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/2698203a0e6eeadc61f4f412a6230657699d1966))
+
 # [1.4.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.3.0...v1.4.0) (2026-12-02)
 
 
