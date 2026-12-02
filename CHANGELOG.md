@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.3.0...v1.4.0) (2026-12-02)
+
+
+### Features
+
+* update image tag handling in Docker workflow to support multi-line outputs ([8427e91](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/8427e91024082864cf9ed6df6f8b1b062e7e724a))
+
 # [1.3.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.2.0...v1.3.0) (2026-12-02)
 
 
