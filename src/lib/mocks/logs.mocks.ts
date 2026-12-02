@@ -30,7 +30,7 @@ const mockLogs: LogEntry[] = [
 ]
 
 export const logsMocks: MockRoutes = {
-  'QUERY /api/logs': (ctx) => {
+  'QUERY /logs': (ctx) => {
     const query = bodyOf<PageQuery>(ctx)
     const search = query.q?.trim() ?? ''
     const filtered = mockLogs
@@ -47,7 +47,7 @@ export const logsMocks: MockRoutes = {
     return paginate(filtered, { skip, take })
   },
 
-  'GET /api/logs/:id': ({ params }) => {
+  'GET /logs/:id': ({ params }) => {
     const log = mockLogs.find((entry) => entry.id === params.id)
     if (!log) throw new ApiError(`Log '${params.id}' not found.`, 404)
     return log
