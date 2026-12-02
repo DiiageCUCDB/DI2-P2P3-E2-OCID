@@ -3,26 +3,58 @@ name: Deploy to Azure
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-front
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      id-token: write # OIDC login to Azure
+      contents: read
+    env:
+      STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+      CYPRESS_INSTALL_BINARY: 0 # pas besoin de Cypress (200 Mo) pour déployer
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
+
       - run: npm run build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
 
-      - uses: Azure/static-web-apps-deploy@v1
+      - name: Login to Azure (OIDC)
+        uses: azure/login@v3
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          action: upload
-          app_location: dist
-          skip_app_build: true
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Upload vers $web
+        run: |
+          az storage blob upload-batch \
+            --account-name "${STORAGE_ACCOUNT}" \
+            --auth-mode login \
+            --destination '$web' \
+            --source dist \
+            --overwrite
+
+      - name: Smoke test
+        run: |
+          URL=$(az storage account show -n "${STORAGE_ACCOUNT}" --query primaryEndpoints.web -o tsv)
+          echo "Test de ${URL}"
+          curl -fsS --retry 5 --retry-delay 10 "${URL}" | grep -q 'id="app"'
