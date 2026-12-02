@@ -56,8 +56,6 @@ const go = (id: Page) => {
         <component :is="icon" :size="19" />
         <span>{{ label }}</span>
       </button>
-      <p class="app-sidebar__eyebrow-2">Settings</p>
-      <button type="button" class="app-sidebar__button-3"><Settings :size="19" /> Settings</button>
     </nav>
     <div class="app-sidebar__box">
       <div class="app-sidebar__row-2">
