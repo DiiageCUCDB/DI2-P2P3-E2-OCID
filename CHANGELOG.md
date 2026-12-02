@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.2.0...v1.3.0) (2026-12-02)
+
+
+### Features
+
+* added test ([d974799](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/d9747992d0aa28d676ab6dc8b58f3fd8d2c639d9))
+
 # [1.2.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.1.0...v1.2.0) (2026-12-02)
 
 
