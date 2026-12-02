@@ -171,7 +171,7 @@ const backTo = computed(() =>
       </div>
     </section>
 
-    <section class="application-form__card">
+    <section class="application-form__card application-form__card--picker">
       <header class="application-form__header">
         <h2 class="application-form__heading">Scopes</h2>
       </header>

@@ -1,5 +1,6 @@
 .application-detail__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -19,6 +20,7 @@
   line-height: 1.4286;
   font-weight: 600;
   color: #314158;
+  white-space: nowrap;
   &:hover {
     background-color: #f8fafc;
   }

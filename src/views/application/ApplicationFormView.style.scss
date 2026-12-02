@@ -184,3 +184,13 @@
   font-size: 0.8125rem;
   color: #62748e;
 }
+
+// The scope dropdown must be able to overflow the card instead of being clipped by it.
+.application-form__card--picker {
+  overflow: visible;
+}
+
+// Without the clipping, the header background has to follow the card's rounded corners itself.
+.application-form__card--picker .application-form__header {
+  border-radius: 0.75rem 0.75rem 0 0;
+}
