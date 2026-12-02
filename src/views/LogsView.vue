@@ -10,6 +10,7 @@ import {
   Pencil,
   Search,
 } from '@lucide/vue'
+import { RouterLink } from 'vue-router'
 import PageIntro from '@/components/ui/PageIntro.vue'
 import { useLogs } from '@/composables/useLogs'
 import type { LogType } from '@/types'
@@ -131,7 +132,12 @@ function formatTimestamp(timestamp: string): string {
                     <component :is="logStyle[getLogType(log.event)].icon" :size="16" />
                   </span>
                   <div>
-                    <div class="logs-view__text">{{ log.event }}</div>
+                    <RouterLink
+                      :to="{ name: 'log-detail', params: { id: log.id } }"
+                      class="logs-view__event-link"
+                    >
+                      {{ log.event }}
+                    </RouterLink>
                     <div class="logs-view__hint-2">{{ log.id }}</div>
                   </div>
                 </div>
