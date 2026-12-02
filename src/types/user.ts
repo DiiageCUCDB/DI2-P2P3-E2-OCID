@@ -14,3 +14,14 @@ export class User {
         Object.assign(this, data);
     }
 }
+
+/**
+ * User returned by the API
+ */
+export type ApiUser = {
+  id: string
+  email: string
+  isOverlord: boolean
+  createdAt: string
+  updatedAt: string
+}
