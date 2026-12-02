@@ -1,3 +1,11 @@
+# [1.2.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.1.0...v1.2.0) (2026-12-02)
+
+
+### Features
+
+* major refactor of app ([66c51c3](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/66c51c3e0af316ec9b45a271b85034869cc9cc7c))
+* Remove extra newline in Dockerfile ([a7b07b9](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/a7b07b926d05f7b3fef2b899a830c23fed81dd16))
+
 # [1.1.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.0.0...v1.1.0) (2026-11-30)
 
 
