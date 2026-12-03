@@ -2,16 +2,17 @@
 import { PAGE_TITLES } from '@/lib/data/constants'
 import type { Page } from '@/types'
 
-defineProps<{ page: Page }>()
+/** `title` / `description` override the page's default texts (e.g. a role name on its detail page). */
+defineProps<{ page: Page; title?: string; description?: string }>()
 </script>
 
 <template>
   <div class="page-intro">
     <div>
       <h1 class="page-intro__title">
-        {{ PAGE_TITLES[page][0] }}
+        {{ title ?? PAGE_TITLES[page][0] }}
       </h1>
-      <p class="page-intro__text">{{ PAGE_TITLES[page][1] }}</p>
+      <p class="page-intro__text">{{ description ?? PAGE_TITLES[page][1] }}</p>
     </div>
     <slot name="action" />
   </div>

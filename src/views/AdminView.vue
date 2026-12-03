@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import AppHeader from '@/components/ui/AppHeader.vue'
-import AppSidebar from '@/components/ui/AppSidebar.vue'
-import ToastContainer from '@/components/ui/ToastContainer.vue'
+import { AppHeader, AppSidebar, ToastContainer } from '@/components/ui'
 import type { Page } from '@/types'
 import { ROUTES } from '@/types/routes'
 
