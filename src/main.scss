@@ -1,25 +1,191 @@
 @use './styles/reset';
 
-// Design tokens used by the stylesheets.
 :root {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', 'Roboto', ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
-  --color-brand: #0078d4;
+  --font-size-base: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-label: 1rem;
+  --font-size-h1: 1.75rem;
+  --font-size-h2: 1.25rem;
+  --font-size-h3: 1.125rem;
+  --color-primary: #0078d4;
+  --color-primary-hover: #006cbe;
+  --color-primary-pressed: #0069a8;
+  --color-primary-soft: #dff2fe;
+  --color-primary-soft-strong: #bae6fd;
+  --color-primary-ink: #0c4a6e;
+  --color-secondary: #111827;
+  --color-background: #f9fafb;
+  --color-white: #fff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-subtle: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cad5e2;
+  --color-text-primary: #1d293d;
+  --color-text-strong: #314158;
+  --color-text-secondary: #45556c;
+  --color-text-muted: #62748e;
+  --color-text-subtle: #90a1b9;
+  --color-text-gray: #6b7280;
+  --color-text-gray-strong: #374151;
+  --color-text-dark: #1f2430;
+  --color-gray-50: #f5f6f8;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #eceef2;
+  --color-gray-400: #9ca3af;
+  --color-neutral-300: #d1d5db;
+  --color-blue-50: #f0f9ff;
+  --color-blue-100: #dff2fe;
+  --color-blue-100-70: #dff2feb3;
+  --color-blue-100-60: #dbeafe99;
+  --color-blue-200: #bae6fd;
+  --color-blue-800: #0c4a6e;
+  --color-error: #dc2626;
+  --color-error-soft: #fef2f2;
+  --color-error-soft-strong: #ffe2e2;
+  --color-error-soft-rose: #ffe4e6;
+  --color-error-border: #fecaca;
+  --color-error-border-strong: #ffc9c9;
+  --color-error-dark: #b91c1c;
+  --color-error-deep: #b42318;
+  --color-error-rose: #c70036;
+  --color-success: #22c55e;
+  --color-success-soft: #ecfdf5;
+  --color-success-soft-green: #f0fdf4;
+  --color-success-soft-strong: #d1fae5;
+  --color-success-soft-alt: #d0fae5;
+  --color-success-ink: #065f46;
+  --color-success-dark: #007a55;
+  --color-warning-soft: #fffbeb;
+  --color-warning-soft-strong: #fef3c6;
+  --color-warning: #bb4d00;
+  --color-warning-strong: #e17100;
+  --color-purple: #7008e7;
+  --color-purple-soft: #ede9fe;
+  --color-primary-12: rgb(0 120 212 / 12%);
+  --color-primary-30: #0078d44d;
+  --color-success-30: #22c55e4d;
+  --color-error-30: #dc26264d;
+  --color-white-6: #ffffff0f;
+  --color-white-10: #ffffff1a;
+  --color-surface-muted-70: #f8fafcb3;
+  --color-overlay-8: rgb(0 0 0 / 8%);
+  --color-overlay-10: rgba(15, 23, 42, 0.1);
+  --color-overlay-15: rgb(15 23 43 / 0.15);
+  --color-overlay-15-black: rgb(0 0 0 / 15%);
+  --color-overlay-25: #00000040;
+  --color-overlay-40: #02061866;
+  --color-overlay-50: rgb(15 23 42 / 50%);
+  --color-overlay-50-dark: #02061880;
+  --color-overlay-10-black: #0000001a;
+  --radius: 0.625rem;
+  --background: var(--color-background);
+  --foreground: var(--color-secondary);
+  --card: var(--color-white);
+  --card-foreground: var(--color-secondary);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-secondary);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-surface-muted);
+  --secondary-foreground: var(--color-secondary);
+  --muted: var(--color-surface-subtle);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-success-soft);
+  --accent-foreground: var(--color-success-ink);
+  --destructive: var(--color-error);
+  --border: var(--color-border);
+  --input: var(--color-border-strong);
+  --ring: var(--color-primary);
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-text-muted);
+  --chart-3: var(--color-text-secondary);
+  --chart-4: var(--color-text-strong);
+  --chart-5: var(--color-secondary);
+  --sidebar: var(--color-secondary);
+  --sidebar-foreground: var(--color-white);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-text-dark);
+  --sidebar-accent-foreground: var(--color-white);
+  --sidebar-border: var(--color-overlay-10);
+  --sidebar-ring: var(--color-primary);
+}
+
+.dark {
+  --background: var(--color-secondary);
+  --foreground: var(--color-background);
+  --card: var(--color-text-primary);
+  --card-foreground: var(--color-background);
+  --popover: var(--color-text-primary);
+  --popover-foreground: var(--color-background);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-text-primary);
+  --secondary-foreground: var(--color-background);
+  --muted: var(--color-text-primary);
+  --muted-foreground: var(--color-text-subtle);
+  --accent: var(--color-text-primary);
+  --accent-foreground: var(--color-background);
+  --destructive: var(--color-error);
+  --border: var(--color-white-10);
+  --input: var(--color-white-10);
+  --ring: var(--color-text-muted);
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-text-muted);
+  --chart-3: var(--color-text-secondary);
+  --chart-4: var(--color-text-strong);
+  --chart-5: var(--color-secondary);
+  --sidebar: var(--color-text-primary);
+  --sidebar-foreground: var(--color-background);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-text-primary);
+  --sidebar-accent-foreground: var(--color-background);
+  --sidebar-border: var(--color-white-10);
+  --sidebar-ring: var(--color-text-muted);
 }
 
 // Global element styles.
 html {
   font-family: var(--font-sans);
-  background: #f9fafb;
+  background: var(--color-background);
+  font-size: var(--font-size-base);
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
-  color: #111827;
+  background-color: var(--color-background);
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
 }
 
 button,
@@ -32,8 +198,8 @@ button:disabled {
 }
 
 ::selection {
-  background: #bae6fd;
-  color: #0c4a6e;
+  background: var(--color-primary-soft-strong);
+  color: var(--color-primary-ink);
 }
 
 // Referenced by the spinners (`animation: spin ...`) of the component styles.

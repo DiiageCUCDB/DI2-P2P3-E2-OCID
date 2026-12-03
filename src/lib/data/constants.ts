@@ -1,15 +1,5 @@
 import type { Page } from '@/types'
 
-export const ROLES: unknown[] = [
-  { name: 'Administrator', desc: 'Full access: users, applications and settings.' },
-  { name: 'Developer', desc: 'Manage applications, API keys and logs.' },
-  { name: 'Viewer', desc: 'Read-only access.' },
-]
-
-export const DEFAULT_ROLES: unknown[] = ['Developer']
-
-export const AVATAR_COLORS = ['sky', 'violet', 'amber', 'rose', 'emerald']
-
 /** Limits enforced by the API (`SaveRoleRequest`). */
 export const ROLE_NAME_MAX = 100
 export const ROLE_DESCRIPTION_MAX = 500

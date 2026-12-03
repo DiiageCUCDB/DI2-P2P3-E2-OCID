@@ -20,20 +20,10 @@ const router = createRouter({
       component: () => import('@/views/test.vue'),
       meta: { title: 'Sign in' },
     },
+    // Signed-in area: one sidebar + header shared by every page below, which keep their own URL.
     {
-      path: ROUTES.logs,
-      name: 'logs',
-      component: () => import('@/views/LogsView.vue'),
-      meta: { title: 'Logs' },
-    },
-    {
-      path: `${ROUTES.logs}/:id`,
-      name: 'log-detail',
-      component: () => import('@/views/LogDetailView.vue'),
-      meta: { title: 'Log details' },
-      // Signed-in area: one sidebar + header shared by every page below, which keep their own URL.
       path: '/',
-      component: () => import('@/views/AdminLayoutView.vue'),
+      component: () => import('@/layout/AdminLayoutView.vue'),
       children: [
         { path: '', redirect: ROUTES.signin },
         {
@@ -86,15 +76,27 @@ const router = createRouter({
           component: () => import('@/views/application/ApplicationFormView.vue'),
           meta: { title: 'Edit application', page: 'applications' },
         },
+        {
+          path: ROUTES.users,
+          name: 'user',
+          component: () => import('@/views/user/UserView.vue'),
+          meta: { title: 'Users', page: 'users' },
+        },
+        {
+          path: ROUTES.logs,
+          name: 'logs',
+          component: () => import('@/views/logs/LogsView.vue'),
+          meta: { title: 'Logs' },
+        },
+        {
+          path: `${ROUTES.logs}/:id`,
+          name: 'log-detail',
+          component: () => import('@/views/logs/LogDetailView.vue'),
+          meta: { title: 'Log details' },
+        },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },
-    {
-      path: ROUTES.users,
-      name: 'user',
-      component: () => import('@/views/UserView.vue'),
-      meta: { title: 'Users' },
-    },
   ],
 })
 
