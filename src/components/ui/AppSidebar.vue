@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { AppWindow, FileClock, LayoutDashboard, LogOut, Settings, UsersRound, X } from '@lucide/vue'
+import {
+  AppWindow,
+  FileClock,
+  LayoutDashboard,
+  LogOut,
+  ShieldCheck,
+  UsersRound,
+  X,
+} from '@lucide/vue'
 import type { Component } from 'vue'
 import AppLogo from './AppLogo.vue'
 import type { Page } from '@/types'
@@ -10,6 +18,7 @@ const emit = defineEmits<{ page: [page: Page]; close: []; logout: [] }>()
 const nav: [Page, string, Component][] = [
   ['dashboard', 'Dashboard', LayoutDashboard],
   ['users', 'Users', UsersRound],
+  ['roles', 'Roles', ShieldCheck],
   ['applications', 'Applications', AppWindow],
   ['logs', 'Logs & monitoring', FileClock],
 ]
