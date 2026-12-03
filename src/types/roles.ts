@@ -17,9 +17,6 @@ export type SaveRoleRequest = {
   scopes?: string[]
 }
 
-/** A scope that can be granted to a role, with the text shown next to its checkbox. */
-export type ScopeOption = { name: string; description: string }
-
 /** Editable state of the role form. Scopes are kept as a list of names. */
 export type RoleFormValues = {
   name: string

@@ -1,0 +1,93 @@
+.app-header {
+  display: flex;
+  height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+  padding-inline: 1.25rem;
+  @media (min-width: 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+.app-header__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-header__icon-button {
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  color: var(--color-text-secondary);
+  &:hover {
+    background-color: var(--color-surface-subtle);
+  }
+  @media (min-width: 64rem) {
+    display: none;
+  }
+}
+
+.app-header__text {
+  display: none;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  color: var(--color-text-subtle);
+  @media (min-width: 40rem) {
+    display: block;
+  }
+}
+
+.app-header__text-2 {
+  margin-inline: 0.5rem;
+}
+
+.app-header__text-3 {
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+
+.app-header__row-2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-header__text-4 {
+  margin-inline: 0.25rem;
+  height: 1.75rem;
+  width: 1px;
+  background-color: var(--color-border);
+}
+
+.app-header__row-3 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.app-header__icon-box {
+  display: grid;
+  height: 2rem;
+  width: 2rem;
+  place-items: center;
+  border-radius: 9999px;
+  background-color: var(--color-primary-soft);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-primary-pressed);
+}
+
+.app-header__text-5 {
+  display: none;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  @media (min-width: 40rem) {
+    display: block;
+  }
+}

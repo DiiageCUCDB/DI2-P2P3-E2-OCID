@@ -10,8 +10,8 @@
   border-radius: 0.75rem;
   border-style: solid;
   border-width: 1px;
-  border-color: #e2e8f0;
-  background-color: #fff;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
 }
 
 .role-form__card--empty {
@@ -25,7 +25,7 @@
 
 .role-form__empty-text {
   font-size: 0.875rem;
-  color: #62748e;
+  color: var(--color-text-muted);
 }
 
 .role-form__fields {
@@ -38,17 +38,17 @@
 .role-form__header {
   border-bottom-style: solid;
   border-bottom-width: 1px;
-  border-color: #e2e8f0;
-  background-color: #f8fafc;
+  border-color: var(--color-border);
+  background-color: var(--color-surface-muted);
   padding: 0.75rem 1.25rem;
 }
 
 .role-form__heading {
-  font-size: 11px;
+  font-size: var(--font-size-h2);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #62748e;
+  color: var(--color-secondary);
 }
 
 .role-form__picker {
@@ -59,13 +59,13 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
-  color: #62748e;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
 }
 
 .role-form__note-icon {
   flex-shrink: 0;
-  color: #90a1b9;
+  color: var(--color-text-subtle);
 }
 
 .role-form__footer {
@@ -83,25 +83,25 @@
   border-radius: 0.5rem;
   border-style: solid;
   border-width: 1px;
-  border-color: #e2e8f0;
-  background-color: #fff;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
   padding-inline: 1rem;
   font-size: 0.875rem;
   line-height: 1.4286;
   font-weight: 600;
-  color: #314158;
+  color: var(--color-text-strong);
   &:hover {
-    background-color: #f8fafc;
+    background-color: var(--color-surface-muted);
   }
 }
 
 .role-form__button--primary {
-  border-color: #0078d4;
-  background-color: #0078d4;
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
   font-weight: 700;
-  color: #fff;
+  color: var(--color-white);
   &:hover {
-    background-color: #006cbe;
+    background-color: var(--color-primary-hover);
   }
   &:disabled {
     cursor: not-allowed;

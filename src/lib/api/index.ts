@@ -8,10 +8,15 @@ import type {
   Role,
   SaveRoleRequest,
   UpdateApplicationRequest,
+  ApiUser,
+  CreateUserRequest,
+  UpdateUserRequest,
 } from '@/types'
 import { client, USE_MOCK } from './client'
 
 export { ApiError, errorMessage } from './errors'
+
+const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
@@ -21,6 +26,19 @@ export const api = {
   //   client.post<{ email: string }>('/register', { email, password }, mock),
   // verifyTwoFactor: (method: 'mfa' | 'passkey', code?: string, mock = USE_MOCK) =>
   //   client.post<TwoFactorResponse>('/2fa/verify', { method, code }, mock),
+  // ---- Users ----
+  users: {
+    list: (params: PageQuery = {}, mock = USE_MOCK) =>
+      client.query<Paged<ApiUser> | ApiUser[]>('/api/users', params, mock),
+    get: (id: string, mock = USE_MOCK) =>
+      client.get<ApiUser>(`/api/users/${encodeURIComponent(id)}`, mock),
+    create: (user: CreateUserRequest, mock = USE_MOCK) =>
+      client.post<ApiUser>('/api/users', user, mock),
+    update: (id: string, user: UpdateUserRequest, mock = USE_MOCK) =>
+      client.put<ApiUser>(`/api/users/${encodeURIComponent(id)}`, user, mock),
+    remove: (id: string, mock = USE_MOCK) =>
+      client.delete<void>(`/api/users/${encodeURIComponent(id)}`, mock),
+  },
   logs: {
     list: (params: PageQuery = {}, mock = USE_MOCK) =>
       client.query<Paged<LogEntry>>('/api/logs', params, mock),
