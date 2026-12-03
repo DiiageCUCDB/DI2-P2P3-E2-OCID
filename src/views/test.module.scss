@@ -5,27 +5,27 @@ $radius: 12px;
   place-items: center;
   min-height: 100vh;
   padding: 2rem;
-  background: #f5f6f8;
-  color: #1f2430;
-  font-family: system-ui, sans-serif;
+  background: var(--color-gray-50);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
 }
 
 .card {
   width: min(420px, 100%);
   padding: 2rem;
   border-radius: $radius;
-  background: #fff;
-  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+  background: var(--color-white);
+  box-shadow: 0 4px 24px var(--color-overlay-8);
 }
 
 .title {
   margin: 0 0 0.25rem;
-  font-size: 1.5rem;
+  font-size: var(--font-size-h1);
 }
 
 .subtitle {
   margin: 0 0 1.5rem;
-  color: #6b7280;
+  color: var(--color-text-gray);
 }
 
 .row {
@@ -33,7 +33,7 @@ $radius: 12px;
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #eceef2;
+  border-bottom: 1px solid var(--color-gray-300);
 
   &:last-of-type {
     border-bottom: none;
@@ -43,12 +43,12 @@ $radius: 12px;
 .badge {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: #e5e7eb;
-  font-size: 0.8rem;
+  background: var(--color-gray-200);
+  font-size: var(--font-size-small);
 
   &.on {
-    background: #d1fae5;
-    color: #065f46;
+    background: var(--color-success-soft-strong);
+    color: var(--color-success-ink);
   }
 }
 
@@ -58,13 +58,13 @@ $radius: 12px;
   padding: 0.65rem 1rem;
   border: 0;
   border-radius: $radius;
-  background: #3b5bdb;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.15s;
 
   &:hover {
-    background: #2f4ac0;
+    background: var(--color-primary-hover);
   }
 }
