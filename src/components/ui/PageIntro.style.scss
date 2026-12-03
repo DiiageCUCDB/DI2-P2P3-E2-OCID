@@ -1,0 +1,25 @@
+.page-intro {
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  @media (min-width: 40rem) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.page-intro__title {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.page-intro__text {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  color: #62748e;
+}
