@@ -18,6 +18,7 @@
   border-style: solid;
   border-width: 1px;
   border-color: #cad5e2;
+  background-color: #fff;
   padding-inline: 0.75rem;
   font-size: 0.875rem;
   line-height: 1.4286;
@@ -26,4 +27,40 @@
     border-color: #0078d4;
     box-shadow: 0 0 0 3px #dff2fe;
   }
+}
+
+.form-field__input--multiline {
+  height: auto;
+  min-height: 5.5rem;
+  padding-block: 0.625rem;
+  resize: vertical;
+}
+
+.form-field__input--invalid {
+  border-color: #e7000b;
+  &:focus {
+    border-color: #e7000b;
+    box-shadow: 0 0 0 3px #ffe2e2;
+  }
+}
+
+.form-field__footer {
+  margin-top: 0.375rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.form-field__error {
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  font-weight: 600;
+  color: #e7000b;
+}
+
+.form-field__count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  color: #90a1b9;
 }

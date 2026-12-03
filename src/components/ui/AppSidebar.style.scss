@@ -33,6 +33,9 @@
 
 .app-sidebar__aside--closed {
   translate: -100% 0;
+  @media (min-width: 64rem) {
+    translate: 0 0;
+  }
 }
 
 .app-sidebar__row {
