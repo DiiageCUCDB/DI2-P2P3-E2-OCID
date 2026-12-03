@@ -21,6 +21,16 @@ const router = createRouter({
       meta: { title: 'Sign in' },
     },
     {
+      path: ROUTES.logs,
+      name: 'logs',
+      component: () => import('@/views/LogsView.vue'),
+      meta: { title: 'Logs' },
+    },
+    {
+      path: `${ROUTES.logs}/:id`,
+      name: 'log-detail',
+      component: () => import('@/views/LogDetailView.vue'),
+      meta: { title: 'Log details' },
       // Signed-in area: one sidebar + header shared by every page below, which keep their own URL.
       path: '/',
       component: () => import('@/views/AdminLayoutView.vue'),

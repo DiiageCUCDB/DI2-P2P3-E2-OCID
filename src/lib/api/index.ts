@@ -1,4 +1,5 @@
 import type {
+  LogEntry, 
   Application,
   ApplicationCredentials,
   CreateApplicationRequest,
@@ -12,9 +13,6 @@ import { client, USE_MOCK } from './client'
 
 export { ApiError, errorMessage } from './errors'
 
-/** Page size used when a screen needs every row. */
-const ALL = 500
-
 export const api = {
   // ---- Auth ----
   // login: (email: string, password: string, mock = USE_MOCK) =>
@@ -23,6 +21,12 @@ export const api = {
   //   client.post<{ email: string }>('/register', { email, password }, mock),
   // verifyTwoFactor: (method: 'mfa' | 'passkey', code?: string, mock = USE_MOCK) =>
   //   client.post<TwoFactorResponse>('/2fa/verify', { method, code }, mock),
+  logs: {
+    list: (params: PageQuery = {}, mock = USE_MOCK) =>
+      client.query<Paged<LogEntry>>('/api/logs', params, mock),
+    getById: (id: string, mock = USE_MOCK) =>
+      client.get<LogEntry>(`/api/logs/${encodeURIComponent(id)}`, mock),
+  },
   // ---- Roles ----
   roles: {
     /** QUERY /api/roles: filter (`q`) and page (`skip` / `take`) the roles. */
@@ -60,11 +64,4 @@ export const api = {
     /** Also deletes the application's redirect URIs, scopes and tokens. */
     remove: (id: string, mock = USE_MOCK) => client.delete<void>(`/api/applications/${id}`, mock),
   },
-  // ---- Logs ----
-  // logs: {
-  //   list: (params: PageQuery = {}, mock = USE_MOCK) =>
-  //     client.query<Paged<LogEntry>>('/logs', params, mock),
-  //   all: (mock = USE_MOCK) =>
-  //     client.query<Paged<LogEntry>>('/logs', { take: ALL }, mock).then((p) => p.items),
-  // },
 }
