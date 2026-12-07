@@ -86,7 +86,7 @@ const router = createRouter({
           path: ROUTES.logs,
           name: 'logs',
           component: () => import('@/views/logs/LogsView.vue'),
-          meta: { title: 'Logs' },
+          meta: { title: 'Logs', page: 'logs' },
         },
         {
           path: `${ROUTES.logs}/:id`,
