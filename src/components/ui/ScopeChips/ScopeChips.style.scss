@@ -1,0 +1,28 @@
+.scope-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.scope-chips__chip {
+  border-radius: 9999px;
+  background-color: var(--color-surface-subtle);
+  padding-inline: 0.625rem;
+  padding-block: 0.125rem;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.scope-chips__chip--more {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-pressed);
+  cursor: help;
+}
+
+.scope-chips__empty {
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  color: var(--color-text-subtle);
+}

@@ -1,0 +1,196 @@
+.application-form {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.application-form__card {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+}
+
+.application-form__card--empty {
+  display: flex;
+  max-width: 48rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+}
+
+.application-form__empty-text {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.application-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.application-form__header {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-surface-muted);
+  padding: 0.75rem 1.25rem;
+}
+
+.application-form__heading {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.application-form__picker {
+  padding: 1.25rem;
+}
+
+.application-form__note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.application-form__note-icon {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+}
+
+.application-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.application-form__button {
+  display: inline-flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.application-form__button--primary {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  font-weight: 700;
+  color: var(--color-white);
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.application-form__spinner {
+  animation: spin 1s linear infinite;
+}
+
+.application-form__retry {
+  flex-shrink: 0;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.application-form__group {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.application-form__legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.application-form__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.application-form__choice {
+  display: flex;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  &:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-blue-50);
+  }
+}
+
+.application-form__choice-input {
+  margin-top: 0.1875rem;
+  accent-color: var(--color-primary);
+}
+
+.application-form__choice-title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.application-form__choice-text {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.application-form__readonly {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.application-form__hint {
+  margin-top: -0.75rem;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+// The scope dropdown must be able to overflow the card instead of being clipped by it.
+.application-form__card--picker {
+  overflow: visible;
+}
+
+// Without the clipping, the header background has to follow the card's rounded corners itself.
+.application-form__card--picker .application-form__header {
+  border-radius: 0.75rem 0.75rem 0 0;
+}

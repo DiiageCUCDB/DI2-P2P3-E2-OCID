@@ -68,7 +68,8 @@ jobs:
             --overwrite
 
       - name: Smoke test
+        env:
+          FRONT_URL: ${{ vars.FRONT_URL }}
         run: |
-          URL=$(az storage account show -n "${STORAGE_ACCOUNT}" --query primaryEndpoints.web -o tsv)
-          echo "Test de ${URL}"
-          curl -fsS --retry 5 --retry-delay 10 "${URL}" | grep -q 'id="app"'
+          echo "Test de ${FRONT_URL}"
+          curl -fsS --retry 5 --retry-delay 10 "${FRONT_URL}" | grep -q 'id="app"'

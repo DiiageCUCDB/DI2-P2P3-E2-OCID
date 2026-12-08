@@ -1,0 +1,314 @@
+.users-view {
+  padding: 2.5rem;
+}
+
+.users-view__primary-button {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 700;
+  color: var(--color-white);
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
+
+.users-view__section {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+}
+
+.users-view__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--color-border);
+  padding: 1rem;
+  @media (min-width: 40rem) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.users-view__field {
+  position: relative;
+  max-width: 28rem;
+  flex: 1;
+}
+
+.users-view__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  translate: 0 -50%;
+  color: var(--color-text-subtle);
+}
+
+.users-view__input {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-surface-muted);
+  padding-right: 0.75rem;
+  padding-left: 2.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  outline-style: none;
+  &:focus {
+    border-color: var(--color-primary);
+    background-color: var(--color-white);
+  }
+}
+
+.users-view__button {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.users-view__button-2 {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.users-view__scroll {
+  overflow-x: auto;
+}
+
+.users-view__table {
+  width: 100%;
+  min-width: 760px;
+  text-align: left;
+}
+
+.users-view__message {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.users-view__message--error,
+.users-view__modal-error {
+  color: var(--color-error);
+}
+
+.users-view__head {
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-small);
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.users-view__head-cell {
+  padding-inline: 1.25rem;
+  padding-block: 0.75rem;
+  font-weight: 700;
+}
+
+.users-view__head-cell-2 {
+  padding-inline: 1.25rem;
+  padding-block: 0.75rem;
+  font-weight: 700;
+}
+
+.users-view__head-cell-3 {
+  padding-inline: 1.25rem;
+  padding-block: 0.75rem;
+  font-weight: 700;
+}
+
+.users-view__head-cell-4 {
+  padding-inline: 1.25rem;
+  padding-block: 0.75rem;
+  text-align: right;
+  font-weight: 700;
+}
+
+.users-view__body {
+  & > :not(:last-child) {
+    border-bottom-style: solid;
+    border-top-style: solid;
+    border-top-width: 0;
+    border-bottom-width: 1px;
+    border-color: var(--color-surface-subtle);
+  }
+}
+
+.users-view__row {
+  &:hover {
+    background-color: var(--color-surface-muted-70);
+  }
+}
+
+.users-view__cell {
+  padding-inline: 1.25rem;
+  padding-block: 1rem;
+}
+
+.users-view__row-2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.users-view__icon-box {
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  place-items: center;
+  border-radius: 9999px;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  font-weight: 700;
+}
+
+.users-view__text {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.users-view__hint {
+  margin-top: 0.125rem;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  color: var(--color-text-subtle);
+}
+
+.users-view__cell-2 {
+  padding-inline: 1.25rem;
+  padding-block: 1rem;
+}
+
+.users-view__row-3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.users-view__card {
+  border-radius: 9999px;
+  background-color: var(--color-surface-subtle);
+  padding-inline: 0.625rem;
+  padding-block: 0.125rem;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.users-view__cell-3 {
+  padding-inline: 1.25rem;
+  padding-block: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  color: var(--color-text-muted);
+}
+
+.users-view__cell-4 {
+  padding-inline: 1.25rem;
+  padding-block: 1rem;
+}
+
+.users-view__row-4 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.users-view__icon-button {
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  color: var(--color-text-subtle);
+  &:hover {
+    background-color: var(--color-blue-50);
+    color: var(--color-primary);
+  }
+}
+
+.users-view__icon-button-2 {
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  color: var(--color-text-subtle);
+  &:hover {
+    background-color: var(--color-error-soft);
+    color: var(--color-error);
+  }
+}
+
+.users-view__strong {
+  color: var(--color-text-primary);
+}
+
+.users-view__tone--sky {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-pressed);
+}
+
+.users-view__tone--violet {
+  background-color: var(--color-purple-soft);
+  color: var(--color-purple);
+}
+
+.users-view__tone--amber {
+  background-color: var(--color-warning-soft-strong);
+  color: var(--color-warning);
+}
+
+.users-view__tone--rose {
+  background-color: var(--color-error-soft-rose);
+  color: var(--color-error-rose);
+}
+
+.users-view__tone--emerald {
+  background-color: var(--color-success-soft-alt);
+  color: var(--color-success-dark);
+}
+ 
