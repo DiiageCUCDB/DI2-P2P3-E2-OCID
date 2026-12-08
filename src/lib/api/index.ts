@@ -9,6 +9,7 @@ import type {
   SaveRoleRequest,
   UpdateApplicationRequest,
   ApiUser,
+  EnrollMethod,
   CreateUserRequest,
   ExternalConnection,
   ExternalProvider,
@@ -24,9 +25,18 @@ const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
+  // Password and 2FA endpoints are not implemented by the API yet: mocked with VITE_USE_MOCK.
+  login: (email: string, password: string, mock = USE_MOCK) =>
+    client.post<void>('/login', { email, password }, mock),
+  register: (email: string, password: string, mock = USE_MOCK) =>
+    client.post<void>('/register', { email, password }, mock),
+  verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
+    client.post<void>('/2fa/verify', { method, code }, mock),
   auth: {
     providers: (mock = false) =>
       client.get<ExternalProvider[]>('/api/external/providers', mock),
+    loginUrl: (provider: string) =>
+      `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/login`,
     linkUrl: (provider: string) =>
       `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/link`,
     me: (mock = false) => client.get<ExternalSession>('/api/external/me', mock),

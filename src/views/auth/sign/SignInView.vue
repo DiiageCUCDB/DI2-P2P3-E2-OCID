@@ -11,7 +11,20 @@ const s = useSignIn()
 const route = useRoute()
 const router = useRouter()
 
+const EXTERNAL_ERRORS: Record<string, string> = {
+  existing_account:
+    'An account already exists for this email. Sign in the way you did before, then connect this provider from External connectors.',
+  external_failed: 'The external sign-in was cancelled or failed. Please try again.',
+}
+
 onMounted(() => {
+  void s.loadProviders()
+
+  const code = route.query.error
+  if (typeof code === 'string') {
+    s.error.value = EXTERNAL_ERRORS[code] ?? EXTERNAL_ERRORS.external_failed!
+  }
+
   const externalOutcome = route.query.external
   if (typeof externalOutcome === 'string') {
     void router.replace({ path: ROUTES.connectors, query: { external: externalOutcome } })
@@ -64,7 +77,7 @@ onMounted(() => {
         <button class="sign-in-view__button-2">Next</button>
       </form>
 
-      <div class="sign-in-view__hint">
+      <div v-if="s.providers.value.length" class="sign-in-view__hint">
         <span class="sign-in-view__text-2" />
         or
         <span class="sign-in-view__text-3" />
@@ -72,14 +85,16 @@ onMounted(() => {
 
       <div class="sign-in-view__box">
         <button
+          v-for="provider in s.providers.value"
+          :key="provider.id"
           type="button"
-          :disabled="s.loading.value"
           class="sign-in-view__secondary-button"
-          @click="s.federate"
+          @click="s.federate(provider.id)"
         >
-          <Loader2 v-if="s.loading.value" :size="18" class="sign-in-view__spinner" />
-          <span v-else aria-hidden="true" class="sign-in-view__heading"> G </span>
-          Continue with Google
+          <span aria-hidden="true" class="sign-in-view__heading">
+            {{ provider.name.slice(0, 1) }}
+          </span>
+          Continue with {{ provider.name }}
         </button>
       </div>
     </template>

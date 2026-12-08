@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { api, ApiError } from '@/lib/api'
 import type { Page } from '@/types'
 import { ROUTES } from '@/types/routes'
 
@@ -138,6 +139,17 @@ const router = createRouter({
           name: 'connectors',
           component: () => import('@/views/connectors/ExternalConnectionsView.vue'),
           meta: { title: 'External connectors', page: 'connectors' },
+          // Linking needs a real API session (cookie); without one, go sign in.
+          beforeEnter: async (to) => {
+            try {
+              await api.auth.me()
+              return true
+            } catch (error) {
+              // Let the page show "API unreachable" and other errors itself.
+              if (!(error instanceof ApiError) || error.status !== 401) return true
+              return { path: ROUTES.signin, query: to.query }
+            }
+          },
         },
         // {
         //   path: ROUTES.logs,

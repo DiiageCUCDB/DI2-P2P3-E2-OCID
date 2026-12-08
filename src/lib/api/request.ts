@@ -1,7 +1,7 @@
 import type { HttpMethod } from '@/types'
 import { ApiError } from './errors'
 
-export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000'
+export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5042'
 
 export async function request<T>(method: HttpMethod, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = {}

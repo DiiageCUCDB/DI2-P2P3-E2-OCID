@@ -21,8 +21,8 @@ const state = reactive({
 
 // Route guard: a step can't be opened directly by URL before the previous one is done.
 export function resolveAuthRoute(path: string): string | true {
-  if (state.authenticated) return path === ROUTES.home ? true : ROUTES.home
-  if (path === ROUTES.home) return ROUTES.signin
+  if (state.authenticated) return path === ROUTES.users ? true : ROUTES.users
+  if (path === ROUTES.users) return ROUTES.signin
 
   const blocked =
     (path === ROUTES.twofactor && !state.firstFactor) ||
@@ -95,7 +95,7 @@ export function useAuth() {
     },
     completeCallback: () => {
       state.authenticated = true
-      return router.replace(ROUTES.home)
+      return router.replace(ROUTES.users)
     },
     logout: () => {
       state.authenticated = false

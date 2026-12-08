@@ -1,15 +1,14 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useAuth } from '@/composables/auth/useAuth'
-import { useDelay } from '@/composables/useDelay'
 import { api, errorMessage } from '@/lib/api'
 import { DEMO_EMAIL, DEMO_PASSWORD } from '@/lib/data/oidc'
+import type { ExternalProvider } from '@/types'
 
 type Step = 'identifier' | 'password'
 
 // Identifier-first sign-in (email, then password), like a hosted OIDC login page.
 export function useSignIn() {
   const auth = useAuth()
-  const { delay } = useDelay()
 
   const step = ref<Step>('identifier')
   const email = ref(DEMO_EMAIL)
@@ -49,15 +48,17 @@ export function useSignIn() {
     }
   }
 
-  // Mock federated sign-in (e.g. "Continue with Google"): no endpoint for it yet.
-  const federate = () => {
-    error.value = ''
-    loading.value = true
-    delay(() => {
-      loading.value = false
-      void auth.authenticateFederated(DEMO_EMAIL)
-    }, 1200)
+  // Federated sign-in: full-page navigation, the API runs the whole flow and sets the session cookie.
+  const providers = ref<ExternalProvider[]>([])
+  const loadProviders = async () => {
+    try {
+      const all = await api.auth.providers()
+      if (active) providers.value = all.filter((provider) => provider.enabled)
+    } catch {
+      // No API (mock-only development): password sign-in stays available.
+    }
   }
+  const federate = (provider: string) => window.location.assign(api.auth.loginUrl(provider))
 
   const back = () => {
     error.value = ''
@@ -79,6 +80,8 @@ export function useSignIn() {
     loading,
     next,
     submit,
+    providers,
+    loadProviders,
     federate,
     back,
   }
