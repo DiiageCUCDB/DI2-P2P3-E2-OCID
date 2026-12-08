@@ -12,6 +12,7 @@ export async function request<T>(method: HttpMethod, path: string, body?: unknow
     response = await fetch(`${API_URL}${path}`, {
       method,
       headers,
+      credentials: 'include',
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {

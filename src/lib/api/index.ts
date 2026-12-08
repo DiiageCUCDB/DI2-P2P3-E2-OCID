@@ -10,6 +10,9 @@ import type {
   UpdateApplicationRequest,
   ApiUser,
   CreateUserRequest,
+  ExternalConnection,
+  ExternalProvider,
+  ExternalSession,
   UpdateUserRequest,
 } from '@/types'
 import { client, USE_MOCK } from './client'
@@ -20,12 +23,16 @@ const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
-  // login: (email: string, password: string, mock = USE_MOCK) =>
-  //   client.post<AuthResponse>('/login', { email, password }, mock),
-  // register: (email: string, password: string, mock = USE_MOCK) =>
-  //   client.post<{ email: string }>('/register', { email, password }, mock),
-  // verifyTwoFactor: (method: 'mfa' | 'passkey', code?: string, mock = USE_MOCK) =>
-  //   client.post<TwoFactorResponse>('/2fa/verify', { method, code }, mock),
+  auth: {
+    providers: (mock = false) =>
+      client.get<ExternalProvider[]>('/api/external/providers', mock),
+    me: (mock = false) => client.get<ExternalSession>('/api/external/me', mock),
+    connections: (mock = false) =>
+      client.get<ExternalConnection[]>('/api/external/connections', mock),
+    disconnect: (provider: string, mock = false) =>
+      client.delete<void>(`/api/external/connections/${encodeURIComponent(provider)}`, mock),
+    logout: (mock = false) => client.post<void>('/api/external/logout', undefined, mock),
+  },
   // ---- Users ----
   users: {
     list: (params: PageQuery = {}, mock = USE_MOCK) =>
