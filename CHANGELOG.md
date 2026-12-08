@@ -1,3 +1,36 @@
+# [1.6.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.5.0...v1.6.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* add page attribute to logs route meta for improved routing clarity ([8027b11](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/8027b117d06c78a03f7f937dbf24d522da68c4c0))
+* **applications:** let the scope dropdown overflow its card, keep detail buttons on one line ([a835c01](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/a835c01566667f65db70fcc1d51f3d80acf9815c))
+* **logs:** update API endpoints in logs mocks to match new routing ([8576bb2](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/8576bb297873cd3b8c52d1357d8b01aa1b8bd7d1))
+* **logs:** update API endpoints in logs mocks to match new routing ([b75ee62](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/b75ee62fc9068289ca90b71c55376835b7d1aa7c))
+* routes ([0416b10](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/0416b10270abc45b76b7a24f4d2b22088fc1e414))
+* routes ([6f3170c](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/6f3170c76a155f76861a7d2b062dddb6cc7128bf))
+* routes ([7ed380f](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/7ed380f2c89239fb322edfcd9ea23905dfa9e41d))
+
+
+### Features
+
+* **applications:** manage client applications against /api/applications ([ec55305](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/ec553056eda33396aa4b075e8e8ee6f5574ecee3))
+* **composables:** add useDebounce composable for debouncing values ([09dbded](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/09dbdedb8ff2b617aa187e9f1b0db9721e82942e))
+* implement role management functionality with CRUD operations ([b4a139c](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/b4a139c39b61ef56fdd15070916875849d615c51))
+* implement roles management with CRUD operations and routing ([1cc1bc5](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/1cc1bc55935a90294ff07dd7030695a869310162))
+* implement roles management with CRUD operations and routing ([d12e763](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/d12e7633c1c350c746b28b4e284693fd8c8e12f1))
+* implement roles management with CRUD operations and routing ([fabb2af](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/fabb2af942a269f652699ae4e68c9ee0c0436d98))
+* **logs:** add log detail view and link from logs list ([3844833](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/3844833bb99073eb9dde44ee963fb9cf0345b9a6))
+* **logs:** add log detail view and link from logs list ([80f2c95](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/80f2c957d84af810b1e2c1a635d6ab785a751719))
+* **logs:** implement logging functionality with API integration and UI components ([fa21bb1](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/fa21bb1629e3fbf8031b4e178f105f25a8ed3e7f))
+* **logs:** implement logging functionality with API integration and UI components ([a343157](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/a3431570d94e92837867c771fefe79a0013ebf09))
+* **logs:** wrap log detail and logs view in AdminView component ([44caf0c](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/44caf0cc758e4fc0156b46106f3b00650c13e70d))
+* **logs:** wrap log detail and logs view in AdminView component ([c94da92](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/c94da92d7f99819fda0fd07ed99f9577771d115d))
+* **types:** add roles type definitions and update exports ([08651bd](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/08651bdd8e149952ec7cc1bf6b5c795d403f2876))
+* **types:** add roles type definitions and update exports ([e2a3a6c](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/e2a3a6c848603012bbba8211c88a547d793414e3))
+* **ui:** add AppSidebar, AuthShell, BaseModal, ConfirmModal, FormField, PageIntro, StatusBadge, TablePagination, ToastContainer, and ToastItem components ([5755ecc](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/5755ecce04f1f24b058fabb1e99d4e27ce95b1c7))
+* **ui:** update AppSidebar styles for responsive behavior and add AdminView component with styles ([6c46a41](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/6c46a41f4bdfd9cc34d3ff4245ff84991ead2ce4))
+
 # [1.5.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.4.0...v1.5.0) (2026-12-02)
 
 
