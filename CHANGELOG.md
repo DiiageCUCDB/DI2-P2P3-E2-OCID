@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.6.0...v1.7.0) (2026-12-08)
+
+
+### Features
+
+* implement logs view and detail components with styling ([6d741cc](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/commit/6d741ccad2681731be260e68e1f59e86ec92f4ef))
+
 # [1.6.0](https://github.com/DiiageCUCDB/DI2-P2P3-E2-OCID/compare/v1.5.0...v1.6.0) (2026-12-08)
 
 
