@@ -1,0 +1,51 @@
+.annex-view__button {
+  margin-top: -0.75rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.annex-view__title {
+  font-size: var(--font-size-h1);
+  line-height: 1.3333;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-secondary);
+}
+
+.annex-view__text {
+  margin-top: 0.375rem;
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+  color: var(--color-text-subtle);
+}
+
+.annex-view__box {
+  margin-top: 1.5rem;
+  & > :not(:last-child) {
+    margin-block-start: 0;
+    margin-block-end: 1.25rem;
+  }
+}
+
+.annex-view__title-2 {
+  font-size: var(--font-size-h3);
+  line-height: 1.4286;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.annex-view__text-2 {
+  margin-top: 0.375rem;
+  font-size: var(--font-size-small);
+  line-height: 1.5rem;
+  color: var(--color-text-secondary);
+}

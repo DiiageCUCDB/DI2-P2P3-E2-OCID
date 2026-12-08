@@ -15,6 +15,7 @@ import type {
   ExternalSession,
   UpdateUserRequest,
 } from '@/types'
+import { API_URL } from './request'
 import { client, USE_MOCK } from './client'
 
 export { ApiError, errorMessage } from './errors'
@@ -26,6 +27,8 @@ export const api = {
   auth: {
     providers: (mock = false) =>
       client.get<ExternalProvider[]>('/api/external/providers', mock),
+    linkUrl: (provider: string) =>
+      `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/link`,
     me: (mock = false) => client.get<ExternalSession>('/api/external/me', mock),
     connections: (mock = false) =>
       client.get<ExternalConnection[]>('/api/external/connections', mock),

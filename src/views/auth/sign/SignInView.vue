@@ -1,0 +1,119 @@
+<script setup lang="ts">
+import { AlertTriangle, ArrowLeft, Eye, EyeOff, Info, Loader2 } from '@lucide/vue'
+import { onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { AccountChip, AuthShell } from '@/components/ui'
+import { useSignIn } from '@/composables/auth/useSignIn'
+import { OIDC_CLIENT_NAME } from '@/lib/data/oidc'
+import { ROUTES } from '@/types/routes'
+
+const s = useSignIn()
+const route = useRoute()
+const router = useRouter()
+
+onMounted(() => {
+  const externalOutcome = route.query.external
+  if (typeof externalOutcome === 'string') {
+    void router.replace({ path: ROUTES.connectors, query: { external: externalOutcome } })
+  }
+})
+</script>
+
+<template>
+  <AuthShell>
+    <button
+      v-if="s.step.value === 'password'"
+      type="button"
+      aria-label="Back"
+      class="sign-in-view__button"
+      @click="s.back"
+    >
+      <ArrowLeft :size="16" /> Back
+    </button>
+    <h1 class="sign-in-view__title">
+      {{ s.step.value === 'identifier' ? 'Sign in' : 'Enter your password' }}
+    </h1>
+    <p class="sign-in-view__text">
+      {{
+        s.step.value === 'identifier'
+          ? `to continue to ${OIDC_CLIENT_NAME}`
+          : 'Use the password for your AccessFlow account.'
+      }}
+    </p>
+
+    <div v-if="s.notice.value && !s.error.value" role="alert" class="sign-in-view__row">
+      <Info class="sign-in-view__icon" :size="17" />
+      <span>{{ s.notice.value }}</span>
+    </div>
+    <div v-if="s.error.value" role="alert" class="sign-in-view__row-2">
+      <AlertTriangle class="sign-in-view__icon-2" :size="17" />
+      <span>{{ s.error.value }}</span>
+    </div>
+
+    <template v-if="s.step.value === 'identifier'">
+      <form class="sign-in-view__form" novalidate @submit.prevent="s.next">
+        <input
+          v-model="s.email.value"
+          type="email"
+          placeholder="Email address"
+          aria-label="Email address"
+          autocomplete="username"
+          autofocus
+          class="sign-in-view__input"
+        />
+        <button class="sign-in-view__button-2">Next</button>
+      </form>
+
+      <div class="sign-in-view__hint">
+        <span class="sign-in-view__text-2" />
+        or
+        <span class="sign-in-view__text-3" />
+      </div>
+
+      <div class="sign-in-view__box">
+        <button
+          type="button"
+          :disabled="s.loading.value"
+          class="sign-in-view__secondary-button"
+          @click="s.federate"
+        >
+          <Loader2 v-if="s.loading.value" :size="18" class="sign-in-view__spinner" />
+          <span v-else aria-hidden="true" class="sign-in-view__heading"> G </span>
+          Continue with Google
+        </button>
+      </div>
+    </template>
+
+    <form v-else class="sign-in-view__form-2" @submit.prevent="s.submit">
+      <AccountChip :email="s.email.value" />
+      <div class="sign-in-view__field">
+        <input
+          v-model="s.password.value"
+          :type="s.showPassword.value ? 'text' : 'password'"
+          placeholder="Password"
+          aria-label="Password"
+          autocomplete="current-password"
+          autofocus
+          class="sign-in-view__input-2"
+        />
+        <button
+          type="button"
+          :aria-label="s.showPassword.value ? 'Hide password' : 'Show password'"
+          class="sign-in-view__button-3"
+          @click="s.toggleShowPassword"
+        >
+          <EyeOff v-if="s.showPassword.value" :size="17" />
+          <Eye v-else :size="17" />
+        </button>
+      </div>
+      <button :disabled="s.loading.value" class="sign-in-view__button-4">
+        <template v-if="s.loading.value">
+          <Loader2 :size="18" class="sign-in-view__spinner-2" /> Signing in...
+        </template>
+        <template v-else>Sign in</template>
+      </button>
+    </form>
+  </AuthShell>
+</template>
+
+<style scoped lang="scss" src="./SignInView.style.scss"></style>
