@@ -5,6 +5,8 @@ import { bodyOf, type MockRoutes } from './helpers'
 const MOCK_TOKEN = 'mock-token'
 
 export const authMocks: MockRoutes = {
+  'POST /logout': () => undefined,
+
   'POST /login': (ctx) => {
     const { email = '', password = '' } = bodyOf<{ email: string; password: string }>(ctx)
     if (email.toLowerCase().includes('locked'))

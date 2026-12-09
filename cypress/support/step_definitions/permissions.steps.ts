@@ -1,6 +1,7 @@
 import { Before, Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
 import {
   LUCAS,
+  SOPHIE,
   THOMAS,
   USER_WITH_ROLE,
   asAdministrator,
@@ -150,4 +151,47 @@ Then('the user can edit documents in the reports application', () => {
 Then('the user is told that they do not have access', () => {
   cy.contains("You don't have access to this page.").should('be.visible')
   cy.contains('h1', 'Dashboard').should('not.exist')
+})
+
+Given('the standard user {string}', (email: string) => {
+  const person = [THOMAS, LUCAS].find((user) => user.email === email)
+  if (!person) throw new Error(`No standard seed user has the email ${email}`)
+  world.subject = person
+})
+
+Given('the administrator account {string}', (email: string) => {
+  if (SOPHIE.email !== email) throw new Error(`No administrator seed user has the email ${email}`)
+  world.subject = SOPHIE
+})
+
+When('the administrator opens a new user form using that email address', () => {
+  cy.visit('/users')
+  cy.contains('button', 'New user').click()
+  cy.get('#user-email').type(world.newEmail)
+})
+
+Then('administrator access is not selected by default', () => {
+  cy.get('[role="dialog"] input[type="checkbox"]').should('not.be.checked')
+})
+
+When('the administrator grants that user administrator privileges', () => {
+  cy.visit('/users')
+  cy.get(`[aria-label="Edit ${world.subject.name}"]`).click()
+  cy.get('[role="dialog"] input[type="checkbox"]').check()
+  cy.get('[role="dialog"]').contains('button', 'Save changes').click()
+})
+
+Then('the user is listed as an administrator', () => {
+  row('user', world.subject.email).should('contain', 'Administrator')
+})
+
+When("the administrator removes that user's administrator privileges", () => {
+  cy.visit('/users')
+  cy.get(`[aria-label="Edit ${world.subject.name}"]`).click()
+  cy.get('[role="dialog"] input[type="checkbox"]').uncheck()
+  cy.get('[role="dialog"]').contains('button', 'Save changes').click()
+})
+
+Then('the user is listed as a standard user', () => {
+  row('user', world.subject.email).should('contain', 'Standard user')
 })

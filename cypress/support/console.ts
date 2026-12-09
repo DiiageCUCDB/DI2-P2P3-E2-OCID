@@ -1,25 +1,15 @@
-// Shared state and helpers for the administrator-console step definitions.
-//
-// UI contract (the screens are not built yet):
-//   - nav[aria-label="Main navigation"] with Users / Applications / Logs buttons
-//   - list rows are [data-testid="user-row" | "application-row" | "log-row"]
-//   - log rows carry data-type="success|info|warning|danger"
-//   - the search field is [aria-label="Search"]
-//   - row actions are buttons labelled "<Action> <name>", e.g. "Disable Thomas Bernard",
-//     "Edit Thomas Bernard", "Grant Reports to Thomas Bernard", "Revoke Mobile application"
-//   - dialogs use role="dialog"; role and scope pickers are checkboxes inside
-//     [data-testid="role-picker"] / [data-testid="scope-picker"]
+// Shared state and helpers for the Cypress scenarios.
 
 export type Person = { name: string; email: string }
 
 export const ADMIN_EMAIL = 'admin@accessflow.fr'
 export const USER_PASSWORD = 'demopassword'
 
-// Seed data from src/lib/data/mock-data.ts
-export const SOPHIE: Person = { name: 'Sophie Martin', email: 'sophie.martin@acme.fr' } // Administrator
-export const THOMAS: Person = { name: 'Thomas Bernard', email: 'thomas.bernard@acme.fr' } // Developer
-export const INES: Person = { name: 'Inès Robert', email: 'ines.robert@acme.fr' } // Viewer
-export const LUCAS: Person = { name: 'Lucas Petit', email: 'lucas.petit@acme.fr' } // Suspended
+// Seed data from src/lib/mocks/users.mocks.ts
+export const SOPHIE: Person = { name: 'Sophie Martin', email: 'sophie.martin@example.com' }
+export const THOMAS: Person = { name: 'Alex Dupont', email: 'alex.dupont@example.com' }
+export const INES: Person = { name: 'Jamie Chen', email: 'jamie.chen@example.com' }
+export const LUCAS: Person = { name: 'Lucas Petit', email: 'lucas.petit@example.com' }
 
 export const USER_WITH_ROLE: Record<string, Person> = {
   administrator: SOPHIE,
@@ -31,6 +21,10 @@ export const world = {
   subject: THOMAS,
   newEmail: '',
   appName: '',
+  roleName: '',
+  logUserId: '',
+  logApplicationId: '',
+  logId: '',
   adminActive: false,
 }
 
@@ -38,6 +32,10 @@ export function resetWorld() {
   world.subject = THOMAS
   world.newEmail = ''
   world.appName = ''
+  world.roleName = ''
+  world.logUserId = ''
+  world.logApplicationId = ''
+  world.logId = ''
   world.adminActive = false
 }
 
@@ -46,8 +44,8 @@ export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.
 export function signIn(email: string, password: string) {
   world.adminActive = false
   cy.visit('/signin')
-  cy.get('[aria-label="Email"]').clear()
-  cy.get('[aria-label="Email"]').type(email)
+  cy.get('[aria-label="Email address"]').clear()
+  cy.get('[aria-label="Email address"]').type(email)
   cy.contains('button', 'Next').click()
   cy.get('[aria-label="Password"]').type(password, { log: false })
   cy.contains('button', 'Sign in').click()
@@ -64,42 +62,37 @@ export function signOut() {
   cy.window().then((win) => win.sessionStorage.clear())
 }
 
-/**
- * Runs `actions` as the administrator. The session is opened once per scenario: the mocked
- * backend keeps its state in memory, so reloading the app between steps would reset it.
- */
+// Admin pages are currently unguarded, so UI scenarios can exercise them without a backend session.
 export function asAdministrator(actions: () => void) {
-  if (!world.adminActive) {
-    cy.session(
-      `admin:${ADMIN_EMAIL}`,
-      () => {
-        cy.visit('/signin')
-        cy.contains('button', 'Next').click()
-        cy.contains('button', 'Sign in').click()
-        cy.contains('Authenticator code (MFA)').click()
-        cy.get('[aria-label="6-digit code"]').type('123456')
-        cy.contains('button', 'Verify and sign in').click()
-        cy.contains('button', 'Allow').click()
-        cy.contains('h1', 'Dashboard').should('be.visible')
-      },
-      { cacheAcrossSpecs: false },
-    )
-    cy.visit('/')
-    world.adminActive = true
-  }
+  cy.visit('/users')
+  world.adminActive = true
   actions()
 }
 
-export function openPage(name: 'Users' | 'Applications' | 'Logs') {
+export function openPage(name: 'Users' | 'Roles' | 'Applications' | 'Logs') {
   cy.get('nav[aria-label="Main navigation"]').contains('button', name).click()
 }
 
-export function search(query: string) {
-  cy.get('[aria-label="Search"]').clear()
-  cy.get('[aria-label="Search"]').type(query)
+export function search(query: string, field = 'Search') {
+  cy.get(`[aria-label="${field}"]`).clear()
+  cy.get(`[aria-label="${field}"]`).type(query)
 }
 
-export type RowKind = 'user' | 'application' | 'log'
+export function fillField(label: string, value: string) {
+  cy.contains('label', label)
+    .invoke('attr', 'for')
+    .then((id) => {
+      cy.get(`[id="${id}"]`).clear().type(value)
+    })
+}
+
+export function addScope(name: string) {
+  cy.get('[data-testid="scope-add"]').click()
+  cy.get(`[aria-label="Toggle ${name}"]`).check()
+  cy.get('[data-testid="scope-add"]').click()
+}
+
+export type RowKind = 'user' | 'role' | 'application' | 'log'
 
 export const rows = (kind: RowKind) => cy.get(`[data-testid="${kind}-row"]`)
 export const row = (kind: RowKind, text: string) => cy.contains(`[data-testid="${kind}-row"]`, text)
@@ -109,10 +102,7 @@ export function confirm(button: string) {
 }
 
 export const roleBox = (role: string) =>
-  cy
-    .get('[data-testid="role-picker"]')
-    .contains('label', capitalize(role))
-    .find('input[type="checkbox"]')
+  cy.get('[data-testid="role-picker"]').contains('label', capitalize(role)).find('input[type="checkbox"]')
 
 export function openRoleDialog(person: Person) {
   openPage('Users')

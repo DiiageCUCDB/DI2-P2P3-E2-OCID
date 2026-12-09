@@ -98,7 +98,7 @@ const formatDate = (date: string): string => {
               <td colspan="4" class="users-view__message">No users found.</td>
             </tr>
 
-            <tr v-for="u in pageUsers" :key="u.id" class="users-view__row">
+            <tr v-for="u in pageUsers" :key="u.id" class="users-view__row" data-testid="user-row">
               <td class="users-view__cell">
                 <div class="users-view__row-2">
                   <span class="users-view__icon-box" :class="`users-view__tone--${u.avatarTone}`">

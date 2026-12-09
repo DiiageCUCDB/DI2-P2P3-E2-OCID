@@ -1,29 +1,39 @@
-Feature: Role management in the OIDC dashboard
+Feature: Role and scope management
   As an administrator
-  I want to give users the role that matches their job
-  So that they only get the access they need
+  I want to define reusable roles and their scopes
+  So that application permissions can be managed consistently
 
-  Scenario: Administrator sees what each role allows
-    Given the roles of the organization
-    When the administrator opens a user to change their role
-    Then each role is shown with its description
+  Scenario: The role list shows the built-in roles and scopes
+    Given the seeded role catalog
+    When the administrator opens the role catalog
+    Then the built-in roles and their scopes are listed
 
-  Scenario: New users get the developer role by default
-    Given an email address that is not used yet
-    When the administrator starts creating a user with that email address
-    Then the developer role is preselected
+  Scenario: The administrator searches roles by name
+    Given the seeded role catalog
+    When the administrator searches roles for "support"
+    Then only the "support" role is listed
 
-  Scenario: Administrator replaces the role of a user
-    Given a user with the role viewer
-    When the administrator changes the role to developer
-    Then the user has only the role developer
+  Scenario: The administrator creates a role with an audit scope
+    Given a new role named "Audit reader"
+    When the administrator creates the role with the "logs:read" scope
+    Then the role details show the "logs:read" scope
 
-  Scenario: Administrator gives a user several roles
-    Given a user with the role developer
-    When the administrator adds the role viewer
-    Then the user has the roles developer and viewer
+  Scenario: A role cannot be created without a name
+    Given a new role form
+    When the administrator submits the role without a name
+    Then the role name is required
 
-  Scenario: A user cannot be left without a role
-    Given a user with the role viewer
-    When the administrator removes the role viewer
-    Then the administrator is told that a user needs at least one role
+  Scenario: Role names must be unique
+    Given the built-in "admin" role
+    When the administrator tries to create another role named "admin"
+    Then the duplicate role is rejected
+
+  Scenario: The administrator can update a role's scopes
+    Given the built-in "support" role
+    When the administrator adds the "apps:write" scope to the role
+    Then the role details include the "apps:write" scope
+
+  Scenario: Deleting a role removes it from the catalog
+    Given the built-in "support" role
+    When the administrator deletes the role
+    Then the deleted role is no longer listed
