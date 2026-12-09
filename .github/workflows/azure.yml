@@ -1,9 +1,19 @@
 name: Deploy to Azure
 
 on:
+  # Only fires for tags pushed with a personal credential (PAT / GitHub App)
   push:
     tags: ['v*']
+  # Manual run from the Actions tab (pick a tag in the ref dropdown)
   workflow_dispatch:
+  # Called by the release workflow after a new version is published
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref (tag) to deploy
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -25,6 +35,10 @@ jobs:
       CYPRESS_INSTALL_BINARY: 0 # pas besoin de Cypress (200 Mo) pour déployer
     steps:
       - uses: actions/checkout@v4
+        with:
+          # In a called workflow, github.ref is the caller's ref (main),
+          # so the tag comes from the input
+          ref: ${{ inputs.ref || github.ref }}
 
       - uses: actions/setup-node@v4
         with:

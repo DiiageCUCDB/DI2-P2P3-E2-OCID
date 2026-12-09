@@ -6,7 +6,7 @@
     RUN npm ci
     
     COPY . .
-    
+     
     # Optional build-time variables (Vite exposes VITE_* vars)
     ARG VITE_API_URL
     ENV VITE_API_URL=$VITE_API_URL

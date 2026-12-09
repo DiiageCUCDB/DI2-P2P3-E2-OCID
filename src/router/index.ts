@@ -160,7 +160,7 @@ const router = createRouter({
           // Linking needs a real API session (cookie); without one, go sign in.
           beforeEnter: async (to) => {
             try {
-              await api.auth.me()
+              await api.account.me()
               return true
             } catch (error) {
               // Let the page show "API unreachable" and other errors itself.
@@ -169,18 +169,18 @@ const router = createRouter({
             }
           },
         },
-        // {
-        //   path: ROUTES.logs,
-        //   name: 'logs',
-        //   component: () => import('@/views/logs/LogsView.vue'),
-        //   meta: { title: 'Logs' },
-        // },
-        // {
-        //   path: `${ROUTES.logs}/:id`,
-        //   name: 'log-detail',
-        //   component: () => import('@/views/logs/LogDetailView.vue'),
-        //   meta: { title: 'Log details' },
-        // },
+        {
+          path: ROUTES.logs,
+          name: 'logs',
+          component: () => import('@/views/logs/LogsView.vue'),
+          meta: { title: 'Logs', page: 'logs' },
+        },
+        {
+          path: `${ROUTES.logs}/:id`,
+          name: 'log-detail',
+          component: () => import('@/views/logs/LogDetailView.vue'),
+          meta: { title: 'Log details' },
+        },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },
