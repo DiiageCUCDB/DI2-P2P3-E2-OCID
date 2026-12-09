@@ -113,7 +113,13 @@ function formatTimestamp(timestamp: string): string {
             <td colspan="5" class="logs-view__message">No audit logs match your search.</td>
           </tr>
           <template v-else>
-            <tr v-for="log in logs" :key="log.id" class="logs-view__row-2">
+            <tr
+              v-for="log in logs"
+              :key="log.id"
+              class="logs-view__row-2"
+              data-testid="log-row"
+              :data-type="getLogType(log.event)"
+            >
               <td class="logs-view__cell">
                 <div class="logs-view__row-3">
                   <span

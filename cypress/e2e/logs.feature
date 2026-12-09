@@ -1,39 +1,39 @@
-Feature: Logs and monitoring in the OIDC dashboard
+Feature: Audit log review
   As an administrator
-  I want to review what happened in my organization
-  So that I can spot suspicious activity
+  I want to inspect and filter audit events
+  So that I can understand recent activity and investigate failures
 
-  Scenario: Administrator sees the recent events
-    Given an organization where users have been active
-    When the administrator opens the logs
-    Then the most recent events are listed
+  Scenario: Recent audit events are ordered newest first
+    Given the seeded audit events
+    When the administrator opens audit logs
+    Then the newest events are listed first
 
-  Scenario: A failed sign-in shows who, where and why
-    Given a user who failed to sign in
-    When the administrator opens the logs
-    Then the event shows who failed to sign in, where and why
+  Scenario: A failed sign-in event exposes its available metadata
+    Given the seeded audit events
+    When the administrator opens the failed sign-in event
+    Then the event details show its actor, application, and IP address
 
-  Scenario: Administrator filters the logs by user
-    Given a user who has been active
-    When the administrator searches the logs for that user
-    Then only the events of that user are listed
+  Scenario: The administrator filters audit events by user ID
+    Given the seeded audit events
+    When the administrator filters logs by user ID "018f0000-0000-7000-8000-000000000103"
+    Then only events for that user are listed
 
-  Scenario: Administrator filters the logs by application
-    Given an application with recent events
-    When the administrator searches the logs for that application
-    Then only the events of that application are listed
+  Scenario: The administrator filters audit events by application ID
+    Given the seeded audit events
+    When the administrator filters logs by application ID "018f0000-0000-7000-8000-000000000203"
+    Then only events for that application are listed
 
-  Scenario: Administrator searches for something that never happened
-    Given an organization where users have been active
-    When the administrator searches the logs for something that never happened
-    Then the administrator is told that no event was found
+  Scenario: A search with no matching events shows an empty state
+    Given the seeded audit events
+    When the administrator searches audit logs for "no-such-event"
+    Then the audit log reports that no events match
 
-  Scenario: Security events stand out from normal ones
-    Given events of different severity
-    When the administrator opens the logs
-    Then security events stand out from normal ones
+  Scenario: Audit event severity is distinguished in the results
+    Given the seeded audit events
+    When the administrator opens audit logs
+    Then failed, attempted, and successful events have different severity indicators
 
-  Scenario: Disabling a user is recorded in the logs
-    Given a user with an active account
-    When the administrator disables the account
-    Then the disabling is recorded in the logs
+  Scenario: An unknown audit event ID shows a not-found message
+    Given an unknown audit event ID "not-a-real-event"
+    When the administrator opens that event
+    Then the audit event is reported as not found

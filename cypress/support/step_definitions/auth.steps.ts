@@ -24,6 +24,10 @@ When('I press the button labelled {string}', (label: string) => {
   cy.get(`[aria-label="${label}"]`).click()
 })
 
+When('I choose authenticator code verification', () => {
+  cy.contains('button', 'Authenticator code (MFA)').click()
+})
+
 When('I open the {string} page', (name: string) => {
   cy.get('nav[aria-label="Main navigation"]').contains('button', name).click()
 })
@@ -42,5 +46,5 @@ Given('I am signed in as the demo administrator', () => {
   cy.get('[aria-label="6-digit code"]').type('123456')
   cy.contains('button', 'Verify and sign in').click()
   cy.contains('button', 'Allow').click()
-  cy.contains('h1', 'Dashboard').should('be.visible')
+  cy.contains('h1', 'Users').should('be.visible')
 })

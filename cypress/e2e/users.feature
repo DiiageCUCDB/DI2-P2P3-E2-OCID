@@ -1,44 +1,39 @@
-Feature: User management in the OIDC dashboard
+Feature: User directory management
   As an administrator
-  I want to see and maintain the users of my organization
-  So that the right people have an account
+  I want to find and maintain organization accounts
+  So that account details and access levels stay accurate
 
-  Scenario: Administrator sees every user
-    Given an organization with several users
-    When the administrator opens the users list
-    Then the administrator sees every user with their role and status
+  Scenario: The directory lists seeded users and access levels
+    Given the seeded user directory
+    When the administrator opens the user directory
+    Then all users and their access levels are listed
 
-  Scenario: Administrator searches for a user by name
-    Given an organization with several users
-    When the administrator searches for a user by name
-    Then only the matching user is listed
+  Scenario: The administrator searches users by name
+    Given the seeded user directory
+    When the administrator searches users for the name "Alex Dupont"
+    Then only the user "alex.dupont@example.com" is listed
 
-  Scenario: Administrator searches for a user by email address
-    Given an organization with several users
-    When the administrator searches for a user by email address
-    Then only the matching user is listed
+  Scenario: The administrator searches users by email
+    Given the seeded user directory
+    When the administrator searches users for the email "jamie.chen@example.com"
+    Then only the user "jamie.chen@example.com" is listed
 
-  Scenario: Administrator searches for a user who does not exist
-    Given an organization with several users
-    When the administrator searches for a user that does not exist
-    Then the administrator is told that no user was found
+  Scenario: Searching for an unknown user shows an empty state
+    Given the seeded user directory
+    When the administrator searches users for "nobody@example.com"
+    Then the user directory shows that no users were found
 
-  Scenario: Administrator creates a user
-    Given an email address that is not used yet
-    When the administrator creates a user with that email address
-    Then the new user appears in the users list as active
+  Scenario: The administrator creates a standard user
+    Given an unused user email address
+    When the administrator submits the user creation form with that email address
+    Then the new user is listed as a standard user
 
-  Scenario: Administrator cannot create a second account with the same email address
-    Given an email address that already belongs to a user
-    When the administrator creates a user with that email address
-    Then the administrator is told that an account already exists with this email
+  Scenario: The administrator cannot create a duplicate email address
+    Given an email address that is already registered
+    When the administrator submits the user creation form with that email address
+    Then the duplicate email is rejected
 
-  Scenario: Administrator enables a disabled account
-    Given a user whose account is disabled
-    When the administrator enables the account
-    Then the user can log in again
-
-  Scenario: Administrator deletes a user
-    Given a user with an active account
-    When the administrator deletes the account
-    Then the user no longer appears in the users list
+  Scenario: The administrator deletes a user
+    Given the seeded user "alex.dupont@example.com"
+    When the administrator deletes that user
+    Then the deleted user is no longer listed

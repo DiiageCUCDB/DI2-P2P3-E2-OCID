@@ -22,6 +22,7 @@ export default defineConfig({
       return config
     },
   },
+  screenshotOnRunFailure: false,
   component: {
     specPattern: 'src/**/__tests__/*.{cy,spec}.{js,ts,jsx,tsx}',
     devServer: {

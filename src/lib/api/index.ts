@@ -33,7 +33,9 @@ export const api = {
     client.post<void>('/register', { email, password }, mock),
   verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
     client.post<void>('/2fa/verify', { method, code }, mock),
-  auth: {},
+  auth: {
+    logout: (mock = USE_MOCK) => client.post<void>('/logout', undefined, mock),
+  },
   // External Identity Providers
   external: {
     providers: (mock = false) => client.get<ExternalProvider[]>('/api/external/providers', mock),
