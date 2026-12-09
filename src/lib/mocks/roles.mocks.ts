@@ -1,6 +1,7 @@
 import { ApiError } from '@/lib/api/errors'
 import type { PageQuery, Role, SaveRoleRequest } from '@/types'
 import { bodyOf, matches, paginate, type MockRoutes } from './helpers'
+import { users } from './users.mocks'
 
 const roles: Role[] = [
   {
@@ -22,6 +23,9 @@ const roles: Role[] = [
     scopes: ['email', 'openid', 'profile'],
   },
 ]
+const userRoleAssignments = new Set<string>([
+  '00000000-0000-4000-8000-000000000001:00000000-0000-4000-8000-000000000001',
+])
 
 /** Mirrors the API validation (SaveRoleRequest) and the unique-name rule. */
 function validate(body: Partial<SaveRoleRequest>, ignoreId?: string): SaveRoleRequest {
@@ -79,5 +83,24 @@ export const roleMocks: MockRoutes = {
     const role = find(ctx.params.id!)
     roles.splice(roles.indexOf(role), 1)
     return undefined // 204 No Content
+  },
+
+  'QUERY /api/user-roles/:roleId': (ctx) => {
+    const roleId = ctx.params.roleId!
+    find(roleId)
+    const { q = '', skip = 0, take = 20 } = bodyOf<PageQuery>(ctx)
+    const assignedUsers = users
+      .filter((user) => userRoleAssignments.has(`${user.id}:${roleId}`))
+      .filter((user) => matches(`${user.email} ${user.id}`, q))
+      .sort((a, b) => a.email.localeCompare(b.email))
+    return paginate(assignedUsers, { skip, take })
+  },
+
+  'PUT /api/user-roles/:userId/:roleId': ({ params }) => {
+    userRoleAssignments.add(`${params.userId}:${params.roleId}`)
+  },
+
+  'DELETE /api/user-roles/:userId/:roleId': ({ params }) => {
+    userRoleAssignments.delete(`${params.userId}:${params.roleId}`)
   },
 }

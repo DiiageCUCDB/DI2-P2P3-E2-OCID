@@ -29,7 +29,7 @@ export function useLogs() {
     try {
       const result = await api.logs.list(
         {
-          q: search.value.trim() || undefined,
+          q: debouncedSearch.value.trim() || undefined,
           skip: skip.value,
           take: PAGE_SIZE,
         },

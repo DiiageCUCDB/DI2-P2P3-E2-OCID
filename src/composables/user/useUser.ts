@@ -1,12 +1,14 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api, errorMessage } from '@/lib/api'
+import { scopeOptionsFor } from '@/lib/data/scopes'
 import type { ApiUser, Paged, UserAvatarTone, UserFormValues, UserViewModel } from '@/types'
+import { useDebounce } from '../useDebounce'
 
 const API_PAGE_SIZE = 100
 const USERS_PER_PAGE = 10
 const AVATAR_TONES: UserAvatarTone[] = ['sky', 'violet', 'amber', 'rose', 'emerald']
 
-const emptyForm = (): UserFormValues => ({ email: '', password: '', isOverlord: false })
+const emptyForm = (): UserFormValues => ({ email: '', isDisabled: false, scopes: [] })
 
 function toViewModel(user: ApiUser, index: number): UserViewModel {
   const localPart = user.email.split('@')[0] ?? user.email
@@ -29,21 +31,23 @@ function toViewModel(user: ApiUser, index: number): UserViewModel {
 
 export function useUser() {
   const search = ref('')
+  const debouncedSearch = useDebounce(search, 300)
   const users = ref<UserViewModel[]>([])
   const loading = ref(false)
   const saving = ref(false)
   const page = ref(1)
 
-  const modal = ref<'create' | 'delete' | null>(null)
+  const modal = ref<'edit' | 'delete' | null>(null)
   const editing = ref<UserViewModel | null>(null)
   const toDelete = ref<UserViewModel | null>(null)
 
   const form = ref<UserFormValues>(emptyForm())
+  const scopeOptions = computed(() => scopeOptionsFor(form.value.scopes))
   const formError = ref('')
   const apiError = ref('')
 
   const visible = computed(() => {
-    const term = search.value.trim().toLowerCase()
+    const term = debouncedSearch.value.trim().toLowerCase()
     if (!term) return users.value
 
     return users.value.filter((user) =>
@@ -127,35 +131,31 @@ export function useUser() {
     apiError.value = ''
   }
 
-  function resetForm(): void {
-    form.value = emptyForm()
-    formError.value = ''
-    apiError.value = ''
-  }
-
-  function openCreate(): void {
-    latestEdit++
-    editing.value = null
-    resetForm()
-    modal.value = 'create'
-  }
-
   /** Opens the edit form with the selected user while refreshing its data. */
   async function openEdit(user: UserViewModel): Promise<void> {
     const requestId = ++latestEdit
     editing.value = user
-    form.value = { email: user.email, password: '', isOverlord: user.isOverlord }
+    form.value = { email: user.email, isDisabled: user.isDisabled, scopes: [...user.scopes] }
     formError.value = ''
     apiError.value = ''
-    modal.value = 'create'
+    modal.value = 'edit'
 
     try {
       const latestUser = await getUserById(user.id)
-      if (requestId !== latestEdit || modal.value !== 'create') return
+      if (requestId !== latestEdit || modal.value !== 'edit') return
 
       editing.value = latestUser
-      if (form.value.email === user.email && form.value.isOverlord === user.isOverlord) {
-        form.value = { email: latestUser.email, password: '', isOverlord: latestUser.isOverlord }
+      const unchanged =
+        form.value.email === user.email &&
+        form.value.isDisabled === user.isDisabled &&
+        form.value.scopes.length === user.scopes.length &&
+        form.value.scopes.every((scope, index) => scope === user.scopes[index])
+      if (unchanged) {
+        form.value = {
+          email: latestUser.email,
+          isDisabled: latestUser.isDisabled,
+          scopes: [...latestUser.scopes],
+        }
       }
     } catch (error) {
       if (requestId === latestEdit) apiError.value = errorMessage(error)
@@ -169,7 +169,7 @@ export function useUser() {
     modal.value = 'delete'
   }
 
-  /** Creates or updates a user depending on the current form mode. */
+  /** Saves the user's editable fields. */
   async function saveUser(event?: Event): Promise<void> {
     event?.preventDefault()
     if (saving.value) return
@@ -178,23 +178,20 @@ export function useUser() {
     apiError.value = ''
 
     const email = form.value.email.trim()
-    const password = form.value.password
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       formError.value = 'Enter a valid email address.'
-      return
-    }
-    if (!editing.value && !password.trim()) {
-      formError.value = 'Password is required.'
       return
     }
 
     saving.value = true
     try {
-      if (editing.value) {
-        await api.users.update(editing.value.id, { email, isOverlord: form.value.isOverlord })
-      } else {
-        await api.users.create({ email, password, isOverlord: form.value.isOverlord })
-      }
+      const user = editing.value
+      if (!user) return
+      await api.users.update(user.id, {
+        email,
+        isDisabled: form.value.isDisabled,
+        scopes: [...form.value.scopes],
+      })
 
       await loadUsers()
       if (!apiError.value) closeModal()
@@ -240,11 +237,11 @@ export function useUser() {
     editing,
     toDelete,
     form,
+    scopeOptions,
     formError,
     apiError,
     loadUsers,
     getUserById,
-    openCreate,
     openEdit,
     askDelete,
     confirmDelete,

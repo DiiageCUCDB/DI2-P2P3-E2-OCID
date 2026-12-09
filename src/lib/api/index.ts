@@ -9,7 +9,6 @@ import type {
   SaveRoleRequest,
   UpdateApplicationRequest,
   ApiUser,
-  CreateUserRequest,
   UpdateUserRequest,
 } from '@/types'
 import { client, USE_MOCK } from './client'
@@ -32,8 +31,6 @@ export const api = {
       client.query<Paged<ApiUser> | ApiUser[]>('/api/users', params, mock),
     get: (id: string, mock = USE_MOCK) =>
       client.get<ApiUser>(`/api/users/${encodeURIComponent(id)}`, mock),
-    create: (user: CreateUserRequest, mock = USE_MOCK) =>
-      client.post<ApiUser>('/api/users', user, mock),
     update: (id: string, user: UpdateUserRequest, mock = USE_MOCK) =>
       client.put<ApiUser>(`/api/users/${encodeURIComponent(id)}`, user, mock),
     remove: (id: string, mock = USE_MOCK) =>
@@ -59,6 +56,14 @@ export const api = {
       client.put<Role>(`/api/roles/${id}`, role, mock),
     /** 409 when the role is still assigned to users. */
     remove: (id: string, mock = USE_MOCK) => client.delete<void>(`/api/roles/${id}`, mock),
+  },
+  userRoles: {
+    queryUsers: (roleId: string, params: PageQuery = {}, mock = USE_MOCK) =>
+      client.query<Paged<ApiUser>>(`/api/user-roles/${encodeURIComponent(roleId)}`, params, mock),
+    assign: (userId: string, roleId: string, mock = USE_MOCK) =>
+      client.put<void>(`/api/user-roles/${encodeURIComponent(userId)}/${encodeURIComponent(roleId)}`, undefined, mock),
+    remove: (userId: string, roleId: string, mock = USE_MOCK) =>
+      client.delete<void>(`/api/user-roles/${encodeURIComponent(userId)}/${encodeURIComponent(roleId)}`, mock),
   },
   // ---- Applications ----
   applications: {

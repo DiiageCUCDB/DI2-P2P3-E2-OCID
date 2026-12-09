@@ -1,7 +1,7 @@
 import type { ScopeOption } from '@/types'
 
 /**
- * Scopes a role can be granted.
+ * Scope names accepted by the API for direct user, role and application grants.
  *
  * Mirror of `ScopeCatalog` in the API's `DbInitializer`: the API has no endpoint that lists scopes yet, and it
  * rejects (400) any name it does not know. Replace this with a call to the API once such an endpoint exists.
@@ -18,6 +18,10 @@ export const SCOPE_CATALOG: readonly ScopeOption[] = [
   { name: 'apps:read', description: 'Read applications' },
   { name: 'apps:write', description: 'Create and edit applications' },
   { name: 'logs:read', description: 'Read the audit log' },
+  { name: 'admin:read', description: 'Read administrative resources' },
+  { name: 'admin:write', description: 'Create and edit administrative resources' },
+  { name: 'admin:delete', description: 'Delete administrative resources' },
+  { name: 'account:read', description: 'Read account information' },
 ]
 
 /** Text shown for a scope name that is not in the catalogue (e.g. created directly in the database). */
