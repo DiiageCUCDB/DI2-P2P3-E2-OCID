@@ -27,7 +27,7 @@ onMounted(() => {
 
   const externalOutcome = route.query.external
   if (typeof externalOutcome === 'string') {
-    void router.replace({ path: ROUTES.connectors, query: { external: externalOutcome } })
+    void router.replace({ path: ROUTES.account, query: { external: externalOutcome } })
   }
 })
 </script>

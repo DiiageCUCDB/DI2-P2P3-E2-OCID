@@ -4,11 +4,6 @@ export type ExternalProvider = {
   enabled: boolean
 }
 
-export type ExternalSession = {
-  id: string
-  email: string
-}
-
 export type ExternalConnection = {
   provider: string
   email: string | null

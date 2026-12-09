@@ -1,0 +1,45 @@
+.connector-area-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.connector-area-view__tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.connector-area-view__tab {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border-radius: 7px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.connector-area-view__tab:hover {
+  color: #111827;
+}
+
+.connector-area-view__tab--active {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(17 24 39 / 12%);
+  color: #111827;
+}
+
+.connector-area-view__tab:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

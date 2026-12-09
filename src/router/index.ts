@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { api, ApiError } from '@/lib/api'
 import type { Page } from '@/types'
-import { ROUTES } from '@/types/routes'
+import { ACCOUNT_ROUTES, ROUTES } from '@/types/routes'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -135,10 +135,28 @@ const router = createRouter({
           meta: { title: 'Users', page: 'users' },
         },
         {
-          path: ROUTES.connectors,
-          name: 'connectors',
-          component: () => import('@/views/connectors/ExternalConnectionsView.vue'),
-          meta: { title: 'External connectors', page: 'connectors' },
+          path: ROUTES.account,
+          name: 'account',
+          component: () => import('@/layout/AccountAreaView.vue'),
+          meta: { title: 'Account', page: 'account' },
+          children: [
+            {
+              path: '',
+              redirect: (to) => ({ path: ACCOUNT_ROUTES.security, query: to.query }),
+            },
+            {
+              path: 'security',
+              name: 'account-security',
+              component: () => import('@/views/account/AccountSecurityView.vue'),
+              meta: { title: 'Security', page: 'account' },
+            },
+            {
+              path: 'applications',
+              name: 'account-applications',
+              component: () => import('@/views/account/AccountApplicationsView.vue'),
+              meta: { title: 'Applications and scopes', page: 'account' },
+            },
+          ],
           // Linking needs a real API session (cookie); without one, go sign in.
           beforeEnter: async (to) => {
             try {

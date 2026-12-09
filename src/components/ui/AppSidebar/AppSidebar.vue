@@ -21,7 +21,7 @@ const nav: [Page, string, Component][] = [
   ['users', 'Users', UsersRound],
   ['roles', 'Roles', ShieldCheck],
   ['applications', 'Applications', AppWindow],
-  ['connectors', 'External connectors', Link2],
+  ['account', 'Account', Link2],
   ['logs', 'Logs & monitoring', FileClock],
 ]
 

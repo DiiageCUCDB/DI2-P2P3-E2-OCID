@@ -7,7 +7,7 @@ export const ROUTES: Record<AuthScreen | Page, string> = {
   users: '/users',
   applications: '/applications',
   roles: '/roles',
-  connectors: '/connectors',
+  account: '/account',
   signin: '/signin',
   register: '/register',
   setup2fa: '/setup-2fa',
@@ -17,6 +17,12 @@ export const ROUTES: Record<AuthScreen | Page, string> = {
   terms: '/terms',
   privacy: '/privacy',
   help: '/help',
+}
+
+/** URLs for the account sections under the single account sidebar entry. */
+export const ACCOUNT_ROUTES = {
+  security: `${ROUTES.account}/security`,
+  applications: `${ROUTES.account}/applications`,
 }
 
 /** URLs of the application pages (`/applications`, `/applications/create`, `/applications/:id`, `.../edit`). */

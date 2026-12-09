@@ -52,13 +52,13 @@ export function useSignIn() {
   const providers = ref<ExternalProvider[]>([])
   const loadProviders = async () => {
     try {
-      const all = await api.auth.providers()
+      const all = await api.external.providers()
       if (active) providers.value = all.filter((provider) => provider.enabled)
     } catch {
       // No API (mock-only development): password sign-in stays available.
     }
   }
-  const federate = (provider: string) => window.location.assign(api.auth.loginUrl(provider))
+  const federate = (provider: string) => window.location.assign(api.external.loginUrl(provider))
 
   const back = () => {
     error.value = ''

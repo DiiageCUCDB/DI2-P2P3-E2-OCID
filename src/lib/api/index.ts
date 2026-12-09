@@ -1,5 +1,5 @@
 import type {
-  LogEntry, 
+  LogEntry,
   Application,
   ApplicationCredentials,
   CreateApplicationRequest,
@@ -13,7 +13,8 @@ import type {
   CreateUserRequest,
   ExternalConnection,
   ExternalProvider,
-  ExternalSession,
+  AccountProfile,
+  AccountSecurity,
   UpdateUserRequest,
 } from '@/types'
 import { API_URL } from './request'
@@ -32,19 +33,23 @@ export const api = {
     client.post<void>('/register', { email, password }, mock),
   verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
     client.post<void>('/2fa/verify', { method, code }, mock),
-  auth: {
-    providers: (mock = false) =>
-      client.get<ExternalProvider[]>('/api/external/providers', mock),
+  auth: {},
+  // External Identity Providers
+  external: {
+    providers: (mock = false) => client.get<ExternalProvider[]>('/api/external/providers', mock),
     loginUrl: (provider: string) =>
       `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/login`,
     linkUrl: (provider: string) =>
       `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/link`,
-    me: (mock = false) => client.get<ExternalSession>('/api/external/me', mock),
     connections: (mock = false) =>
       client.get<ExternalConnection[]>('/api/external/connections', mock),
     disconnect: (provider: string, mock = false) =>
       client.delete<void>(`/api/external/connections/${encodeURIComponent(provider)}`, mock),
-    logout: (mock = false) => client.post<void>('/api/external/logout', undefined, mock),
+  },
+  // ---- Account ----
+  account: {
+    me: (mock = false) => client.get<AccountProfile>('/api/account/me', mock),
+    security: (mock = false) => client.get<AccountSecurity>('/api/account/security', mock),
   },
   // ---- Users ----
   users: {
