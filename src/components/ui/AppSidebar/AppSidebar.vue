@@ -2,6 +2,7 @@
 import {
   AppWindow,
   FileClock,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   ShieldCheck,
@@ -19,6 +20,7 @@ const nav: [Page, string, Component][] = [
   ['dashboard', 'Dashboard', LayoutDashboard],
   ['users', 'Users', UsersRound],
   ['roles', 'Roles', ShieldCheck],
+  ['scopes', 'Scopes', KeyRound],
   ['applications', 'Applications', AppWindow],
   ['logs', 'Logs & monitoring', FileClock],
 ]
