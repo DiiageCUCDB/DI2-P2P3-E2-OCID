@@ -3,6 +3,10 @@ import { DEMO_EMAIL, DEMO_PASSWORD } from '@/lib/data/oidc'
 import { bodyOf, type MockRoutes } from './helpers'
 
 const MOCK_TOKEN = 'mock-token'
+const MOCK_ACCOUNTS = new Map([
+  [DEMO_EMAIL.toLowerCase(), DEMO_PASSWORD],
+  ['visitor@example.com', 'visitor-password'],
+])
 
 export const authMocks: MockRoutes = {
   'POST /logout': () => undefined,
@@ -11,9 +15,10 @@ export const authMocks: MockRoutes = {
     const { email = '', password = '' } = bodyOf<{ email: string; password: string }>(ctx)
     if (email.toLowerCase().includes('locked'))
       throw new ApiError('This account is locked. Contact your administrator.', 423)
-    if (email.toLowerCase() !== DEMO_EMAIL || password !== DEMO_PASSWORD)
+    const normalizedEmail = email.trim().toLowerCase()
+    if (MOCK_ACCOUNTS.get(normalizedEmail) !== password)
       throw new ApiError('Invalid email or password.', 401)
-    return { token: MOCK_TOKEN, email: DEMO_EMAIL }
+    return { token: MOCK_TOKEN, email: normalizedEmail }
   },
 
   'POST /register': (ctx) => {

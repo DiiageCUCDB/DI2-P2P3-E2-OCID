@@ -24,8 +24,30 @@ When('I press the button labelled {string}', (label: string) => {
   cy.get(`[aria-label="${label}"]`).click()
 })
 
+When('I submit an empty email address', () => {
+  cy.get('[aria-label="Email address"]').clear()
+  cy.contains('button', 'Next').click()
+})
+
+When('I submit an empty password', () => {
+  cy.get('[aria-label="Password"]').clear()
+  cy.contains('button', 'Sign in').click()
+})
+
+When('I return to the email entry step', () => {
+  cy.get('[aria-label="Back"]').click()
+})
+
+Then('the email address remains {string}', (email: string) => {
+  cy.get('[aria-label="Email address"]').should('have.value', email)
+})
+
 When('I choose authenticator code verification', () => {
   cy.contains('button', 'Authenticator code (MFA)').click()
+})
+
+When('I choose passkey verification', () => {
+  cy.contains('button', 'Passkey').click()
 })
 
 When('I open the {string} page', (name: string) => {

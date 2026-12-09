@@ -37,3 +37,13 @@ Feature: User directory management
     Given the seeded user "alex.dupont@example.com"
     When the administrator deletes that user
     Then the deleted user is no longer listed
+
+  Scenario: The administrator updates a user's email address
+    Given the seeded user "alex.dupont@example.com"
+    When the administrator changes the email of that user to "alexander.dupont@example.com"
+    Then the updated email is listed and the previous email is gone
+
+  Scenario: Canceling a user edit keeps the original email address
+    Given the seeded user "alex.dupont@example.com"
+    When the administrator changes that user's email to "temporary@example.com" but cancels
+    Then the original email remains listed and the edit is closed

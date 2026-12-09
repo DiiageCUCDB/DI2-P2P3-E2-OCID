@@ -37,3 +37,14 @@ Feature: Audit log review
     Given an unknown audit event ID "not-a-real-event"
     When the administrator opens that event
     Then the audit event is reported as not found
+
+  Scenario: Returning from an event detail restores the audit log list
+    Given the seeded audit events
+    When the administrator opens the failed sign-in event and returns to the log list
+    Then all seeded audit events are listed
+
+  Scenario: Clearing a log search restores the unfiltered events
+    Given the seeded audit events
+    When the administrator filters logs by user ID "018f0000-0000-7000-8000-000000000103"
+    And the administrator clears the audit log search
+    Then all seeded audit events are listed

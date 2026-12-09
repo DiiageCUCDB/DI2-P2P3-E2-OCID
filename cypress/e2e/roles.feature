@@ -37,3 +37,33 @@ Feature: Role and scope management
     Given the built-in "support" role
     When the administrator deletes the role
     Then the deleted role is no longer listed
+
+  Scenario: Opening a role shows its description and granted scopes
+    Given the built-in "support" role
+    When the administrator opens the details of that role
+    Then the role detail shows its description and scopes
+
+  Scenario: The administrator renames a role and updates its description
+    Given the built-in "support" role
+    When the administrator renames the support role to "support-lead"
+    Then the renamed role is shown in its detail view
+
+  Scenario: Searching for an unknown role shows an empty state
+    Given the seeded role catalog
+    When the administrator searches roles for "no-such-role"
+    Then the role catalog shows no matches
+
+  Scenario: The scope catalog can be searched by description
+    Given a new role form
+    When the administrator searches scopes for "Read users"
+    Then only the "users:read" scope is available
+
+  Scenario: Selecting a scope namespace grants all of its scopes
+    Given a new role named "User manager"
+    When the administrator selects every "users" scope for the role
+    Then the role details show the "users:read" and "users:write" scopes
+
+  Scenario: Removing a scope from a role revokes that grant
+    Given the built-in "support" role
+    When the administrator removes the "users:read" scope from the role
+    Then the role details no longer include the "users:read" scope

@@ -55,3 +55,28 @@ Feature: Client application management
     Given an existing application named "Public Demo App"
     When the administrator deletes that application
     Then the deleted application is no longer listed
+
+  Scenario: Opening an application shows its redirect URI and consent policy
+    Given an existing application named "Internal CRM"
+    When the administrator opens the details of that application
+    Then the application detail shows its callback and consent settings
+
+  Scenario: The administrator updates an application's name and callback URI
+    Given an existing application named "Internal CRM"
+    When the administrator renames it to "Customer CRM" with callback "https://customer.example.com/callback"
+    Then the application detail shows the updated callback
+
+  Scenario: A confidential client secret can be regenerated after confirmation
+    Given an existing application named "Admin Dashboard"
+    When the administrator confirms secret regeneration
+    Then the one-time client secret is displayed
+
+  Scenario: A public application has no secret regeneration action
+    Given an existing application named "Public Demo App"
+    When the administrator opens the details of that application
+    Then secret regeneration is not available
+
+  Scenario: Searching for an unknown application shows an empty state
+    Given the registered client applications
+    When the administrator searches applications for "no-such-application"
+    Then the application catalog shows no matches
