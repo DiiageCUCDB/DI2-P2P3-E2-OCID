@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { api, ApiError } from '@/lib/api'
 import type { Page } from '@/types'
-import { ROUTES } from '@/types/routes'
+import { ACCOUNT_ROUTES, ROUTES } from '@/types/routes'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -17,8 +18,59 @@ const router = createRouter({
     {
       path: ROUTES.signin,
       name: 'signin',
-      component: () => import('@/views/test.vue'),
+      component: () => import('@/views/auth/sign/SignInView.vue'),
       meta: { title: 'Sign in' },
+    },
+    {
+      path: ROUTES.register,
+      name: 'register',
+      component: () => import('@/views/auth/register/RegisterView.vue'),
+      meta: { title: 'Create your account' },
+    },
+    {
+      path: ROUTES.setup2fa,
+      name: 'setup2fa',
+      component: () => import('@/views/auth/2fa/SetupTwoFactorView.vue'),
+      meta: { title: 'Set up two-factor authentication' },
+    },
+    {
+      path: ROUTES.twofactor,
+      name: 'twofactor',
+      component: () => import('@/views/auth/2fa/TwoFactorView.vue'),
+      meta: { title: 'Verify it’s you' },
+    },
+    {
+      path: ROUTES.consent,
+      name: 'consent',
+      component: () => import('@/views/auth/consent/ConsentView.vue'),
+      meta: { title: 'Authorize access' },
+    },
+    {
+      path: ROUTES.callback,
+      name: 'callback',
+      component: () => import('@/views/auth/callback/CallbackView.vue'),
+      meta: { title: 'Signing you in' },
+    },
+    {
+      path: ROUTES.terms,
+      name: 'terms',
+      component: () => import('@/views/auth/annex/AnnexView.vue'),
+      props: { kind: 'terms' },
+      meta: { title: 'Terms of use' },
+    },
+    {
+      path: ROUTES.privacy,
+      name: 'privacy',
+      component: () => import('@/views/auth/annex/AnnexView.vue'),
+      props: { kind: 'privacy' },
+      meta: { title: 'Privacy & cookies' },
+    },
+    {
+      path: ROUTES.help,
+      name: 'help',
+      component: () => import('@/views/auth/annex/AnnexView.vue'),
+      props: { kind: 'help' },
+      meta: { title: 'Help' },
     },
     // Signed-in area: one sidebar + header shared by every page below, which keep their own URL.
     {
@@ -81,6 +133,41 @@ const router = createRouter({
           name: 'user',
           component: () => import('@/views/user/UserView.vue'),
           meta: { title: 'Users', page: 'users' },
+        },
+        {
+          path: ROUTES.account,
+          name: 'account',
+          component: () => import('@/layout/AccountAreaView.vue'),
+          meta: { title: 'Account', page: 'account' },
+          children: [
+            {
+              path: '',
+              redirect: (to) => ({ path: ACCOUNT_ROUTES.security, query: to.query }),
+            },
+            {
+              path: 'security',
+              name: 'account-security',
+              component: () => import('@/views/account/AccountSecurityView.vue'),
+              meta: { title: 'Security', page: 'account' },
+            },
+            {
+              path: 'applications',
+              name: 'account-applications',
+              component: () => import('@/views/account/AccountApplicationsView.vue'),
+              meta: { title: 'Applications and scopes', page: 'account' },
+            },
+          ],
+          // Linking needs a real API session (cookie); without one, go sign in.
+          beforeEnter: async (to) => {
+            try {
+              await api.account.me()
+              return true
+            } catch (error) {
+              // Let the page show "API unreachable" and other errors itself.
+              if (!(error instanceof ApiError) || error.status !== 401) return true
+              return { path: ROUTES.signin, query: to.query }
+            }
+          },
         },
         {
           path: ROUTES.logs,
