@@ -1,0 +1,124 @@
+@use '../../../styles/forms' as forms;
+
+.register-view__title {
+  font-size: var(--font-size-h1);
+  line-height: 1.3333;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-secondary);
+}
+
+.register-view__text {
+  margin-top: 0.375rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+  color: var(--color-text-muted);
+}
+
+.register-view__row {
+  margin-bottom: 1.25rem;
+  @include forms.error-notice;
+}
+
+.register-view__icon {
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.register-view__form {
+  & > :not(:last-child) {
+    margin-block-start: 0;
+    margin-block-end: 1rem;
+  }
+}
+
+.register-view__input {
+}
+
+.register-view__field {
+  position: relative;
+}
+
+.register-view__input-2 {
+}
+
+.register-view__button {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  translate: 0 -50%;
+  color: var(--color-text-subtle);
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.register-view__list {
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-muted);
+  padding: 0.875rem;
+  & > :not(:last-child) {
+    margin-block-start: 0;
+    margin-block-end: 0.375rem;
+  }
+}
+
+.register-view__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+}
+
+.register-view__item--ok {
+  color: var(--color-success-dark);
+}
+
+.register-view__item--pending {
+  color: var(--color-text-muted);
+}
+
+.register-view__input-3 {
+}
+
+.register-view__text-2 {
+  margin-top: 0.375rem;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  color: var(--color-error);
+}
+
+.register-view__button-2 {
+}
+
+.register-view__spinner {
+  animation: spin 1s linear infinite;
+}
+
+.register-view__input {
+  @include forms.input-control;
+}
+
+.register-view__input--with-icon {
+  padding-right: 2.75rem;
+}
+
+.register-view__input--code {
+  text-align: center;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 1.125rem;
+  line-height: 1.5556;
+  letter-spacing: 0.5em;
+}
+
+.register-view__submit {
+  @include forms.primary-button;
+}
+
+.register-view__submit--spaced {
+  margin-top: 1.5rem !important;
+}

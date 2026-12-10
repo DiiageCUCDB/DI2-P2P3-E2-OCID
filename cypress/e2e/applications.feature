@@ -1,68 +1,82 @@
-@applications
-Feature: Client applications
+Feature: Client application management
   As an administrator
-  I want to register and manage the client applications
-  So that they can sign users in through the Security Server
+  I want to register and maintain client applications
+  So that each application has the correct identity and requested scopes
 
-  # Runs against the mocked API (VITE_USE_MOCK=true): three applications are seeded.
+  Scenario: The applications list shows each client and its type
+    Given the registered client applications
+    When the administrator opens client applications
+    Then all registered applications show their client type and ID
 
-  Background:
-    Given I visit "/applications"
+  Scenario: The applications list shows requested scopes
+    Given the registered client applications
+    When the administrator opens client applications
+    Then each application shows the scopes it can request
 
-  Scenario: Listing and searching the applications
-    Then I should see "Admin Dashboard"
-    And I should see "Public Demo App"
-    When I search the applications for "crm"
-    Then I should see "Internal CRM"
-    And I should not see "Public Demo App"
+  Scenario: The administrator searches applications by name
+    Given the registered client applications
+    When the administrator searches applications for "Internal CRM"
+    Then only the "Internal CRM" application is listed
 
-  Scenario: Registering a confidential application shows its secret once
-    When I click on "New application"
-    And I enter "Billing portal" in the "Name" field
-    And I enter "https://billing.example.com/callback" in the "Allowed redirect URIs" field
-    And I press the "Create application" button
-    Then I should see the one-time client secret
-    When I press the "I have copied it" button
-    Then I should see the heading "Billing portal"
-    And I should see "https://billing.example.com/callback"
-    And I should not see "I have copied it"
+  Scenario: The administrator searches applications by client ID
+    Given the registered client applications
+    When the administrator searches applications for "public-demo"
+    Then only the "Public Demo App" application is listed
 
-  Scenario: Registering a public application goes straight to its page
-    When I click on "New application"
-    And I enter "Mobile app" in the "Name" field
-    And I choose the public client type
-    And I press the "Create application" button
-    Then I should see the heading "Mobile app"
-    And I should see "Public client: no secret, signs in with PKCE."
+  Scenario: Registering a confidential application reveals its credentials once
+    Given a new application named "Audit Portal"
+    When the administrator registers the confidential application
+    Then the one-time client secret is displayed
+    And the generated client ID is displayed
+    When the administrator finishes storing the client secret
+    Then the new application details are shown
 
-  Scenario: An invalid redirect URI is refused before the request
-    When I click on "New application"
-    And I enter "Unsafe app" in the "Name" field
-    And I enter "http://evil.example.com/callback" in the "Allowed redirect URIs" field
-    And I press the "Create application" button
-    Then I should see "Invalid redirect URI: http://evil.example.com/callback"
-    And I should be on "/applications/create"
+  Scenario: An application cannot be registered without a name
+    Given a new application form
+    When the administrator submits the application without a name
+    Then the application name is required
 
-  Scenario: Editing an application
-    When I click on "Internal CRM"
-    And I press the "Edit" link
-    Then I should see "The client type cannot be changed after creation."
-    When I enter "Internal CRM v2" in the "Name" field
-    And I press the "Save changes" button
-    Then I should see the heading "Internal CRM v2"
+  Scenario: An application rejects an insecure remote redirect URI
+    Given a new application named "Unsafe Redirect Client"
+    When the administrator submits an insecure remote redirect URI
+    Then the redirect URI is rejected with a validation message
 
-  Scenario: Regenerating the secret of a confidential application
-    When I click on "Admin Dashboard"
-    And I press the "Regenerate secret" button
-    And I press the "Regenerate" button in the dialog
-    Then I should see the one-time client secret
+  Scenario: The administrator adds a scope to an application
+    Given the registered client applications
+    When the administrator adds the "logs:read" scope to "Internal CRM"
+    Then the application details include the "logs:read" scope
 
-  Scenario: A public application has no secret to regenerate
-    When I click on "Public Demo App"
-    Then I should not see "Regenerate secret"
+  Scenario: Registering a public application does not create a secret
+    Given a new application named "Public Status Client"
+    When the administrator registers a public application
+    Then the public application details are shown without a client secret
 
-  Scenario: Deleting an application from the list
-    When I press the button labelled "Delete Public Demo App"
-    And I press the "Delete" button in the dialog
-    Then I should see "Application \"Public Demo App\" deleted."
-    And there should be 2 applications in the table
+  Scenario: Deleting an application removes it from the list
+    Given an existing application named "Public Demo App"
+    When the administrator deletes that application
+    Then the deleted application is no longer listed
+
+  Scenario: Opening an application shows its redirect URI and consent policy
+    Given an existing application named "Internal CRM"
+    When the administrator opens the details of that application
+    Then the application detail shows its callback and consent settings
+
+  Scenario: The administrator updates an application's name and callback URI
+    Given an existing application named "Internal CRM"
+    When the administrator renames it to "Customer CRM" with callback "https://customer.example.com/callback"
+    Then the application detail shows the updated callback
+
+  Scenario: A confidential client secret can be regenerated after confirmation
+    Given an existing application named "Admin Dashboard"
+    When the administrator confirms secret regeneration
+    Then the one-time client secret is displayed
+
+  Scenario: A public application has no secret regeneration action
+    Given an existing application named "Public Demo App"
+    When the administrator opens the details of that application
+    Then secret regeneration is not available
+
+  Scenario: Searching for an unknown application shows an empty state
+    Given the registered client applications
+    When the administrator searches applications for "no-such-application"
+    Then the application catalog shows no matches

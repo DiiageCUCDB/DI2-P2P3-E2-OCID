@@ -1,5 +1,5 @@
 import type {
-  LogEntry, 
+  LogEntry,
   Application,
   ApplicationCredentials,
   CreateApplicationRequest,
@@ -11,9 +11,15 @@ import type {
   SaveRoleRequest,
   UpdateApplicationRequest,
   ApiUser,
+  EnrollMethod,
   CreateUserRequest,
+  ExternalConnection,
+  ExternalProvider,
+  AccountProfile,
+  AccountSecurity,
   UpdateUserRequest,
 } from '@/types'
+import { API_URL } from './request'
 import { client, USE_MOCK } from './client'
 
 export { ApiError, errorMessage } from './errors'
@@ -22,12 +28,33 @@ const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
-  // login: (email: string, password: string, mock = USE_MOCK) =>
-  //   client.post<AuthResponse>('/login', { email, password }, mock),
-  // register: (email: string, password: string, mock = USE_MOCK) =>
-  //   client.post<{ email: string }>('/register', { email, password }, mock),
-  // verifyTwoFactor: (method: 'mfa' | 'passkey', code?: string, mock = USE_MOCK) =>
-  //   client.post<TwoFactorResponse>('/2fa/verify', { method, code }, mock),
+  // Password and 2FA endpoints are not implemented by the API yet: mocked with VITE_USE_MOCK.
+  login: (email: string, password: string, mock = USE_MOCK) =>
+    client.post<void>('/login', { email, password }, mock),
+  register: (email: string, password: string, mock = USE_MOCK) =>
+    client.post<void>('/register', { email, password }, mock),
+  verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
+    client.post<void>('/2fa/verify', { method, code }, mock),
+  auth: {
+    logout: (mock = USE_MOCK) => client.post<void>('/logout', undefined, mock),
+  },
+  // External Identity Providers
+  external: {
+    providers: (mock = false) => client.get<ExternalProvider[]>('/api/external/providers', mock),
+    loginUrl: (provider: string) =>
+      `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/login`,
+    linkUrl: (provider: string) =>
+      `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/link`,
+    connections: (mock = false) =>
+      client.get<ExternalConnection[]>('/api/external/connections', mock),
+    disconnect: (provider: string, mock = false) =>
+      client.delete<void>(`/api/external/connections/${encodeURIComponent(provider)}`, mock),
+  },
+  // ---- Account ----
+  account: {
+    me: (mock = false) => client.get<AccountProfile>('/api/account/me', mock),
+    security: (mock = false) => client.get<AccountSecurity>('/api/account/security', mock),
+  },
   // ---- Users ----
   users: {
     list: (params: PageQuery = {}, mock = USE_MOCK) =>

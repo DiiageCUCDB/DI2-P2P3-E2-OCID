@@ -1,1 +1,1 @@
-export type Page = 'dashboard' | 'users' | 'applications' | 'logs' | 'roles' | 'scopes'
+export type Page = 'dashboard' | 'users' | 'applications' | 'logs' | 'roles' | 'scopes' | 'account'

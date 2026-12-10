@@ -27,6 +27,14 @@ const mockLogs: LogEntry[] = [
     applicationId: '018f0000-0000-7000-8000-000000000203',
     ipAddress: '91.168.42.10',
   },
+  {
+    id: '018f0000-0000-7000-8000-000000000004',
+    event: 'mfa.challenge.attempted',
+    timestamp: '2026-01-03T14:05:00Z',
+    userId: '018f0000-0000-7000-8000-000000000103',
+    applicationId: '018f0000-0000-7000-8000-000000000203',
+    ipAddress: '91.168.42.10',
+  },
 ]
 
 export const logsMocks: MockRoutes = {

@@ -66,8 +66,11 @@ npm run test:e2e:dev    # interactive Cypress runner
 Run only some scenarios with tags (e.g. `@smoke` above a `Feature:` or `Scenario:`):
 
 ```sh
-npx cypress run --e2e --env tags=@smoke
+npx cypress run --e2e --expose tags=@smoke
 ```
+
+Preview behavior that is not implemented yet is documented in `@planned` scenarios and excluded from
+the default suite. Run those acceptance scenarios explicitly with `npx cypress run --e2e --expose tags=@planned`.
 
 Reports are written to `cypress/reports/` (HTML and JSON). Reusable steps live in
 `cypress/support/step_definitions/common.steps.ts`; add a new `*.steps.ts` file there for steps

@@ -16,4 +16,5 @@ export const PAGE_TITLES: Record<Page, [string, string]> = {
   applications: ['Client applications', 'Control integrations and their permissions.'],
   logs: ['Logs & monitoring', 'Review recent events across your organization.'],
   scopes: ['Scopes', 'Browse the permissions that roles, users and applications can be granted.'],
+  account: ['Account', 'Manage your account settings and connected accounts.'],
 }

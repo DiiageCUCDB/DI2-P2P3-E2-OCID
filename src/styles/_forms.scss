@@ -1,15 +1,6 @@
 // Shared form controls used by the sign-in / register / two-factor pages.
 
-@mixin input-control {
-  height: 2.75rem;
-  width: 100%;
-  border-radius: 0.5rem;
-  border-style: solid;
-  border-width: 1px;
-  border-color: var(--color-border-strong);
-  background-color: var(--color-white);
-  padding-inline: 0.875rem;
-  font-size: 15px;
+@mixin interactive-transition {
   transition-property:
     color,
     background-color,
@@ -33,6 +24,45 @@
     pointer-events;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
+}
+
+@mixin notice-base {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  padding: 0.875rem;
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+}
+
+@mixin info-notice {
+  @include notice-base;
+  border-color: var(--color-primary-soft-strong);
+  background-color: var(--color-blue-50);
+  color: var(--color-primary-ink);
+}
+
+@mixin error-notice {
+  @include notice-base;
+  border-color: var(--color-error-border-strong);
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+@mixin input-control {
+  height: 2.75rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border-strong);
+  background-color: var(--color-white);
+  padding-inline: 0.875rem;
+  font-size: var(--font-size-base);
+  @include interactive-transition;
   outline-style: none;
   &:focus {
     border-color: var(--color-primary);
@@ -49,32 +79,10 @@
   gap: 0.5rem;
   border-radius: 0.5rem;
   background-color: var(--color-primary);
-  font-size: 15px;
+  font-size: var(--font-size-base);
   font-weight: 700;
   color: var(--color-white);
-  transition-property:
-    color,
-    background-color,
-    border-color,
-    outline-color,
-    text-decoration-color,
-    fill,
-    stroke,
-    opacity,
-    box-shadow,
-    transform,
-    translate,
-    scale,
-    rotate,
-    filter,
-    -webkit-backdrop-filter,
-    backdrop-filter,
-    display,
-    content-visibility,
-    overlay,
-    pointer-events;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  @include interactive-transition;
   &:hover {
     background-color: var(--color-primary-hover);
   }
