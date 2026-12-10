@@ -1,12 +1,10 @@
 export class User {
   id: string = ''
   email: string = ''
-  isOverlord: boolean = false
+  isDisabled: boolean = false
   createdAt: string = ''
   updatedAt: string = ''
-
-  //userRoles: Role[] = [];
-  userScopes: UserScope[] = []
+  scopes: string[] = []
 
   constructor(data?: Partial<User>) {
     Object.assign(this, data)
@@ -19,20 +17,15 @@ export class User {
 export type ApiUser = {
   id: string
   email: string
-  isOverlord: boolean
+  isDisabled: boolean
   createdAt: string
   updatedAt: string
+  scopes: string[]
 }
 
-export type CreateUserRequest = {
-  email: string
-  password: string
-  isOverlord: boolean
-}
+export type UpdateUserRequest = Pick<ApiUser, 'email' | 'isDisabled' | 'scopes'>
 
-export type UpdateUserRequest = Pick<ApiUser, 'email' | 'isOverlord'>
-
-export type UserFormValues = CreateUserRequest
+export type UserFormValues = UpdateUserRequest
 
 export type UserAvatarTone = 'sky' | 'violet' | 'amber' | 'rose' | 'emerald'
 

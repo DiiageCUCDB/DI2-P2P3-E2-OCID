@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pencil, Plus, Search, Trash2 } from '@lucide/vue'
+import { Pencil, Search, Trash2 } from '@lucide/vue'
 import { AlertBanner, ConfirmModal, PageIntro, TablePagination, UserFormModal } from '@/components/ui'
 import { useUser } from '@/composables/user/useUser'
 
@@ -15,12 +15,11 @@ const {
   saving,
   modal,
   closeModal,
-  editing,
   toDelete,
   form,
+  scopeOptions,
   formError,
   apiError,
-  openCreate,
   openEdit,
   askDelete,
   confirmDelete,
@@ -46,14 +45,7 @@ const formatDate = (date: string): string => {
 
 <template>
   <div class="users-view">
-    <PageIntro page="users">
-      <template #action>
-        <button type="button" class="users-view__primary-button" @click="openCreate">
-          <Plus :size="18" />
-          New user
-        </button>
-      </template>
-    </PageIntro>
+    <PageIntro page="users" />
 
     <AlertBanner v-if="apiError && !modal">{{ apiError }}</AlertBanner>
 
@@ -77,7 +69,7 @@ const formatDate = (date: string): string => {
           <thead class="users-view__head">
             <tr>
               <th class="users-view__head-cell">User</th>
-              <th class="users-view__head-cell-2">Role</th>
+              <th class="users-view__head-cell-2">Account status</th>
               <th class="users-view__head-cell-3">Created</th>
               <th class="users-view__head-cell-4">Actions</th>
             </tr>
@@ -120,7 +112,7 @@ const formatDate = (date: string): string => {
               <td class="users-view__cell-2">
                 <div class="users-view__row-3">
                   <span class="users-view__card">
-                    {{ u.isOverlord ? 'Administrator' : 'Standard user' }}
+                    {{ u.isDisabled ? 'Disabled' : 'Active' }}
                   </span>
                 </div>
               </td>
@@ -166,9 +158,9 @@ const formatDate = (date: string): string => {
   </div>
 
   <UserFormModal
-    v-if="modal === 'create'"
+    v-if="modal === 'edit'"
     v-model:form="form"
-    :editing="!!editing"
+    :scope-options="scopeOptions"
     :form-error="formError"
     :api-error="apiError"
     :saving="saving"

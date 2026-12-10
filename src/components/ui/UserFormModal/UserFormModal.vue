@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { X } from '@lucide/vue'
-import type { UserFormValues } from '@/types'
+import type { ScopeOption, UserFormValues } from '@/types'
+import ScopePicker from '../ScopePicker/ScopePicker.vue'
 
 defineModel<UserFormValues>('form', { required: true })
 
 withDefaults(
   defineProps<{
-    editing: boolean
+    scopeOptions: readonly ScopeOption[]
     formError?: string
     apiError?: string
     saving?: boolean
@@ -30,20 +31,16 @@ const emit = defineEmits<{
       class="user-modal"
       role="dialog"
       aria-modal="true"
-      :aria-label="editing ? 'Edit user' : 'Create user'"
+      aria-label="Edit user"
     >
       <header class="user-modal__header">
         <div>
           <h2 class="user-modal__title">
-            {{ editing ? 'Edit user' : 'New user' }}
+            Edit user
           </h2>
 
           <p class="user-modal__subtitle">
-            {{
-              editing
-                ? 'Update the user information.'
-                : 'Enter the information for the new user.'
-            }}
+            Update the user information and direct scopes.
           </p>
         </div>
 
@@ -78,37 +75,31 @@ const emit = defineEmits<{
           />
         </div>
 
-        <div v-if="!editing" class="user-modal__field">
-          <label for="user-password" class="user-modal__label">
-            Password
-          </label>
-
-          <input
-            id="user-password"
-            v-model="form.password"
-            class="user-modal__input"
-            type="password"
-            placeholder="Enter a password"
-            autocomplete="new-password"
-            required
-          />
-        </div>
-
         <div class="user-modal__permission">
           <label class="user-modal__checkbox-label">
             <input
-              v-model="form.isOverlord"
+              v-model="form.isDisabled"
               type="checkbox"
               class="user-modal__checkbox"
             />
 
             <span>
-              <strong>Administrator</strong>
+              <strong>Disable account</strong>
               <small>
-                Grant administrator privileges to this user.
+                Prevent this user from signing in.
               </small>
             </span>
           </label>
+        </div>
+
+        <div class="user-modal__field">
+          <label class="user-modal__label">Direct scopes</label>
+          <ScopePicker
+            v-model="form.scopes"
+            :options="scopeOptions"
+            :disabled="saving"
+            empty-text="Use “Add scopes” to grant direct permissions to this user."
+          />
         </div>
 
         <p v-if="formError" class="user-modal__error">
@@ -137,9 +128,7 @@ const emit = defineEmits<{
             {{
               saving
                 ? 'Saving...'
-                : editing
-                  ? 'Save changes'
-                  : 'Create user'
+                : 'Save changes'
             }}
           </button>
         </footer>
