@@ -17,6 +17,9 @@ import type {
   AccountProfile,
   AccountSecurity,
   UpdateUserRequest,
+  Passkey,
+  PasskeyOptions,
+  PasskeySignInResult,
 } from '@/types'
 import { API_URL } from './request'
 import { client, USE_MOCK } from './client'
@@ -48,6 +51,26 @@ export const api = {
       client.get<ExternalConnection[]>('/api/external/connections', mock),
     disconnect: (provider: string, mock = false) =>
       client.delete<void>(`/api/external/connections/${encodeURIComponent(provider)}`, mock),
+  },
+  // ---- Passkeys (WebAuthn) ----
+  // Each ceremony is two calls: "options" returns a single-use challenge, "verify" sends the signed answer.
+  passkeys: {
+    registerOptions: <T>(mock = false) =>
+      client.post<PasskeyOptions<T>>('/api/auth/passkey/register/options', undefined, mock),
+    registerVerify: (flowId: string, credential: unknown, name?: string, mock = false) =>
+      client.post<Passkey>('/api/auth/passkey/register/verify', { flowId, credential, name }, mock),
+    loginOptions: <T>(mock = false) =>
+      client.post<PasskeyOptions<T>>('/api/auth/passkey/login/options', undefined, mock),
+    /** On success the API opens the session cookie, like an external sign-in. */
+    loginVerify: (flowId: string, credential: unknown, mock = false) =>
+      client.post<PasskeySignInResult>(
+        '/api/auth/passkey/login/verify',
+        { flowId, credential },
+        mock,
+      ),
+    list: (mock = false) => client.get<Passkey[]>('/api/account/passkeys', mock),
+    remove: (id: string, mock = false) =>
+      client.delete<void>(`/api/account/passkeys/${encodeURIComponent(id)}`, mock),
   },
   // ---- Account ----
   account: {

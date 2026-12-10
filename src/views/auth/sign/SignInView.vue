@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertTriangle, ArrowLeft, Eye, EyeOff, Info, Loader2 } from '@lucide/vue'
+import { AlertTriangle, ArrowLeft, Eye, EyeOff, KeyRound, Info, Loader2 } from '@lucide/vue'
 import { onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountChip, AuthShell } from '@/components/ui'
@@ -77,13 +77,24 @@ onMounted(() => {
         <button class="sign-in-view__button-2">Next</button>
       </form>
 
-      <div v-if="s.providers.value.length" class="sign-in-view__hint">
+      <div v-if="s.providers.value.length || s.passkeySupported" class="sign-in-view__hint">
         <span class="sign-in-view__text-2" />
         or
         <span class="sign-in-view__text-3" />
       </div>
 
       <div class="sign-in-view__box">
+        <button
+          v-if="s.passkeySupported"
+          type="button"
+          class="sign-in-view__secondary-button"
+          :disabled="s.passkeyLoading.value"
+          @click="s.passkey"
+        >
+          <Loader2 v-if="s.passkeyLoading.value" :size="18" class="sign-in-view__spinner-2" />
+          <KeyRound v-else :size="18" aria-hidden="true" />
+          {{ s.passkeyLoading.value ? 'Waiting for your passkey...' : 'Sign in with a passkey' }}
+        </button>
         <button
           v-for="provider in s.providers.value"
           :key="provider.id"
