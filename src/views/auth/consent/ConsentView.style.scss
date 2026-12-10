@@ -1,0 +1,152 @@
+@use '../../../styles/forms' as forms;
+
+.consent-view__row {
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.consent-view__icon-box {
+  display: grid;
+  height: 2.75rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.75rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.consent-view__title {
+  font-size: var(--font-size-h2);
+  line-height: 1.375;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-secondary);
+}
+
+.consent-view__text {
+  margin-bottom: 1rem;
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+  color: var(--color-text-muted);
+}
+
+.consent-view__list {
+  border-radius: 0.75rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border);
+  & > :not(:last-child) {
+    border-bottom-style: solid;
+    border-top-style: solid;
+    border-top-width: 0;
+    border-bottom-width: 1px;
+    border-color: var(--color-surface-subtle);
+  }
+}
+
+.consent-view__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.consent-view__icon-box-2 {
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.5rem;
+  background-color: var(--color-blue-50);
+  color: var(--color-primary);
+}
+
+.consent-view__box {
+  min-width: 0;
+  flex: 1;
+}
+
+.consent-view__text-2 {
+  font-size: var(--font-size-label);
+  line-height: 1.4286;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.consent-view__hint {
+  margin-top: 0.125rem;
+  font-size: var(--font-size-small);
+  line-height: 1.3333;
+  color: var(--color-text-muted);
+}
+
+.consent-view__code {
+  flex-shrink: 0;
+  border-radius: 0.375rem;
+  background-color: var(--color-surface-subtle);
+  padding-inline: 0.5rem;
+  padding-block: 0.25rem;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.consent-view__hint-2 {
+  margin-top: 1rem;
+  font-size: var(--font-size-small);
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.consent-view__text-3 {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  word-break: break-all;
+  color: var(--color-text-secondary);
+}
+
+.consent-view__grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.consent-view__secondary-button {
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-border-strong);
+  background-color: var(--color-white);
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+  font-weight: 700;
+  color: var(--color-text-strong);
+  @include forms.interactive-transition;
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.consent-view__primary-button {
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  font-size: var(--font-size-small);
+  line-height: 1.4286;
+  font-weight: 700;
+  color: var(--color-white);
+  @include forms.interactive-transition;
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+}

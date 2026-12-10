@@ -4,6 +4,9 @@ import { addCucumberPreprocessorPlugin } from '@badeball/cypress-cucumber-prepro
 import { createEsbuildPlugin } from '@badeball/cypress-cucumber-preprocessor/esbuild'
 
 export default defineConfig({
+  expose: {
+    tags: 'not @planned',
+  },
   e2e: {
     // Gherkin features, plus the classic Cypress specs that already exist
     specPattern: ['cypress/e2e/**/*.feature', 'cypress/e2e/**/*.{cy,spec}.{js,jsx,ts,tsx}'],
@@ -22,6 +25,7 @@ export default defineConfig({
       return config
     },
   },
+  screenshotOnRunFailure: false,
   component: {
     specPattern: 'src/**/__tests__/*.{cy,spec}.{js,ts,jsx,tsx}',
     devServer: {

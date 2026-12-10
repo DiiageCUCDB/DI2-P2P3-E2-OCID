@@ -1,16 +1,24 @@
 import type {
-  LogEntry, 
+  LogEntry,
   Application,
   ApplicationCredentials,
   CreateApplicationRequest,
   Paged,
   PageQuery,
   Role,
+  Scope,
+  ScopeFilter,
   SaveRoleRequest,
   UpdateApplicationRequest,
   ApiUser,
+  EnrollMethod,
+  ExternalConnection,
+  ExternalProvider,
+  AccountProfile,
+  AccountSecurity,
   UpdateUserRequest,
 } from '@/types'
+import { API_URL } from './request'
 import { client, USE_MOCK } from './client'
 
 export { ApiError, errorMessage } from './errors'
@@ -19,12 +27,33 @@ const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
-  // login: (email: string, password: string, mock = USE_MOCK) =>
-  //   client.post<AuthResponse>('/login', { email, password }, mock),
-  // register: (email: string, password: string, mock = USE_MOCK) =>
-  //   client.post<{ email: string }>('/register', { email, password }, mock),
-  // verifyTwoFactor: (method: 'mfa' | 'passkey', code?: string, mock = USE_MOCK) =>
-  //   client.post<TwoFactorResponse>('/2fa/verify', { method, code }, mock),
+  // Password and 2FA endpoints are not implemented by the API yet: mocked with VITE_USE_MOCK.
+  login: (email: string, password: string, mock = USE_MOCK) =>
+    client.post<void>('/login', { email, password }, mock),
+  register: (email: string, password: string, mock = USE_MOCK) =>
+    client.post<void>('/register', { email, password }, mock),
+  verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
+    client.post<void>('/2fa/verify', { method, code }, mock),
+  auth: {
+    logout: (mock = USE_MOCK) => client.post<void>('/logout', undefined, mock),
+  },
+  // External Identity Providers
+  external: {
+    providers: (mock = false) => client.get<ExternalProvider[]>('/api/external/providers', mock),
+    loginUrl: (provider: string) =>
+      `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/login`,
+    linkUrl: (provider: string) =>
+      `${API_URL.replace(/\/+$/, '')}/api/external/${encodeURIComponent(provider)}/link`,
+    connections: (mock = false) =>
+      client.get<ExternalConnection[]>('/api/external/connections', mock),
+    disconnect: (provider: string, mock = false) =>
+      client.delete<void>(`/api/external/connections/${encodeURIComponent(provider)}`, mock),
+  },
+  // ---- Account ----
+  account: {
+    me: (mock = false) => client.get<AccountProfile>('/api/account/me', mock),
+    security: (mock = false) => client.get<AccountSecurity>('/api/account/security', mock),
+  },
   // ---- Users ----
   users: {
     list: (params: PageQuery = {}, mock = USE_MOCK) =>
@@ -61,9 +90,16 @@ export const api = {
     queryUsers: (roleId: string, params: PageQuery = {}, mock = USE_MOCK) =>
       client.query<Paged<ApiUser>>(`/api/user-roles/${encodeURIComponent(roleId)}`, params, mock),
     assign: (userId: string, roleId: string, mock = USE_MOCK) =>
-      client.put<void>(`/api/user-roles/${encodeURIComponent(userId)}/${encodeURIComponent(roleId)}`, undefined, mock),
+      client.put<void>(
+        `/api/user-roles/${encodeURIComponent(userId)}/${encodeURIComponent(roleId)}`,
+        undefined,
+        mock,
+      ),
     remove: (userId: string, roleId: string, mock = USE_MOCK) =>
-      client.delete<void>(`/api/user-roles/${encodeURIComponent(userId)}/${encodeURIComponent(roleId)}`, mock),
+      client.delete<void>(
+        `/api/user-roles/${encodeURIComponent(userId)}/${encodeURIComponent(roleId)}`,
+        mock,
+      ),
   },
   // ---- Applications ----
   applications: {
@@ -86,5 +122,15 @@ export const api = {
       client.post<ApplicationCredentials>(`/api/applications/${id}/secret`, undefined, mock),
     /** Also deletes the application's redirect URIs, scopes and tokens. */
     remove: (id: string, mock = USE_MOCK) => client.delete<void>(`/api/applications/${id}`, mock),
+  },
+  // ---- Scopes ----
+  scopes: {
+    /** GET /api/scopes: every scope, sorted by name. */
+    all: (mock = USE_MOCK) => client.get<Scope[]>('/api/scopes', mock),
+    /** QUERY /api/scopes: every scope matching the filters, sorted by name (the API does not page). */
+    list: (filter: ScopeFilter = {}, mock = USE_MOCK) =>
+      client.query<Scope[]>('/api/scopes', filter, mock),
+    /** GET /api/scopes/{id}: 404 when the scope does not exist. */
+    get: (id: string, mock = USE_MOCK) => client.get<Scope>(`/api/scopes/${id}`, mock),
   },
 }
