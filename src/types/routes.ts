@@ -7,6 +7,7 @@ export const ROUTES: Record<AuthScreen | Page, string> = {
   users: '/users',
   applications: '/applications',
   roles: '/roles',
+  scopes: '/scopes',
   account: '/account',
   signin: '/signin',
   register: '/register',

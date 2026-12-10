@@ -12,4 +12,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // Dev only: same-origin /api calls, so the API needs no CORS (set VITE_API_URL= empty)
+  server: {
+    proxy: { '/api': { target: 'https://localhost:7042', secure: false } },
+  },
 })

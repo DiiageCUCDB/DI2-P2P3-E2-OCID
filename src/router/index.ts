@@ -181,6 +181,12 @@ const router = createRouter({
           component: () => import('@/views/logs/LogDetailView.vue'),
           meta: { title: 'Log details' },
         },
+        {
+          path: ROUTES.scopes,
+          name: 'scopes',
+          component: () => import('@/views/scope/ScopesView.vue'),
+          meta: { title: 'Scopes', page: 'scopes' },
+        },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: ROUTES.signin },

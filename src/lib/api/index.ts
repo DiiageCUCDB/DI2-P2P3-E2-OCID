@@ -6,6 +6,8 @@ import type {
   Paged,
   PageQuery,
   Role,
+  Scope,
+  ScopeFilter,
   SaveRoleRequest,
   UpdateApplicationRequest,
   ApiUser,
@@ -108,5 +110,15 @@ export const api = {
       client.post<ApplicationCredentials>(`/api/applications/${id}/secret`, undefined, mock),
     /** Also deletes the application's redirect URIs, scopes and tokens. */
     remove: (id: string, mock = USE_MOCK) => client.delete<void>(`/api/applications/${id}`, mock),
+  },
+  // ---- Scopes ----
+  scopes: {
+    /** GET /api/scopes: every scope, sorted by name. */
+    all: (mock = USE_MOCK) => client.get<Scope[]>('/api/scopes', mock),
+    /** QUERY /api/scopes: every scope matching the filters, sorted by name (the API does not page). */
+    list: (filter: ScopeFilter = {}, mock = USE_MOCK) =>
+      client.query<Scope[]>('/api/scopes', filter, mock),
+    /** GET /api/scopes/{id}: 404 when the scope does not exist. */
+    get: (id: string, mock = USE_MOCK) => client.get<Scope>(`/api/scopes/${id}`, mock),
   },
 }
