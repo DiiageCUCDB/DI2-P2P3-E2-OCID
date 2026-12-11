@@ -5,7 +5,6 @@ import { useAccountSecurity } from '@/composables/account/useAccountSecurity'
 
 const {
   providers,
-  connections,
   profile,
   security,
   loading,

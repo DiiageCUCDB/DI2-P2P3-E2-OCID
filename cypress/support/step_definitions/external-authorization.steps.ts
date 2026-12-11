@@ -59,7 +59,7 @@ Then('the external website receives an authorization code and state {}', (state:
   cy.get('@authorizationCallbackUrl').then((url) => {
     const callback = new URL(url as string)
     expect(callback.origin).to.equal(new URL(callbackUrl).origin)
-    expect(callback.searchParams.get('code')).to.be.a('string').and.not.be.empty
+    expect(callback.searchParams.get('code')).to.be.a('string').and.not.equal('')
     expect(callback.searchParams.get('state')).to.equal(state)
     expect(callback.searchParams.has('id_token')).to.equal(false)
   })
@@ -94,8 +94,8 @@ Then('the ID token contains the email claim {}', (email: string) => {
     expect(response.status).to.equal(200)
     const idToken = response.body.id_token as string
     const [header, payload, signature] = idToken.split('.')
-    expect(header).to.be.a('string').and.not.be.empty
-    expect(signature).to.be.a('string').and.not.be.empty
+    expect(header).to.be.a('string').and.not.equal('')
+    expect(signature).to.be.a('string').and.not.equal('')
 
     const base64Payload = payload!.replace(/-/g, '+').replace(/_/g, '/')
     const claims = JSON.parse(atob(base64Payload)) as { email?: string }
