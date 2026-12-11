@@ -20,10 +20,21 @@ export async function request<T>(method: HttpMethod, path: string, body?: unknow
   }
 
   const text = await response.text()
-  const data = text ? JSON.parse(text) : undefined
+  let data: unknown
+  try {
+    data = text ? JSON.parse(text) : undefined
+  } catch {
+    // Non-JSON body (e.g. a server crash page): keep the HTTP status as the message.
+    if (!response.ok) throw new ApiError(`HTTP ${response.status}`, response.status)
+    throw new ApiError('The API returned an unreadable response.', response.status)
+  }
 
   if (!response.ok) {
-    throw new ApiError(data?.detail ?? data?.title ?? `HTTP ${response.status}`, response.status)
+    const problem = data as { detail?: string; title?: string } | undefined
+    throw new ApiError(
+      problem?.detail ?? problem?.title ?? `HTTP ${response.status}`,
+      response.status,
+    )
   }
   return data as T
 }
