@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { X } from '@lucide/vue'
-import type { ScopeOption, UserFormValues } from '@/types'
+import type { UserFormValues } from '@/types'
 import ScopePicker from '../ScopePicker/ScopePicker.vue'
 
 defineModel<UserFormValues>('form', { required: true })
 
 withDefaults(
   defineProps<{
-    scopeOptions: readonly ScopeOption[]
     formError?: string
     apiError?: string
     saving?: boolean
@@ -96,7 +95,6 @@ const emit = defineEmits<{
           <label class="user-modal__label">Direct scopes</label>
           <ScopePicker
             v-model="form.scopes"
-            :options="scopeOptions"
             :disabled="saving"
             empty-text="Use “Add scopes” to grant direct permissions to this user."
           />

@@ -27,7 +27,7 @@ export function useTwoFactor() {
     error.value = ''
     loading.value = true
     try {
-      await api.verifyTwoFactor(chosen, value)
+      await api.auth.verifyTwoFactor(chosen, value)
       if (active) void auth.completeTwoFactor()
     } catch (e) {
       if (active) error.value = errorMessage(e)

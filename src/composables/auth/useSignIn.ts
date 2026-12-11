@@ -1,7 +1,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useAuth } from '@/composables/auth/useAuth'
 import { api, errorMessage } from '@/lib/api'
-import { DEMO_EMAIL, DEMO_PASSWORD } from '@/lib/data/oidc'
+import { DEMO_EMAIL, DEMO_PASSWORD, OIDC_CLIENT_ID } from '@/lib/data/oidc'
 import type { ExternalProvider } from '@/types'
 
 type Step = 'identifier' | 'password'
@@ -39,7 +39,7 @@ export function useSignIn() {
     error.value = ''
     loading.value = true
     try {
-      await api.login(email.value.trim(), password.value)
+      await api.auth.login(email.value.trim(), password.value, OIDC_CLIENT_ID)
       if (active) void auth.authenticate(email.value.trim())
     } catch (e) {
       if (active) error.value = errorMessage(e)

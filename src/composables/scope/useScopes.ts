@@ -63,6 +63,7 @@ export function useScopes(pageSize = SCOPES_PAGE_SIZE) {
   void load()
 
   return {
+    scopes,
     pageItems,
     search,
     page,

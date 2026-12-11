@@ -57,6 +57,14 @@ Feature: Sign-in and application entry
       | admin@accessflow.fr   | wrong-password |
       | visitor@example.com   | wrong-password |
 
+  Scenario: Valid credentials start second-factor verification
+    Given I visit "/signin"
+    When I fill in "Email address" with "admin@accessflow.fr"
+    And I press the "Next" button
+    And I fill in "Password" with "demopassword"
+    And I press the "Sign in" button
+    Then I should see the heading "Verify it's you"
+
   Scenario: Returning to email entry keeps the address
     Given I visit "/signin"
     When I fill in "Email address" with "admin@accessflow.fr"

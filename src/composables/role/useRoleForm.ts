@@ -2,7 +2,6 @@ import { computed, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
 import { useRouter } from 'vue-router'
 import { api, ApiError, errorMessage } from '@/lib/api'
 import { ROLE_DESCRIPTION_MAX, ROLE_NAME_MAX } from '@/lib/data/constants'
-import { scopeOptionsFor } from '@/lib/data/scopes'
 import type { RoleFormErrors, RoleFormValues, SaveRoleRequest } from '@/types'
 import { ROLE_ROUTES } from '@/types/routes'
 import { useToast } from '../useToast'
@@ -30,10 +29,6 @@ export function useRoleForm(id: MaybeRefOrGetter<string | undefined>) {
   const loadError = ref('')
   const notFound = ref(false)
 
-  /** Scopes the loaded role already had: kept in the picker even when they are not in the catalogue. */
-  const loadedScopes = ref<string[]>([])
-  const scopeOptions = computed(() => scopeOptionsFor(loadedScopes.value))
-
   // Only the latest load may fill the form (the id can change while a request is in flight).
   let latest = 0
 
@@ -44,8 +39,6 @@ export function useRoleForm(id: MaybeRefOrGetter<string | undefined>) {
     submitError.value = ''
     loadError.value = ''
     notFound.value = false
-    loadedScopes.value = []
-
     const target = roleId.value
     if (target === undefined) {
       loading.value = false
@@ -61,7 +54,6 @@ export function useRoleForm(id: MaybeRefOrGetter<string | undefined>) {
         description: role.description ?? '',
         scopes: [...role.scopes],
       }
-      loadedScopes.value = [...role.scopes]
     } catch (e) {
       if (request !== latest) return
       if (e instanceof ApiError && e.status === 404) notFound.value = true
@@ -135,7 +127,6 @@ export function useRoleForm(id: MaybeRefOrGetter<string | undefined>) {
     loading,
     loadError,
     notFound,
-    scopeOptions,
     reload: load,
     submit,
   }

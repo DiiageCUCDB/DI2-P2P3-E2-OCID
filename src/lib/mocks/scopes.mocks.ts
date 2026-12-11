@@ -15,6 +15,10 @@ const scopes: Scope[] = [
   ['apps:read', 'Lire les applications'],
   ['apps:write', 'Créer et modifier les applications'],
   ['logs:read', "Lire le journal d'audit"],
+  ['admin:read', "Lire les ressources d'administration"],
+  ['admin:write', "Créer et modifier les ressources d'administration"],
+  ['admin:delete', "Supprimer les ressources d'administration"],
+  ['account:read', 'Lire les informations du compte'],
 ].map(([name, description], i) => ({
   id: `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
   name: name!,

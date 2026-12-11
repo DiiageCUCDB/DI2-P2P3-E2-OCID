@@ -3,7 +3,6 @@ import { useRouter } from 'vue-router'
 import { api, ApiError, errorMessage } from '@/lib/api'
 import { APPLICATION_NAME_MAX } from '@/lib/data/constants'
 import { parseRedirectUris, redirectUrisError } from '@/lib/data/redirect-uris'
-import { scopeOptionsFor } from '@/lib/data/scopes'
 import type {
   Application,
   ApplicationFormErrors,
@@ -47,10 +46,6 @@ export function useApplicationForm(id: MaybeRefOrGetter<string | undefined>) {
   /** Application just created with its one-time secret, waiting for `finishCreation()`. */
   const created = ref<{ application: Application; clientSecret: string } | null>(null)
 
-  /** Scopes the loaded application already had: kept in the picker even when they are not in the catalogue. */
-  const loadedScopes = ref<string[]>([])
-  const scopeOptions = computed(() => scopeOptionsFor(loadedScopes.value))
-
   // Only the latest load may fill the form (the id can change while a request is in flight).
   let latest = 0
 
@@ -61,8 +56,6 @@ export function useApplicationForm(id: MaybeRefOrGetter<string | undefined>) {
     submitError.value = ''
     loadError.value = ''
     notFound.value = false
-    loadedScopes.value = []
-
     const target = applicationId.value
     if (target === undefined) {
       loading.value = false
@@ -80,7 +73,6 @@ export function useApplicationForm(id: MaybeRefOrGetter<string | undefined>) {
         redirectUris: application.redirectUris.join('\n'),
         scopes: [...application.scopes],
       }
-      loadedScopes.value = [...application.scopes]
     } catch (e) {
       if (request !== latest) return
       if (e instanceof ApiError && e.status === 404) notFound.value = true
@@ -171,7 +163,6 @@ export function useApplicationForm(id: MaybeRefOrGetter<string | undefined>) {
     loading,
     loadError,
     notFound,
-    scopeOptions,
     created,
     reload: load,
     submit,

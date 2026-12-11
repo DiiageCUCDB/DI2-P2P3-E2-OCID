@@ -17,7 +17,6 @@ const {
   closeModal,
   toDelete,
   form,
-  scopeOptions,
   formError,
   apiError,
   openEdit,
@@ -160,7 +159,6 @@ const formatDate = (date: string): string => {
   <UserFormModal
     v-if="modal === 'edit'"
     v-model:form="form"
-    :scope-options="scopeOptions"
     :form-error="formError"
     :api-error="apiError"
     :saving="saving"

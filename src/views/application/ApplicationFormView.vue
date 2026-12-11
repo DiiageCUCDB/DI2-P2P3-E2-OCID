@@ -28,7 +28,6 @@ const {
   loading,
   loadError,
   notFound,
-  scopeOptions,
   created,
   reload,
   submit,
@@ -178,7 +177,6 @@ const backTo = computed(() =>
       <div class="application-form__picker">
         <ScopePicker
           v-model="form.scopes"
-          :options="scopeOptions"
           :disabled="submitting"
           empty-text="Use “Add scopes” to choose what this application may request."
         />

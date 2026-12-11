@@ -27,15 +27,15 @@ const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
-  // Password and 2FA endpoints are not implemented by the API yet: mocked with VITE_USE_MOCK.
-  login: (email: string, password: string, mock = USE_MOCK) =>
-    client.post<void>('/login', { email, password }, mock),
-  register: (email: string, password: string, mock = USE_MOCK) =>
-    client.post<void>('/register', { email, password }, mock),
-  verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
-    client.post<void>('/2fa/verify', { method, code }, mock),
+  // Auth endpoints use VITE_USE_MOCK by default; pass false for live API requests.
   auth: {
-    logout: (mock = USE_MOCK) => client.post<void>('/logout', undefined, mock),
+    login: (email: string, password: string, clientId: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/login', { email, password, clientId }, mock),
+    register: (email: string, password: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/register', { email, password }, mock),
+    verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2fa/verify', { method, code }, mock),
+    logout: (mock = USE_MOCK) => client.post<void>('/api/auth/logout', undefined, mock),
   },
   // External Identity Providers
   external: {

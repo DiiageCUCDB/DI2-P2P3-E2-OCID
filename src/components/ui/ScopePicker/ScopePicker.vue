@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { Plus, Search, X } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { useScopes } from '@/composables/scope/useScopes'
+import { scopeOptionsFor } from '@/lib/data/scopes'
 import type { ScopeOption } from '@/types'
 
 const props = withDefaults(
   defineProps<{
-    options: readonly ScopeOption[]
     disabled?: boolean
     /** Hint shown while nothing is selected. */
     emptyText?: string
@@ -15,6 +16,7 @@ const props = withDefaults(
 
 /** Names of the ticked scopes. */
 const model = defineModel<string[]>({ default: () => [] })
+const { scopes, loading: scopesLoading, error: scopesError, reload: reloadScopes } = useScopes()
 
 type ScopeGroup = { name: string; options: ScopeOption[]; isNamespace: boolean }
 
@@ -25,7 +27,7 @@ const open = ref(false)
 const query = ref('')
 
 const sortedOptions = computed(() =>
-  [...props.options].sort((a, b) => a.name.localeCompare(b.name)),
+  scopeOptionsFor(scopes.value, model.value).sort((a, b) => a.name.localeCompare(b.name)),
 )
 
 const selectedOptions = computed(() =>
@@ -136,7 +138,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
             class="scope-picker__add"
             aria-haspopup="true"
             :aria-expanded="open"
-            :disabled="disabled"
+            :disabled="props.disabled"
             data-testid="scope-add"
             @click="open = !open"
           >
@@ -160,78 +162,87 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
             </label>
 
             <div class="scope-picker__list">
-              <p v-if="!groups.length" class="scope-picker__no-result">No scope matches.</p>
+              <p v-if="scopesLoading" class="scope-picker__no-result">Loading scopes…</p>
+              <div v-else-if="scopesError" class="scope-picker__no-result" role="alert">
+                {{ scopesError }}
+                <button type="button" class="scope-picker__tool" @click="reloadScopes">
+                  Try again
+                </button>
+              </div>
+              <template v-else>
+                <p v-if="!groups.length" class="scope-picker__no-result">No scope matches.</p>
 
-              <section
-                v-for="group in groups"
-                :key="group.name"
-                data-testid="scope-group"
-                :data-scope-group="group.name"
-              >
-                <label
-                  v-if="group.isNamespace"
-                  :data-testid="`scope-parent-${group.name}`"
-                  class="scope-picker__item scope-picker__item--parent"
+                <section
+                  v-for="group in groups"
+                  :key="group.name"
+                  data-testid="scope-group"
+                  :data-scope-group="group.name"
                 >
-                  <input
-                    type="checkbox"
-                    class="scope-picker__checkbox"
-                    :checked="isGroupSelected(group)"
-                    :indeterminate="isGroupIndeterminate(group)"
-                    :aria-checked="isGroupIndeterminate(group) ? 'mixed' : isGroupSelected(group)"
-                    :aria-label="`Toggle all ${group.name} scopes`"
-                    @change="toggleGroup(group)"
-                  />
-                  <span class="scope-picker__item-name">{{ group.name }}</span>
-                  <span class="scope-picker__item-count">
-                    {{ selectedCount(group) }} of {{ group.options.length }}
-                  </span>
-                </label>
-
-                <template v-if="group.isNamespace">
                   <label
-                    v-for="option in group.options"
-                    :key="option.name"
-                    :data-scope="option.name"
-                    data-testid="scope-child"
-                    class="scope-picker__item scope-picker__item--nested"
+                    v-if="group.isNamespace"
+                    :data-testid="`scope-parent-${group.name}`"
+                    class="scope-picker__item scope-picker__item--parent"
                   >
                     <input
                       type="checkbox"
                       class="scope-picker__checkbox"
-                      :aria-label="`Toggle ${option.name}`"
-                      :checked="model.includes(option.name)"
-                      @change="toggle(option.name)"
+                      :checked="isGroupSelected(group)"
+                      :indeterminate="isGroupIndeterminate(group)"
+                      :aria-checked="isGroupIndeterminate(group) ? 'mixed' : isGroupSelected(group)"
+                      :aria-label="`Toggle all ${group.name} scopes`"
+                      @change="toggleGroup(group)"
                     />
-                    <span class="scope-picker__item-name">
-                      {{ option.name.slice(group.name.length + 1) }}
+                    <span class="scope-picker__item-name">{{ group.name }}</span>
+                    <span class="scope-picker__item-count">
+                      {{ selectedCount(group) }} of {{ group.options.length }}
                     </span>
                   </label>
-                </template>
 
-                <label
-                  v-else
-                  :data-scope="group.name"
-                  data-testid="scope-child"
-                  class="scope-picker__item"
-                >
-                  <input
-                    type="checkbox"
-                    class="scope-picker__checkbox"
-                    :aria-label="`Toggle ${group.name}`"
-                    :checked="model.includes(group.name)"
-                    @change="toggle(group.name)"
-                  />
-                  <span class="scope-picker__item-name">{{ group.name }}</span>
-                </label>
-              </section>
+                  <template v-if="group.isNamespace">
+                    <label
+                      v-for="option in group.options"
+                      :key="option.name"
+                      :data-scope="option.name"
+                      data-testid="scope-child"
+                      class="scope-picker__item scope-picker__item--nested"
+                    >
+                      <input
+                        type="checkbox"
+                        class="scope-picker__checkbox"
+                        :aria-label="`Toggle ${option.name}`"
+                        :checked="model.includes(option.name)"
+                        @change="toggle(option.name)"
+                      />
+                      <span class="scope-picker__item-name">
+                        {{ option.name.slice(group.name.length + 1) }}
+                      </span>
+                    </label>
+                  </template>
+
+                  <label
+                    v-else
+                    :data-scope="group.name"
+                    data-testid="scope-child"
+                    class="scope-picker__item"
+                  >
+                    <input
+                      type="checkbox"
+                      class="scope-picker__checkbox"
+                      :aria-label="`Toggle ${group.name}`"
+                      :checked="model.includes(group.name)"
+                      @change="toggle(group.name)"
+                    />
+                    <span class="scope-picker__item-name">{{ group.name }}</span>
+                  </label>
+                </section>
+              </template>
             </div>
 
             <footer class="scope-picker__dropdown-footer">
               <button
                 type="button"
                 class="scope-picker__tool"
-                :disabled="model.length === options.length"
+                :disabled="model.length === sortedOptions.length"
                 @click="selectAll"
               >
                 Select all
@@ -251,7 +262,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
 
       <div v-if="!selectedOptions.length" class="scope-picker__empty" data-testid="scope-empty">
         <p class="scope-picker__empty-title">No scopes</p>
-        <p class="scope-picker__empty-text">{{ emptyText }}</p>
+        <p class="scope-picker__empty-text">{{ props.emptyText }}</p>
       </div>
 
       <ul v-else class="scope-picker__selected">
@@ -270,7 +281,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
             type="button"
             class="scope-picker__remove"
             :aria-label="`Remove ${option.name}`"
-            :disabled="disabled"
+            :disabled="props.disabled"
             @click="toggle(option.name)"
           >
             <X :size="16" />

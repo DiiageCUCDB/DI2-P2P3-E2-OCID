@@ -1,6 +1,7 @@
 // Mocked OpenID Connect values shown on the sign-in and consent screens.
 export const OIDC_REDIRECT_URI = 'http://localhost:5173/api/callback'
 export const OIDC_CLIENT_NAME = 'AccessFlow Admin Console'
+export const OIDC_CLIENT_ID = import.meta.env.VITE_OIDC_CLIENT_ID?.trim() || 'admin-dashboard'
 export const DEMO_EMAIL = 'admin@accessflow.fr'
 export const DEMO_PASSWORD = 'demopassword'
 

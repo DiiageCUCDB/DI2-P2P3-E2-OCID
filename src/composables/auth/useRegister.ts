@@ -32,7 +32,7 @@ export function useRegister() {
     error.value = ''
     loading.value = true
     try {
-      await api.register(value, password.value)
+      await api.auth.register(value, password.value)
       if (active) void auth.register(value)
     } catch (e) {
       if (active) error.value = errorMessage(e)

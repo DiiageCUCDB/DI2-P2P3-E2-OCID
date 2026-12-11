@@ -55,7 +55,7 @@ Feature: Role and scope management
 
   Scenario: The scope catalog can be searched by description
     Given a new role form
-    When the administrator searches scopes for "Read users"
+    When the administrator searches scopes for "Lire les utilisateurs"
     Then only the "users:read" scope is available
 
   Scenario: Selecting a scope namespace grants all of its scopes

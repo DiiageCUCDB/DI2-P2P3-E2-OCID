@@ -1,6 +1,5 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api, errorMessage } from '@/lib/api'
-import { scopeOptionsFor } from '@/lib/data/scopes'
 import type { ApiUser, Paged, UserAvatarTone, UserFormValues, UserViewModel } from '@/types'
 import { useDebounce } from '../useDebounce'
 
@@ -42,7 +41,6 @@ export function useUser() {
   const toDelete = ref<UserViewModel | null>(null)
 
   const form = ref<UserFormValues>(emptyForm())
-  const scopeOptions = computed(() => scopeOptionsFor(form.value.scopes))
   const formError = ref('')
   const apiError = ref('')
 
@@ -237,7 +235,6 @@ export function useUser() {
     editing,
     toDelete,
     form,
-    scopeOptions,
     formError,
     apiError,
     loadUsers,

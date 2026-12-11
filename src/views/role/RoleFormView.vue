@@ -27,7 +27,6 @@ const {
   loading,
   loadError,
   notFound,
-  scopeOptions,
   reload,
   submit,
 } = useRoleForm(id)
@@ -95,7 +94,7 @@ const backTo = computed(() => (id.value ? ROLE_ROUTES.detail(id.value) : ROLE_RO
         <h2 class="role-form__heading">Scopes</h2>
       </header>
       <div class="role-form__picker">
-        <ScopePicker v-model="form.scopes" :options="scopeOptions" :disabled="submitting" />
+        <ScopePicker v-model="form.scopes" :disabled="submitting" />
       </div>
     </section>
 
