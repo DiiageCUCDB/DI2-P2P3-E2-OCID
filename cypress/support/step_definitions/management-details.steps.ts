@@ -13,7 +13,7 @@ const applicationIds: Record<string, string> = {
   'Public Demo App': '00000000-0000-4000-8000-0000000000a3',
 }
 
-When('the administrator changes the email of that user to {string}', (email: string) => {
+When('the administrator changes the email of that user to {}', (email: string) => {
   cy.visit('/users')
   cy.get(`[aria-label="Edit ${world.subject.name}"]`).click()
   cy.get('#user-email').clear().type(email)
@@ -26,7 +26,7 @@ Then('the updated email is listed and the previous email is gone', () => {
   row('user', world.subject.email).should('not.exist')
 })
 
-When("the administrator changes that user's email to {string} but cancels", (email: string) => {
+When("the administrator changes that user's email to {} but cancels", (email: string) => {
   cy.visit('/users')
   cy.get(`[aria-label="Edit ${world.subject.name}"]`).click()
   cy.get('#user-email').clear().type(email)
@@ -52,7 +52,7 @@ Then('the role detail shows its description and scopes', () => {
   cy.get('[data-testid="scopes"]').should('contain', 'logs:read').and('contain', 'users:read')
 })
 
-When('the administrator renames the support role to {string}', (name: string) => {
+When('the administrator renames the support role to {}', (name: string) => {
   cy.visit(`/roles/${roleIds.support}/edit`)
   fillField('Name', name)
   fillField('Description', 'Updated support role')
@@ -83,7 +83,7 @@ Then('the application detail shows its callback and consent settings', () => {
 })
 
 When(
-  'the administrator renames it to {string} with callback {string}',
+  'the administrator renames it to {} with callback {}',
   (name: string, callback: string) => {
     const id = applicationIds[world.appName]
     if (!id) throw new Error(`No seeded application has the name ${world.appName}`)

@@ -17,8 +17,8 @@ import {
   world,
 } from '../console'
 
-// Steps for cypress/e2e/user-permissions.feature (and the Given/When steps it shares with the
-// other console features). The UI contract is described in cypress/support/console.ts.
+// Shared console hooks and permission steps. Role-derived access scenarios remain planned.
+// The UI contract is described in cypress/support/console.ts.
 
 Before(() => {
   resetWorld()
@@ -153,13 +153,13 @@ Then('the user is told that they do not have access', () => {
   cy.contains('h1', 'Dashboard').should('not.exist')
 })
 
-Given('the standard user {string}', (email: string) => {
+Given('the standard user {}', (email: string) => {
   const person = [THOMAS, LUCAS].find((user) => user.email === email)
   if (!person) throw new Error(`No standard seed user has the email ${email}`)
   world.subject = person
 })
 
-Given('the administrator account {string}', (email: string) => {
+Given('the administrator account {}', (email: string) => {
   if (SOPHIE.email !== email) throw new Error(`No administrator seed user has the email ${email}`)
   world.subject = SOPHIE
 })
