@@ -64,8 +64,8 @@ jobs:
         uses: cypress-io/github-action@v6
         with:
           install: false
-          start: npm run preview
-          wait-on: 'http://localhost:4173'
+          start: npx vite preview --host 127.0.0.1 --port 4173
+          wait-on: 'http://127.0.0.1:4173'
           wait-on-timeout: 60
 
       - name: Generate living test documentation
