@@ -1,7 +1,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useAuth } from '@/composables/auth/useAuth'
-import { api, errorMessage } from '@/lib/api'
-import { DEMO_EMAIL, DEMO_PASSWORD } from '@/lib/data/oidc'
+import { api, ApiError, errorMessage } from '@/lib/api'
+import { DEMO_EMAIL, DEMO_PASSWORD, OIDC_CLIENT_ID } from '@/lib/data/oidc'
 import type { ExternalProvider } from '@/types'
 
 type Step = 'identifier' | 'password'
@@ -39,10 +39,17 @@ export function useSignIn() {
     error.value = ''
     loading.value = true
     try {
-      await api.login(email.value.trim(), password.value)
-      if (active) void auth.authenticate(email.value.trim())
+      const value = email.value.trim()
+      const result = await api.auth.login({
+        email: value,
+        password: password.value,
+        clientId: OIDC_CLIENT_ID,
+      })
+      if (active) void auth.authenticate(value, result)
     } catch (e) {
-      if (active) error.value = errorMessage(e)
+      if (active)
+        error.value =
+          e instanceof ApiError && e.status === 401 ? 'Invalid email or password.' : errorMessage(e)
     } finally {
       loading.value = false
     }

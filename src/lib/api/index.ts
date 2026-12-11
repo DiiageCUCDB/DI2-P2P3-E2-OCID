@@ -10,6 +10,9 @@ import type {
   UpdateApplicationRequest,
   ApiUser,
   EnrollMethod,
+  LoginRequest,
+  LoginResult,
+  MfaSetupResult,
   CreateUserRequest,
   ExternalConnection,
   ExternalProvider,
@@ -26,14 +29,24 @@ const ALL = 2_147_483_647
 
 export const api = {
   // ---- Auth ----
-  // Password and 2FA endpoints are not implemented by the API yet: mocked with VITE_USE_MOCK.
-  login: (email: string, password: string, mock = USE_MOCK) =>
-    client.post<void>('/login', { email, password }, mock),
+  // Registration is not implemented by the API yet: mocked with VITE_USE_MOCK.
   register: (email: string, password: string, mock = USE_MOCK) =>
     client.post<void>('/register', { email, password }, mock),
   verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
     client.post<void>('/2fa/verify', { method, code }, mock),
   auth: {
+    /** Step 1: password. 401 when email, password or client id are wrong. */
+    login: (body: LoginRequest, mock = USE_MOCK) =>
+      client.post<LoginResult>('/api/auth/login', body, mock),
+    /** First sign-in only: new secret as a QR code. */
+    mfaSetup: (mfaToken: string, mock = USE_MOCK) =>
+      client.post<MfaSetupResult>('/api/auth/2mfa/setup', undefined, mock, mfaToken),
+    /** First sign-in only: checks the first code and activates the secret. */
+    mfaConfirm: (mfaToken: string, code: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2mfa/confirm', { code }, mock, mfaToken),
+    /** Next sign-ins: checks the code. */
+    mfaVerify: (mfaToken: string, code: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2mfa/verify', { code }, mock, mfaToken),
     logout: (mock = USE_MOCK) => client.post<void>('/logout', undefined, mock),
   },
   // External Identity Providers

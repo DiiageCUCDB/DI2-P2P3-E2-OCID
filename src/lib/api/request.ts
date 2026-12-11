@@ -3,9 +3,15 @@ import { ApiError } from './errors'
 
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5042'
 
-export async function request<T>(method: HttpMethod, path: string, body?: unknown): Promise<T> {
+export async function request<T>(
+  method: HttpMethod,
+  path: string,
+  body?: unknown,
+  token?: string,
+): Promise<T> {
   const headers: Record<string, string> = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (token) headers['Authorization'] = `Bearer ${token}`
 
   let response: Response
   try {
