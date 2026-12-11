@@ -2,8 +2,8 @@ name: Test
 
 on:
   pull_request:
-    branches: [main, dev]
-  # Also run on main so a broken merge is caught right away
+    paths-ignore:
+      - '**.md'
   push:
     branches: [main, dev]
     paths-ignore:
