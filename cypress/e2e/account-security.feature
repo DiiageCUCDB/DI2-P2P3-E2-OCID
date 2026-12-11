@@ -12,3 +12,14 @@ Feature: Account security settings
     Given my account has no configured sign-in methods
     When I open the security section of my account
     Then I am told that no sign-in method is configured
+
+  Scenario: Registered passkeys are listed
+    Given my account has a passkey named "MacBook"
+    When I open the security section of my account
+    Then the passkey "MacBook" is listed
+
+  Scenario: A passkey can be removed
+    Given my account has a passkey named "MacBook"
+    When I open the security section of my account
+    And I remove the passkey "MacBook"
+    Then the passkey "MacBook" is no longer listed
