@@ -2,13 +2,13 @@ import { Then, When } from '@badeball/cypress-cucumber-preprocessor'
 
 // Steps of the client applications pages (list, form, detail).
 
-When('I search the applications for {string}', (text: string) => {
+When('I search the applications for {}', (text: string) => {
   cy.get('[aria-label="Search applications"]').clear()
   cy.get('[aria-label="Search applications"]').type(text)
 })
 
 // FormField renders `<label for>` next to its input / textarea, not around it.
-When('I enter {string} in the {string} field', (value: string, label: string) => {
+When('I enter {} in the {} field', (value: string, label: string) => {
   cy.contains('label', label)
     .invoke('attr', 'for')
     .then((id) => {
@@ -21,7 +21,7 @@ When('I choose the public client type', () => {
   cy.get('[data-testid="type-public"]').check()
 })
 
-When('I press the {string} link', (text: string) => {
+When('I press the {} link', (text: string) => {
   cy.contains('a', text).click()
 })
 

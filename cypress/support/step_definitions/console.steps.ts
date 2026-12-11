@@ -21,8 +21,8 @@ import {
   world,
 } from '../console'
 
-// Steps for users.feature, roles.feature, applications.feature and logs.feature.
-// Steps shared with user-permissions.feature live in permissions.steps.ts.
+// Steps for the user, authorization and security-event feature groups.
+// Shared hooks for user-permissions.feature live in permissions.steps.ts.
 // The UI contract is described in cypress/support/console.ts.
 
 // =====================================================================
@@ -401,7 +401,7 @@ Given('an email address that is already registered', () => {
   world.newEmail = INES.email
 })
 
-Given('the seeded user {string}', (email: string) => {
+Given(/^the seeded user ([^\s]+@[^\s]+)$/, (email: string) => {
   const person = [SOPHIE, THOMAS, INES].find((user) => user.email === email)
   if (!person) throw new Error(`No seeded user has the email ${email}`)
   world.subject = person
@@ -411,17 +411,12 @@ When('the administrator opens the user directory', () => {
   cy.visit('/users')
 })
 
-When('the administrator searches users for the name {string}', (query: string) => {
+When('the administrator searches users for the name {}', (query: string) => {
   cy.visit('/users')
   cy.get('[aria-label="Search users"]').type(query)
 })
 
-When('the administrator searches users for the email {string}', (query: string) => {
-  cy.visit('/users')
-  cy.get('[aria-label="Search users"]').type(query)
-})
-
-When('the administrator searches users for {string}', (query: string) => {
+When('the administrator searches users for the email {}', (query: string) => {
   cy.visit('/users')
   cy.get('[aria-label="Search users"]').type(query)
 })
@@ -440,14 +435,14 @@ When('the administrator deletes that user', () => {
   confirm('Delete')
 })
 
-Then('all users and their access levels are listed', () => {
+Then('all users and their account statuses are listed', () => {
   rows('user').should('have.length', 3)
-  row('user', SOPHIE.email).should('contain', 'Administrator')
-  row('user', THOMAS.email).should('contain', 'Standard user')
-  row('user', INES.email).should('contain', 'Standard user')
+  row('user', SOPHIE.email).should('contain', 'Active')
+  row('user', THOMAS.email).should('contain', 'Active')
+  row('user', INES.email).should('contain', 'Disabled')
 })
 
-Then('only the user {string} is listed', (email: string) => {
+Then('only the user {} is listed', (email: string) => {
   rows('user').should('have.length', 1)
   row('user', email).should('be.visible')
 })
@@ -475,7 +470,7 @@ Then('the deleted user is no longer listed', () => {
 
 Given('the seeded role catalog', () => {})
 
-Given('a new role named {string}', (name: string) => {
+Given('a new role named {}', (name: string) => {
   world.roleName = name
 })
 
@@ -483,7 +478,7 @@ Given('a new role form', () => {
   world.roleName = ''
 })
 
-Given('the built-in {string} role', (name: string) => {
+Given('the built-in {} role', (name: string) => {
   world.roleName = name
 })
 
@@ -491,12 +486,12 @@ When('the administrator opens the role catalog', () => {
   cy.visit('/roles')
 })
 
-When('the administrator searches roles for {string}', (query: string) => {
+When('the administrator searches roles for {}', (query: string) => {
   cy.visit('/roles')
   cy.get('[aria-label="Search roles"]').type(query)
 })
 
-When('the administrator creates the role with the {string} scope', (scope: string) => {
+When('the administrator creates the role with the {} scope', (scope: string) => {
   cy.visit('/roles/create')
   fillField('Name', world.roleName)
   addScope(scope)
@@ -508,14 +503,14 @@ When('the administrator submits the role without a name', () => {
   cy.get('[data-testid="submit"]').click()
 })
 
-When('the administrator tries to create another role named {string}', (name: string) => {
+When('the administrator tries to create another role named {}', (name: string) => {
   world.roleName = name
   cy.visit('/roles/create')
   fillField('Name', name)
   cy.get('[data-testid="submit"]').click()
 })
 
-When('the administrator adds the {string} scope to the role', (scope: string) => {
+When('the administrator adds the {} scope to the role', (scope: string) => {
   cy.visit('/roles')
   cy.get(`[aria-label="Edit ${world.roleName}"]`).click()
   addScope(scope)
@@ -538,12 +533,12 @@ Then('the built-in roles and their scopes are listed', () => {
   row('role', 'support').should('contain', 'logs:read')
 })
 
-Then('only the {string} role is listed', (name: string) => {
+Then('only the {} role is listed', (name: string) => {
   rows('role').should('have.length', 1)
   row('role', name).should('be.visible')
 })
 
-Then('the role details show the {string} scope', (scope: string) => {
+Then('the role details show the {} scope', (scope: string) => {
   cy.contains('h1', world.roleName).should('be.visible')
   cy.get('[data-testid="scopes"]').should('contain', scope)
 })
@@ -556,7 +551,7 @@ Then('the duplicate role is rejected', () => {
   cy.contains('A role named "admin" already exists.').should('be.visible')
 })
 
-Then('the role details include the {string} scope', (scope: string) => {
+Then('the role details include the {} scope', (scope: string) => {
   cy.contains('h1', world.roleName).should('be.visible')
   cy.get('[data-testid="scopes"]').should('contain', scope)
 })
@@ -568,7 +563,7 @@ Then('the deleted role is no longer listed', () => {
 
 Given('the registered client applications', () => {})
 
-Given('a new application named {string}', (name: string) => {
+Given('a new application named {}', (name: string) => {
   world.appName = name
 })
 
@@ -576,7 +571,7 @@ Given('a new application form', () => {
   world.appName = ''
 })
 
-Given('an existing application named {string}', (name: string) => {
+Given('an existing application named {}', (name: string) => {
   world.appName = name
 })
 
@@ -584,7 +579,7 @@ When('the administrator opens client applications', () => {
   cy.visit('/applications')
 })
 
-When('the administrator searches applications for {string}', (query: string) => {
+When('the administrator searches applications for {}', (query: string) => {
   cy.visit('/applications')
   cy.get('[aria-label="Search applications"]').type(query)
 })
@@ -613,13 +608,16 @@ When('the administrator submits an insecure remote redirect URI', () => {
   cy.get('[data-testid="submit"]').click()
 })
 
-When('the administrator adds the {string} scope to {string}', (scope: string, name: string) => {
-  world.appName = name
-  cy.visit('/applications')
-  cy.get(`[aria-label="Edit ${name}"]`).click()
-  addScope(scope)
-  cy.get('[data-testid="submit"]').click()
-})
+When(
+  /^the administrator adds the ([\w:.-]+) scope to (Admin Dashboard|Internal CRM|Public Demo App)$/,
+  (scope: string, name: string) => {
+    world.appName = name
+    cy.visit('/applications')
+    cy.get(`[aria-label="Edit ${name}"]`).click()
+    addScope(scope)
+    cy.get('[data-testid="submit"]').click()
+  },
+)
 
 When('the administrator registers a public application', () => {
   cy.visit('/applications/create')
@@ -648,7 +646,7 @@ Then('each application shows the scopes it can request', () => {
   row('application', 'Public Demo App').should('contain', 'openid')
 })
 
-Then('only the {string} application is listed', (name: string) => {
+Then('only the {} application is listed', (name: string) => {
   rows('application').should('have.length', 1)
   row('application', name).should('be.visible')
 })
@@ -675,7 +673,7 @@ Then('the redirect URI is rejected with a validation message', () => {
   cy.contains('Invalid redirect URI:').should('be.visible')
 })
 
-Then('the application details include the {string} scope', (scope: string) => {
+Then('the application details include the {} scope', (scope: string) => {
   cy.contains('h1', world.appName).should('be.visible')
   cy.contains(scope).should('be.visible')
 })
@@ -693,7 +691,7 @@ Then('the deleted application is no longer listed', () => {
 
 Given('the seeded audit events', () => {})
 
-Given('an unknown audit event ID {string}', (id: string) => {
+Given('an unknown audit event ID {}', (id: string) => {
   world.logId = id
 })
 
@@ -706,19 +704,19 @@ When('the administrator opens the failed sign-in event', () => {
   cy.contains('a', 'login.failed').click()
 })
 
-When('the administrator filters logs by user ID {string}', (id: string) => {
+When('the administrator filters logs by user ID {}', (id: string) => {
   world.logUserId = id
   cy.visit('/logs')
   cy.get('[aria-label="Search events"]').type(id)
 })
 
-When('the administrator filters logs by application ID {string}', (id: string) => {
+When('the administrator filters logs by application ID {}', (id: string) => {
   world.logApplicationId = id
   cy.visit('/logs')
   cy.get('[aria-label="Search events"]').type(id)
 })
 
-When('the administrator searches audit logs for {string}', (query: string) => {
+When('the administrator searches audit logs for {}', (query: string) => {
   cy.visit('/logs')
   cy.get('[aria-label="Search events"]').type(query)
 })

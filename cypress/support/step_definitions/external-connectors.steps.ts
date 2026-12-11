@@ -114,7 +114,7 @@ Then('I am told to connect the external provider from account settings', () => {
   ).should('be.visible')
 })
 
-Then('Google is shown as connected to {string}', (email: string) => {
+Then('Google is shown as connected to {}', (email: string) => {
   cy.contains('article', 'Google').should('contain', email).and('contain', 'Connected')
 })
 
