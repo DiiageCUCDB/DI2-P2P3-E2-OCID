@@ -9,8 +9,9 @@ async function dispatch<T>(
   path: string,
   body: unknown,
   mock: boolean,
+  token?: string,
 ): Promise<T> {
-  if (!mock) return realRequest<T>(method, path, body)
+  if (!mock) return realRequest<T>(method, path, body, token)
 
   const [pathname = '', search = ''] = path.split('?')
   const { mockRequest } = await import('./mock') // only fetched when something is mocked
@@ -27,7 +28,8 @@ function clean(criteria: object) {
 export const client = {
   get: <T>(path: string, mock = USE_MOCK) => dispatch<T>('GET', path, undefined, mock),
 
-  post: <T>(path: string, body?: unknown, mock = USE_MOCK) => dispatch<T>('POST', path, body, mock),
+  post: <T>(path: string, body?: unknown, mock = USE_MOCK, token?: string) =>
+    dispatch<T>('POST', path, body, mock, token),
 
   put: <T>(path: string, body?: unknown, mock = USE_MOCK) => dispatch<T>('PUT', path, body, mock),
 

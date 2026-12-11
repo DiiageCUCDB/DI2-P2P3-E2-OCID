@@ -2,16 +2,19 @@ import { reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { DEMO_EMAIL, OIDC_CLIENT_NAME } from '@/lib/data/oidc'
 import { ROUTES } from '@/types/routes'
-import type { AnnexKind } from '@/types'
+import type { AnnexKind, LoginResult } from '@/types'
 
 // Mocked OIDC authorization-code flow. The current screen is the URL (vue-router):
-//   password login: /signin -> /2fa (passkey or MFA) -> /consent (first time) -> /auth/callback
+//   password login: /signin -> /2fa (authenticator code) -> /consent (first time) -> /auth/callback
+//                   first sign-in : /signin -> /setup-2fa (QR code + first code) -> /consent ...
 //   google login:   /signin -> /consent (first time) -> /auth/callback   (no 2FA, Google handles it)
-//   registration:   /register -> /setup-2fa (>= 1 method) -> /consent (first time) -> /auth/callback
+//   registration:   /register -> /setup-2fa -> /consent (first time) -> /auth/callback
 // This module keeps the auth data and tells the router guard which steps are reachable.
 const state = reactive({
   authenticated: false,
   firstFactor: false,
+  firstConnexion: false,
+  mfaToken: '',
   registered: false,
   secondFactor: false,
   consented: false,
@@ -25,8 +28,8 @@ export function resolveAuthRoute(path: string): string | true {
   if (path === ROUTES.users) return ROUTES.signin
 
   const blocked =
-    (path === ROUTES.twofactor && !state.firstFactor) ||
-    (path === ROUTES.setup2fa && !state.registered) ||
+    (path === ROUTES.twofactor && !(state.firstFactor && !state.firstConnexion)) ||
+    (path === ROUTES.setup2fa && !(state.registered || (state.firstFactor && state.firstConnexion))) ||
     (path === ROUTES.consent && !state.secondFactor) ||
     (path === ROUTES.callback && !(state.secondFactor && state.consented))
 
@@ -35,6 +38,8 @@ export function resolveAuthRoute(path: string): string | true {
 
 const resetSteps = () => {
   state.firstFactor = false
+  state.firstConnexion = false
+  state.mfaToken = ''
   state.registered = false
   state.secondFactor = false
 }
@@ -46,28 +51,27 @@ export function useAuth() {
 
   return {
     state,
-    // First factor (password) accepted by the (mock) identity provider.
-    authenticate: (email?: string) => {
+    // First factor (password) accepted: the API answers with the mfaToken and firstConnexion.
+    authenticate: (email: string | undefined, result: LoginResult) => {
       if (email) state.identity = email
       state.notice = ''
       state.firstFactor = true
-      return router.push(ROUTES.twofactor)
+      state.firstConnexion = result.firstConnexion
+      state.mfaToken = result.mfaToken
+      return router.push(result.firstConnexion ? ROUTES.setup2fa : ROUTES.twofactor)
     },
-    // Federated login (Google): the provider already did MFA, so skip our 2FA.
-    authenticateFederated: (email?: string) => {
-      if (email) state.identity = email
-      state.notice = ''
-      state.firstFactor = true
-      state.secondFactor = true
-      return afterVerified()
-    },
-    // Second factor (passkey or MFA code) verified.
+    // Second factor (authenticator code) verified.
     completeTwoFactor: () => {
       state.secondFactor = true
+      state.mfaToken = ''
       return afterVerified()
     },
+    // Back to the password step (also used when the mfaToken is missing or expired).
     cancelTwoFactor: () => {
       state.firstFactor = false
+      state.firstConnexion = false
+      state.registered = false
+      state.mfaToken = ''
       return router.push(ROUTES.signin)
     },
     // Account created: go enroll a second factor.
@@ -77,9 +81,10 @@ export function useAuth() {
       state.registered = true
       return router.push(ROUTES.setup2fa)
     },
-    // At least one 2FA method enrolled.
+    // Authenticator configured: the first code was accepted.
     completeSetup: () => {
       state.secondFactor = true
+      state.mfaToken = ''
       return afterVerified()
     },
     openRegister: () => router.push(ROUTES.register),
@@ -108,6 +113,17 @@ export function useAuth() {
       // vue-router records the previous location in history.state.back.
       if (window.history.state?.back) router.back()
       else void router.replace(ROUTES.signin)
+    },
+    restoreFromRedirect: (firstConnexion: boolean) => {
+      const params = new URLSearchParams(window.location.hash.slice(1))
+      const token = params.get('mfa')
+      if (!token) return
+      state.mfaToken = token
+      state.firstFactor = true
+      state.firstConnexion = firstConnexion
+      const email = params.get('email')
+      if (email) state.identity = email
+      window.history.replaceState(window.history.state, '', window.location.pathname)
     },
   }
 }

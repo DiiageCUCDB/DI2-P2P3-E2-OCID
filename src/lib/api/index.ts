@@ -12,6 +12,9 @@ import type {
   UpdateApplicationRequest,
   ApiUser,
   EnrollMethod,
+  LoginRequest,
+  LoginResult,
+  MfaSetupResult,
   ExternalConnection,
   ExternalProvider,
   AccountProfile,
@@ -32,10 +35,21 @@ export const api = {
   // ---- Auth ----
   // Auth endpoints use VITE_USE_MOCK by default; pass false for live API requests.
   auth: {
-    login: (email: string, password: string, clientId: string, mock = USE_MOCK) =>
-      client.post<void>('/api/auth/login', { email, password, clientId }, mock),
+    /** Step 1: password. 401 when email, password or client id are wrong. */
+    login: (body: LoginRequest, mock = USE_MOCK) =>
+      client.post<LoginResult>('/api/auth/login', body, mock),
+    /** First sign-in only: new secret as a QR code. */
+    mfaSetup: (mfaToken: string, mock = USE_MOCK) =>
+      client.post<MfaSetupResult>('/api/auth/2mfa/setup', undefined, mock, mfaToken),
+    /** First sign-in only: checks the first code and activates the secret. */
+    mfaConfirm: (mfaToken: string, code: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2mfa/confirm', { code }, mock, mfaToken),
+    /** Next sign-ins: checks the code. */
+    mfaVerify: (mfaToken: string, code: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2mfa/verify', { code }, mock, mfaToken),
+    /** Not implemented by the API yet (mocked). Answers like login, to enroll the second factor. */
     register: (email: string, password: string, mock = USE_MOCK) =>
-      client.post<void>('/api/auth/register', { email, password }, mock),
+      client.post<LoginResult>('/api/auth/register', { email, password }, mock),
     verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
       client.post<void>('/api/auth/2fa/verify', { method, code }, mock),
     logout: (mock = USE_MOCK) => client.post<void>('/api/auth/logout', undefined, mock),

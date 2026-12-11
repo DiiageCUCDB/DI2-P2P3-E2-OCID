@@ -1,7 +1,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '@/composables/auth/useAuth'
-import { api, errorMessage } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { DEMO_EMAIL, DEMO_PASSWORD, OIDC_CLIENT_ID } from '@/lib/data/oidc'
 import {
   passkeyCancelled,
@@ -48,10 +48,17 @@ export function useSignIn() {
     error.value = ''
     loading.value = true
     try {
-      await api.auth.login(email.value.trim(), password.value, OIDC_CLIENT_ID)
-      if (active) void auth.authenticate(email.value.trim())
+      const value = email.value.trim()
+      const result = await api.auth.login({
+        email: value,
+        password: password.value,
+        clientId: OIDC_CLIENT_ID,
+      })
+      if (active) void auth.authenticate(value, result)
     } catch (e) {
-      if (active) error.value = errorMessage(e)
+      if (active)
+        error.value =
+          e instanceof ApiError && e.status === 401 ? 'Invalid email or password.' : errorMessage(e)
     } finally {
       loading.value = false
     }
