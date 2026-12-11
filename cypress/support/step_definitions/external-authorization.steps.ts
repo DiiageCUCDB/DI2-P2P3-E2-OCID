@@ -47,14 +47,21 @@ Given('an authorization request with invalid {}', (configuration: string) => {
   cy.visit(`/signin?${new URLSearchParams(request).toString()}`)
 })
 
-Then('the external website receives an authorization code and state {}', (state: string) => {
+When('the visitor website captures its authorization response', () => {
   cy.wait('@externalCallback').then(({ request }) => {
     const callback = new URL(request.url)
+    cy.wrap(callback.href).as('authorizationCallbackUrl')
+    cy.wrap(callback.searchParams.get('code')).as('authorizationCode')
+  })
+})
+
+Then('the external website receives an authorization code and state {}', (state: string) => {
+  cy.get('@authorizationCallbackUrl').then((url) => {
+    const callback = new URL(url as string)
     expect(callback.origin).to.equal(new URL(callbackUrl).origin)
     expect(callback.searchParams.get('code')).to.be.a('string').and.not.be.empty
     expect(callback.searchParams.get('state')).to.equal(state)
     expect(callback.searchParams.has('id_token')).to.equal(false)
-    cy.wrap(callback.searchParams.get('code')).as('authorizationCode')
   })
 })
 

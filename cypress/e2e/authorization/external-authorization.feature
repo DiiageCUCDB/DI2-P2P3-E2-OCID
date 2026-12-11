@@ -16,6 +16,7 @@ Feature: External application authorization
       And I fill in 6-digit code with 123456
       And I press the Verify and sign in button
       And I press the Allow button
+      And the visitor website captures its authorization response
       Then the external website receives an authorization code and state visitor-state
       And the visitor is sent to the external website instead of the administrator console
 
@@ -29,9 +30,10 @@ Feature: External application authorization
       And I fill in 6-digit code with 123456
       And I press the Verify and sign in button
       And I press the Allow button
-      Then the external website receives an authorization code and state token-state
+      And the visitor website captures its authorization response
       When the visitor website exchanges the code for tokens
-      Then the ID token contains the email claim visitor@example.com
+      Then the external website receives an authorization code and state token-state
+      And the ID token contains the email claim visitor@example.com
 
     Scenario: An authorization code cannot be redeemed more than once
       Given a registered external application requests sign-in with state single-use-state
@@ -43,10 +45,11 @@ Feature: External application authorization
       And I fill in 6-digit code with 123456
       And I press the Verify and sign in button
       And I press the Allow button
-      Then the external website receives an authorization code and state single-use-state
+      And the visitor website captures its authorization response
       When the visitor website exchanges the code for tokens
       And the visitor website tries to redeem the authorization code again
-      Then the first exchange succeeds and replay is rejected with invalid_grant
+      Then the external website receives an authorization code and state single-use-state
+      And the first exchange succeeds and replay is rejected with invalid_grant
 
   Rule: Access denial is returned to the requesting website
 

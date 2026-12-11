@@ -38,7 +38,11 @@ Feature: Client application management
       When the administrator registers the confidential application
       Then the one-time client secret is displayed
       And the generated client ID is displayed
-      When the administrator finishes storing the client secret
+
+    Scenario: Finishing credential storage opens the new application details
+      Given a new application named Credential Storage Portal
+      When the administrator registers the confidential application
+      And the administrator finishes storing the client secret
       Then the new application details are shown
 
     Scenario: An application cannot be registered without a name

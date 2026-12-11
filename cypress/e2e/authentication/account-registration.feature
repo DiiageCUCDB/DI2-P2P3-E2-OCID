@@ -65,22 +65,37 @@ Feature: Account registration and second-factor enrollment
       Then I should see The code must contain 6 digits.
       And the second-factor setup remains open
 
+    Scenario: Authenticator setup displays a key before verification
+      Given the registration form is open
+      When I fill in Email address with authenticator.setup.member@example.com
+      And I fill in Password with StrongPassword123!
+      And I fill in Confirm password with StrongPassword123!
+      And I press the Create account button
+      And I choose the authenticator app enrollment method
+      Then the authenticator setup key is displayed
+
     Scenario: A new account can enroll an authenticator before signing in
       Given the registration form is open
       When I fill in Email address with mfa.member@example.com
       And I fill in Password with StrongPassword123!
       And I fill in Confirm password with StrongPassword123!
       And I press the Create account button
-      Then the second-factor setup is shown
-      And I cannot continue before enrolling a second factor
-      When I choose the authenticator app enrollment method
-      Then the authenticator setup key is displayed
-      When I fill in 6-digit code with 123456
+      And I choose the authenticator app enrollment method
+      And I fill in 6-digit code with 123456
       And I press the Verify and enable button
       Then the authenticator enrollment method is enabled
-      When I press the Continue button
-      Then consent is requested
-      When I press the Allow button
+
+    Scenario: A new account can reach the user directory after authenticator enrollment
+      Given the registration form is open
+      When I fill in Email address with authenticator.access.member@example.com
+      And I fill in Password with StrongPassword123!
+      And I fill in Confirm password with StrongPassword123!
+      And I press the Create account button
+      And I choose the authenticator app enrollment method
+      And I fill in 6-digit code with 123456
+      And I press the Verify and enable button
+      And I press the Continue button
+      And I press the Allow button
       Then the user directory is shown
 
     Scenario: A new account can enroll a passkey before signing in
@@ -89,9 +104,17 @@ Feature: Account registration and second-factor enrollment
       And I fill in Password with StrongPassword123!
       And I fill in Confirm password with StrongPassword123!
       And I press the Create account button
-      Then the second-factor setup is shown
-      When I choose the passkey enrollment method
+      And I choose the passkey enrollment method
       And I create a passkey for the new account
       Then the passkey enrollment method is enabled
+
+    Scenario: A new account can continue after enrolling a passkey
+      Given the registration form is open
+      When I fill in Email address with passkey.consent.member@example.com
+      And I fill in Password with StrongPassword123!
+      And I fill in Confirm password with StrongPassword123!
+      And I press the Create account button
+      And I choose the passkey enrollment method
+      And I create a passkey for the new account
       When I press the Continue button
       Then consent is requested

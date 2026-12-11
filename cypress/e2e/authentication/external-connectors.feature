@@ -4,10 +4,12 @@ Feature: External identity connectors
   I want to connect my account to external identity providers
   So that I can use a trusted provider to sign in
 
+  Background:
+    Given the external provider catalog has enabled Google and disabled GitHub
+
   Rule: Only enabled providers are available for federated sign-in
 
     Scenario: Only enabled providers are offered for federated sign-in
-      Given the external provider catalog has enabled Google and disabled GitHub
       When I open external sign-in
       Then I can continue with Google
       And GitHub is not offered for external sign-in
@@ -15,7 +17,6 @@ Feature: External identity connectors
   Rule: Existing-account connector errors guide the user to account settings
 
     Scenario: An existing account is directed to connect its external provider
-      Given the external provider catalog has enabled Google and disabled GitHub
       When I open sign-in after an existing-account connector error
       Then I am told to connect the external provider from account settings
 
@@ -37,12 +38,10 @@ Feature: External identity connectors
   Rule: Provider callbacks report whether linking succeeded
 
     Scenario: A successful provider callback confirms the connection
-      Given the external provider catalog has enabled Google and disabled GitHub
       When I return from a successful Google connection
       Then I am told that the Google account was linked successfully
       And the external callback result is removed from the URL
 
     Scenario: A failed provider callback explains that linking did not work
-      Given the external provider catalog has enabled Google and disabled GitHub
       When I return from a failed external connection
       Then I am told that the external account could not be linked
