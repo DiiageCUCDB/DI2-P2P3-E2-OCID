@@ -22,3 +22,7 @@ Use a short `Background` only for context shared by every scenario in its scope.
 - `@api` is reserved for future API-level scenarios; current scenarios exercise the browser application.
 
 When a backlog is available, link a feature to its approved story using one `@story-<id>` tag. No backlog or story identifiers are currently present in this repository, so the existing user-story descriptions are retained without invented IDs.
+
+## Living documentation
+
+The GitHub Actions test workflow builds the app with mock mode enabled, runs the Gherkin scenarios, and generates `cypress/reports/LivingDoc.html` from the feature files and Cucumber results. Download the `living-test-documentation` artifact from the completed workflow run to browse feature rules, scenario steps, example outcomes, and planned cases. The report reflects the current run and does not maintain historical trend analytics. To regenerate the report locally after an E2E run, use `npm run test:living-doc`.
