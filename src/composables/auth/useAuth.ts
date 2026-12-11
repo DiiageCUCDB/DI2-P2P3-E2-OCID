@@ -29,7 +29,8 @@ export function resolveAuthRoute(path: string): string | true {
 
   const blocked =
     (path === ROUTES.twofactor && !(state.firstFactor && !state.firstConnexion)) ||
-    (path === ROUTES.setup2fa && !(state.registered || (state.firstFactor && state.firstConnexion))) ||
+    (path === ROUTES.setup2fa &&
+      !(state.registered || (state.firstFactor && state.firstConnexion))) ||
     (path === ROUTES.consent && !state.secondFactor) ||
     (path === ROUTES.callback && !(state.secondFactor && state.consented))
 
@@ -75,10 +76,11 @@ export function useAuth() {
       return router.push(ROUTES.signin)
     },
     // Account created: go enroll a second factor.
-    register: (email: string) => {
+    register: (email: string, mfaToken: string) => {
       state.identity = email
       state.notice = ''
       state.registered = true
+      state.mfaToken = mfaToken
       return router.push(ROUTES.setup2fa)
     },
     // Authenticator configured: the first code was accepted.
