@@ -9,8 +9,11 @@ on:
     paths-ignore:
       - '**.md'
 
+# Required permissions for GitHub Pages deployment
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 # Cancel the old run when a new commit is pushed to the same PR
 concurrency:
@@ -31,8 +34,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      # The Cypress binary is downloaded by the "prepare" script during npm ci;
-      # caching it avoids re-downloading ~200 MB on every run
       - name: Cache Cypress binary
         uses: actions/cache@v4
         with:
@@ -54,7 +55,6 @@ jobs:
           install: false
           component: true
 
-      # Makes sure the production build still works (and produces dist/ for the e2e tests)
       - name: Build
         run: npm run build
         env:
@@ -96,3 +96,28 @@ jobs:
           name: cypress-screenshots
           path: cypress/screenshots/
           if-no-files-found: ignore
+
+      # Package LivingDoc.html as index.html for GitHub Pages
+      - name: Prepare and upload Pages artifact
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p _site
+          cp cypress/reports/LivingDoc.html _site/index.html
+
+      - name: Upload GitHub Pages artifact
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: test
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
