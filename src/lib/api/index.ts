@@ -44,6 +44,43 @@ export const api = {
     /** First sign-in only: checks the first code and activates the secret. */
     mfaConfirm: (mfaToken: string, code: string, mock = USE_MOCK) =>
       client.post<void>('/api/auth/2mfa/confirm', { code }, mock, mfaToken),
+    /** First sign-in: a passkey as the second factor (instead of the authenticator app). */
+    mfaPasskeyRegisterOptions: <T>(mfaToken: string, mock = false) =>
+      client.post<PasskeyOptions<T>>(
+        '/api/auth/2mfa/passkey/register/options',
+        undefined,
+        mock,
+        mfaToken,
+      ),
+    /** On success the API finishes the 2FA setup and opens the session cookie. */
+    mfaPasskeyRegisterVerify: (
+      mfaToken: string,
+      flowId: string,
+      credential: unknown,
+      mock = false,
+    ) =>
+      client.post<Passkey>(
+        '/api/auth/2mfa/passkey/register/verify',
+        { flowId, credential },
+        mock,
+        mfaToken,
+      ),
+    /** Next sign-ins: a passkey of this account as the second factor. */
+    mfaPasskeyLoginOptions: <T>(mfaToken: string, mock = false) =>
+      client.post<PasskeyOptions<T>>(
+        '/api/auth/2mfa/passkey/login/options',
+        undefined,
+        mock,
+        mfaToken,
+      ),
+    /** On success the API opens the session cookie. */
+    mfaPasskeyLoginVerify: (mfaToken: string, flowId: string, credential: unknown, mock = false) =>
+      client.post<void>(
+        '/api/auth/2mfa/passkey/login/verify',
+        { flowId, credential },
+        mock,
+        mfaToken,
+      ),
     /** Next sign-ins: checks the code. */
     mfaVerify: (mfaToken: string, code: string, mock = USE_MOCK) =>
       client.post<void>('/api/auth/2mfa/verify', { code }, mock, mfaToken),

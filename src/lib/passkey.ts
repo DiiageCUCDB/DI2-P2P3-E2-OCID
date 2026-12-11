@@ -31,6 +31,25 @@ export async function signInWithPasskey(): Promise<PasskeySignInResult> {
   return api.passkeys.loginVerify(flowId, credential)
 }
 
+/**
+ * First sign-in, 2FA setup: creates a passkey as the second factor. Needs the mfaToken from the
+ * password step; on success the API finishes the setup and opens the session.
+ */
+export async function registerPasskeyForMfa(mfaToken: string): Promise<Passkey> {
+  const { flowId, options } =
+    await api.auth.mfaPasskeyRegisterOptions<PublicKeyCredentialCreationOptionsJSON>(mfaToken)
+  const credential = await startRegistration({ optionsJSON: options })
+  return api.auth.mfaPasskeyRegisterVerify(mfaToken, flowId, credential)
+}
+
+/** Next sign-ins, 2FA step: the passkey must belong to the account that typed the password. */
+export async function verifyPasskeyForMfa(mfaToken: string): Promise<void> {
+  const { flowId, options } =
+    await api.auth.mfaPasskeyLoginOptions<PublicKeyCredentialRequestOptionsJSON>(mfaToken)
+  const credential = await startAuthentication({ optionsJSON: options })
+  await api.auth.mfaPasskeyLoginVerify(mfaToken, flowId, credential)
+}
+
 /** True when the user closed the passkey prompt (or it timed out): not worth an error message. */
 export function passkeyCancelled(reason: unknown) {
   const cause = reason instanceof WebAuthnError ? reason.cause : reason

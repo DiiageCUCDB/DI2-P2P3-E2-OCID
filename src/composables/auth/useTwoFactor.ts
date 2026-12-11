@@ -2,6 +2,8 @@ import { onBeforeUnmount, ref } from 'vue'
 import { useAuth } from '@/composables/auth/useAuth'
 import { mfaErrorMessage } from '@/composables/auth/mfaError'
 import { api, errorMessage } from '@/lib/api'
+import { USE_MOCK } from '@/lib/api/client'
+import { passkeyCancelled, passkeyErrorMessage, verifyPasskeyForMfa } from '@/lib/passkey'
 import type { EnrollMethod, TwoFactorMethod } from '@/types'
 
 // Second step after the password: the user picks a passkey or an authenticator (MFA) code.
@@ -29,12 +31,16 @@ export function useTwoFactor() {
     loading.value = true
     try {
       if (chosen === 'mfa') await api.auth.mfaVerify(auth.state.mfaToken, value ?? '')
-      else await api.auth.verifyTwoFactor(chosen, value)
+      // Passkey: real WebAuthn check against the API; simulated with VITE_USE_MOCK (no authenticator).
+      else if (USE_MOCK) await api.auth.verifyTwoFactor(chosen, value)
+      else await verifyPasskeyForMfa(auth.state.mfaToken)
       if (active) void auth.completeTwoFactor()
     } catch (e) {
       if (active) {
         if (chosen === 'mfa') code.value = ''
-        error.value = chosen === 'mfa' ? mfaErrorMessage(e) : errorMessage(e)
+        if (chosen === 'mfa') error.value = mfaErrorMessage(e)
+        else if (!passkeyCancelled(e))
+          error.value = USE_MOCK ? errorMessage(e) : passkeyErrorMessage(e)
       }
     } finally {
       loading.value = false

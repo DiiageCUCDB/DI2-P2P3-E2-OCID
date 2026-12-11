@@ -4,6 +4,8 @@ import { useAuth } from '@/composables/auth/useAuth'
 import { mfaErrorMessage } from '@/composables/auth/mfaError'
 import { useDelay } from '@/composables/useDelay'
 import { api, ApiError, errorMessage } from '@/lib/api'
+import { USE_MOCK } from '@/lib/api/client'
+import { passkeyCancelled, passkeyErrorMessage, registerPasskeyForMfa } from '@/lib/passkey'
 import type { EnrollMethod, TwoFactorMethod } from '@/types'
 
 // Enrollment of the second factor: the user picks a method (menu).
@@ -68,14 +70,30 @@ export function useSetupTwoFactor() {
     if (s === 'mfa') void loadSetup()
   }
 
-  // Simulated backend call: replace with the real WebAuthn registration.
-  const enroll = (method: EnrollMethod) => {
+  // Passkey: real WebAuthn registration against the API (Touch ID / Face ID / security key).
+  // With VITE_USE_MOCK there is no API nor authenticator, so the enrollment stays simulated.
+  const enroll = async (method: EnrollMethod) => {
+    error.value = ''
     loading.value = true
-    delay(() => {
+    if (USE_MOCK) {
+      delay(() => {
+        loading.value = false
+        enrolled[method] = true
+        go('menu')
+      }, 1200)
+      return
+    }
+    try {
+      await registerPasskeyForMfa(auth.state.mfaToken)
+      if (active) {
+        enrolled[method] = true
+        go('menu')
+      }
+    } catch (e) {
+      if (active && !passkeyCancelled(e)) error.value = passkeyErrorMessage(e)
+    } finally {
       loading.value = false
-      enrolled[method] = true
-      go('menu')
-    }, 1200)
+    }
   }
 
   const confirmMfa = async () => {
