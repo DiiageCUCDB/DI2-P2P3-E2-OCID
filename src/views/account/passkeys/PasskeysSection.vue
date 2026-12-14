@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import BaseList from '@/components/ui/BaseList/BaseList.vue'
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
+import AlertBanner from '@/components/ui/AlertBanner/AlertBanner.vue'
 import { KeyRound, Loader2, Plus, Trash2 } from '@lucide/vue'
 import { ConfirmModal } from '@/components/ui'
 import { usePasskeys } from '@/composables/account/usePasskeys'
@@ -44,42 +47,45 @@ const formatDate = (value: string) =>
         class="passkeys-section__input"
         :disabled="adding"
       />
-      <button class="passkeys-section__add" :disabled="adding">
+      <BaseButton variant="primary" :disabled="adding" type="submit">
         <Loader2 v-if="adding" :size="16" class="passkeys-section__spinner" />
         <Plus v-else :size="16" />
         {{ adding ? 'Waiting for your device...' : 'Add a passkey' }}
-      </button>
+      </BaseButton>
     </form>
     <p v-else class="passkeys-section__muted">This browser does not support passkeys.</p>
 
-    <p v-if="error" role="alert" class="passkeys-section__error">{{ error }}</p>
+    <AlertBanner v-if="error" class="passkeys-section__alert">{{ error }}</AlertBanner>
 
     <div v-if="loading" class="passkeys-section__muted" role="status">
       <Loader2 :size="16" class="passkeys-section__spinner" /> Loading passkeys...
     </div>
-    <ul v-else-if="passkeys.length" class="passkeys-section__list">
-      <li v-for="passkey in passkeys" :key="passkey.id" class="passkeys-section__item">
-        <span class="passkeys-section__icon" aria-hidden="true"><KeyRound :size="18" /></span>
-        <div class="passkeys-section__info">
-          <p class="passkeys-section__name">
-            {{ passkey.name }}
-            <span v-if="passkey.isBackedUp" class="passkeys-section__badge">Synced</span>
-          </p>
-          <p class="passkeys-section__meta">
-            Added {{ formatDate(passkey.createdAt) }} ·
-            {{ passkey.lastUsedAt ? `Last used ${formatDate(passkey.lastUsedAt)}` : 'Never used' }}
-          </p>
+    <BaseList v-else-if="passkeys.length" :items="passkeys" class="passkeys-section__list">
+      <template #default="{ item: passkey }">
+        <div class="passkeys-section__item">
+          <span class="passkeys-section__icon" aria-hidden="true"><KeyRound :size="18" /></span>
+          <div class="passkeys-section__info">
+            <p class="passkeys-section__name">
+              {{ passkey.name }}
+              <span v-if="passkey.isBackedUp" class="passkeys-section__badge">Synced</span>
+            </p>
+            <p class="passkeys-section__meta">
+              Added {{ formatDate(passkey.createdAt) }} ·
+              {{
+                passkey.lastUsedAt ? `Last used ${formatDate(passkey.lastUsedAt)}` : 'Never used'
+              }}
+            </p>
+          </div>
+          <BaseButton
+            variant="danger-outline"
+            :aria-label="`Remove passkey ${passkey.name}`"
+            @click="askRemove(passkey)"
+          >
+            <Trash2 :size="16" />
+          </BaseButton>
         </div>
-        <button
-          type="button"
-          class="passkeys-section__remove"
-          :aria-label="`Remove passkey ${passkey.name}`"
-          @click="askRemove(passkey)"
-        >
-          <Trash2 :size="16" />
-        </button>
-      </li>
-    </ul>
+      </template>
+    </BaseList>
     <p v-else-if="loaded" class="passkeys-section__muted">No passkey yet.</p>
 
     <ConfirmModal

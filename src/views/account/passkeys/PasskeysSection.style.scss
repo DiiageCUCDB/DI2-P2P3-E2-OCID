@@ -3,21 +3,21 @@
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
 }
 
 .passkeys-section__title {
   margin: 0;
-  color: #111827;
+  color: var(--color-secondary);
   font-size: 16px;
   font-weight: 600;
 }
 
 .passkeys-section__text {
   margin: 4px 0 0;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 13px;
 }
 
@@ -32,43 +32,11 @@
   min-height: 40px;
   flex: 1 1 220px;
   padding: 0 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-neutral-300);
   border-radius: 8px;
-  color: #111827;
+  color: var(--color-secondary);
   font: inherit;
   font-size: 14px;
-}
-
-.passkeys-section__add {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 14px;
-  border: 1px solid #111827;
-  border-radius: 8px;
-  background: #111827;
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.passkeys-section__add:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.passkeys-section__error {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #fca5a5;
-  border-radius: 8px;
-  background: #fef2f2;
-  color: #991b1b;
-  font-size: 13px;
 }
 
 .passkeys-section__muted {
@@ -76,7 +44,7 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 13px;
 }
 
@@ -93,7 +61,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--color-gray-100);
 }
 
 .passkeys-section__icon {
@@ -103,8 +71,8 @@
   flex: 0 0 36px;
   place-items: center;
   border-radius: 10px;
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-gray-100);
+  color: var(--color-text-gray-strong);
 }
 
 .passkeys-section__info {
@@ -117,7 +85,7 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #111827;
+  color: var(--color-secondary);
   font-size: 14px;
   font-weight: 600;
 }
@@ -133,26 +101,8 @@
 
 .passkeys-section__meta {
   margin: 2px 0 0;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 12px;
-}
-
-.passkeys-section__remove {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #6b7280;
-  cursor: pointer;
-}
-
-.passkeys-section__remove:hover {
-  border-color: #fecaca;
-  background: #fef2f2;
-  color: #b91c1c;
 }
 
 .passkeys-section__spinner {
@@ -163,4 +113,8 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+.passkeys-section__alert {
+  margin-bottom: 1rem;
 }

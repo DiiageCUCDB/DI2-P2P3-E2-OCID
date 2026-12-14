@@ -1,0 +1,13 @@
+@media (max-width: 480px) {
+  .user-modal {
+    padding: 20px;
+
+    &__footer {
+      flex-direction: column-reverse;
+    }
+
+    &__button {
+      width: 100%;
+    }
+  }
+}

@@ -71,12 +71,6 @@
   padding: 1rem 1rem 0;
 }
 
-.roles-view__retry {
-  flex-shrink: 0;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 .roles-view__scroll {
   overflow-x: auto;
   transition: opacity 150ms;
@@ -84,49 +78,6 @@
 
 .roles-view__scroll--busy {
   opacity: 0.6;
-}
-
-.roles-view__table {
-  width: 100%;
-  min-width: 640px;
-  text-align: left;
-}
-
-.roles-view__head {
-  background-color: var(--color-surface-muted);
-}
-
-.roles-view__th {
-  padding-inline: 1.25rem;
-  padding-block: 0.75rem;
-  font-size: var(--font-size-small);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.roles-view__th--end {
-  text-align: right;
-}
-
-.roles-view__row {
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-color: var(--color-surface-subtle);
-  &:hover {
-    background-color: var(--color-surface-muted-70);
-  }
-}
-
-.roles-view__cell {
-  padding-inline: 1.25rem;
-  padding-block: 1rem;
-  vertical-align: middle;
-}
-
-.roles-view__cell--role {
-  max-width: 24rem;
 }
 
 .roles-view__name {
@@ -147,29 +98,6 @@
   font-size: var(--font-size-small);
   line-height: 1.3333;
   color: var(--color-text-subtle);
-}
-
-.roles-view__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.roles-view__action {
-  display: grid;
-  place-items: center;
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  color: var(--color-text-subtle);
-  &:hover {
-    background-color: var(--color-blue-50);
-    color: var(--color-primary);
-  }
-}
-
-.roles-view__action--danger:hover {
-  background-color: var(--color-error-soft);
-  color: var(--color-error);
 }
 
 .roles-view__empty {

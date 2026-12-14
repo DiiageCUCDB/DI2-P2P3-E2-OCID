@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
 import { X } from '@lucide/vue'
 
-defineProps<{ title: string }>()
+defineProps<{ title: string; subtitle?: string }>()
 defineEmits<{ close: [] }>()
 </script>
 
@@ -14,16 +15,14 @@ defineEmits<{ close: [] }>()
     @keydown.esc="$emit('close')"
   >
     <div class="base-modal__scroll">
-      <div class="base-modal__row">
-        <h2 class="base-modal__title">{{ title }}</h2>
-        <button
-          type="button"
-          aria-label="Close"
-          class="base-modal__icon-button"
-          @click="$emit('close')"
-        >
+      <div class="base-modal__header">
+        <div>
+          <h2 class="base-modal__title">{{ title }}</h2>
+          <p v-if="subtitle" class="base-modal__subtitle">{{ subtitle }}</p>
+        </div>
+        <BaseIconButton label="Close" @click="$emit('close')">
           <X :size="20" />
-        </button>
+        </BaseIconButton>
       </div>
       <slot />
     </div>

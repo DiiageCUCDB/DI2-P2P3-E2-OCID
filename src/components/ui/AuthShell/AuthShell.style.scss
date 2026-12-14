@@ -23,7 +23,7 @@
   filter: blur(64px);
 }
 
-.auth-shell__avatar-2 {
+.auth-shell__blob--secondary {
   pointer-events: none;
   position: absolute;
   right: -8rem;
@@ -35,7 +35,7 @@
   filter: blur(64px);
 }
 
-.auth-shell__section {
+.auth-shell__card {
   position: relative;
   width: 100%;
   border-radius: 1rem;
@@ -52,15 +52,15 @@
   }
 }
 
-.auth-shell__section--wide {
+.auth-shell__card--wide {
   max-width: 640px;
 }
 
-.auth-shell__section--narrow {
+.auth-shell__card--narrow {
   max-width: 440px;
 }
 
-.auth-shell__box {
+.auth-shell__logo {
   margin-bottom: 2rem;
 }
 
@@ -93,7 +93,7 @@
   }
 }
 
-.auth-shell__text {
+.auth-shell__copyright {
   display: flex;
   align-items: center;
   gap: 0.375rem;

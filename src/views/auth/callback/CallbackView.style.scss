@@ -1,4 +1,4 @@
-.callback-view__stack {
+.callback-view__content {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,7 +19,7 @@
   color: var(--color-secondary);
 }
 
-.callback-view__text {
+.callback-view__message {
   margin-top: 0.375rem;
   font-size: var(--font-size-small);
   line-height: 1.4286;

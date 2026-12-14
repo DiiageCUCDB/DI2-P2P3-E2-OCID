@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { AlertTriangle } from '@lucide/vue'
+import { AlertTriangle, Info } from '@lucide/vue'
+
+withDefaults(defineProps<{ variant?: 'error' | 'info' }>(), { variant: 'error' })
 </script>
 
 <template>
-  <div class="alert-banner" role="alert">
-    <AlertTriangle :size="18" class="alert-banner__icon" />
-    <p class="alert-banner__text"><slot /></p>
+  <div class="alert-banner" :class="`alert-banner--${variant}`" role="alert">
+    <component
+      :is="variant === 'info' ? Info : AlertTriangle"
+      :size="18"
+      class="alert-banner__icon"
+    />
+    <p class="alert-banner__message"><slot /></p>
     <slot name="action" />
   </div>
 </template>

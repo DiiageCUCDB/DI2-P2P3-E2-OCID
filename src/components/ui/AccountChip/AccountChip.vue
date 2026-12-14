@@ -9,7 +9,7 @@ defineProps<{ email: string }>()
         {{ email[0] }}
       </span>
     </slot>
-    <span class="account-chip__text">{{ email }}</span>
+    <span class="account-chip__email">{{ email }}</span>
   </div>
 </template>
 

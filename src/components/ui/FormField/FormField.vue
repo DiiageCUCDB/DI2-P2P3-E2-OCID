@@ -12,6 +12,7 @@ const props = withDefaults(
     /** Renders a textarea (with a character counter when `maxlength` is set) instead of an input. */
     multiline?: boolean
     required?: boolean
+    autocomplete?: string
   }>(),
   { type: 'text', error: '', multiline: false, required: true },
 )
@@ -25,7 +26,7 @@ const describedBy = computed(() => (props.error ? errorId.value : undefined))
 
 <template>
   <div class="form-field">
-    <label :for="id" class="form-field__text">{{ label }}</label>
+    <label :for="id" class="form-field__label">{{ label }}</label>
     <textarea
       v-if="multiline"
       :id="id"
@@ -46,6 +47,7 @@ const describedBy = computed(() => (props.error ? errorId.value : undefined))
       :required="required"
       :maxlength="maxlength"
       :type="type"
+      :autocomplete="autocomplete"
       :placeholder="placeholder"
       :aria-invalid="!!error"
       :aria-describedby="describedBy"

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { AlertTriangle, Check, Circle, Eye, EyeOff, Loader2 } from '@lucide/vue'
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
+import AlertBanner from '@/components/ui/AlertBanner/AlertBanner.vue'
+import { Check, Circle, Eye, EyeOff, Loader2 } from '@lucide/vue'
 import { AuthShell } from '@/components/ui'
 import { useRegister } from '@/composables/auth/useRegister'
 
@@ -8,15 +11,12 @@ const r = useRegister()
 
 <template>
   <AuthShell>
-    <h1 class="register-view__title">Create your account</h1>
-    <p class="register-view__text">Next, you will set up two-factor authentication.</p>
+    <h1 class="auth-form__title">Create your account</h1>
+    <p class="auth-form__text">Next, you will set up two-factor authentication.</p>
 
-    <div v-if="r.error.value" role="alert" class="register-view__row">
-      <AlertTriangle class="register-view__icon" :size="17" />
-      <span>{{ r.error.value }}</span>
-    </div>
+    <AlertBanner v-if="r.error.value" class="auth-form__alert">{{ r.error.value }}</AlertBanner>
 
-    <form class="register-view__form" novalidate @submit.prevent="r.submit">
+    <form class="auth-form__form" novalidate @submit.prevent="r.submit">
       <input
         v-model="r.email.value"
         type="email"
@@ -24,27 +24,26 @@ const r = useRegister()
         aria-label="Email address"
         autocomplete="username"
         autofocus
-        class="register-view__input"
+        class="auth-form__input"
       />
 
-      <div class="register-view__field">
+      <div class="register-view__password-field">
         <input
           v-model="r.password.value"
           :type="r.showPassword.value ? 'text' : 'password'"
           placeholder="Password"
           aria-label="Password"
           autocomplete="new-password"
-          class="register-view__input-2"
+          class="auth-form__input auth-form__input--with-icon"
         />
-        <button
-          type="button"
-          :aria-label="r.showPassword.value ? 'Hide password' : 'Show password'"
-          class="register-view__button"
+        <BaseIconButton
+          class="register-view__reveal"
+          :label="r.showPassword.value ? 'Hide password' : 'Show password'"
           @click="r.toggleShowPassword"
         >
           <EyeOff v-if="r.showPassword.value" :size="17" />
           <Eye v-else :size="17" />
-        </button>
+        </BaseIconButton>
       </div>
 
       <ul aria-label="Password requirements" class="register-view__list">
@@ -68,19 +67,22 @@ const r = useRegister()
           aria-label="Confirm password"
           autocomplete="new-password"
           :aria-invalid="r.mismatch.value"
-          class="register-view__input-3"
+          class="auth-form__input auth-form__input--with-icon"
         />
-        <p v-if="r.mismatch.value" class="register-view__text-2">The two passwords do not match.</p>
+        <p v-if="r.mismatch.value" class="register-view__mismatch">
+          The two passwords do not match.
+        </p>
       </div>
 
-      <button :disabled="r.loading.value" class="register-view__button-2">
+      <BaseButton :disabled="r.loading.value" type="submit" class="auth-form__action">
         <template v-if="r.loading.value">
-          <Loader2 :size="18" class="register-view__spinner" /> Creating account...
+          <Loader2 :size="18" class="auth-form__spinner" /> Creating account...
         </template>
         <template v-else>Create account</template>
-      </button>
+      </BaseButton>
     </form>
   </AuthShell>
 </template>
 
+<style scoped lang="scss" src="@/styles/auth.scss"></style>
 <style scoped lang="scss" src="./RegisterView.style.scss"></style>

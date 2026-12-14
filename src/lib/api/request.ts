@@ -1,5 +1,5 @@
 import type { HttpMethod } from '@/types'
-import { ApiError } from './errors'
+import { ApiError, HTTP_ERRORS } from './errors'
 
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5042'
 
@@ -38,7 +38,10 @@ export async function request<T>(
   if (!response.ok) {
     const problem = data as { detail?: string; title?: string } | undefined
     throw new ApiError(
-      problem?.detail ?? problem?.title ?? `HTTP ${response.status}`,
+      problem?.detail ??
+        HTTP_ERRORS[response.status] ??
+        problem?.title ??
+        `HTTP ${response.status}`,
       response.status,
     )
   }

@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Check,
-  ChevronRight,
-  Copy,
-  KeyRound,
-  Loader2,
-  ShieldCheck,
-} from '@lucide/vue'
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
+import AlertBanner from '@/components/ui/AlertBanner/AlertBanner.vue'
+import { ArrowLeft, Check, ChevronRight, Copy, KeyRound, Loader2, ShieldCheck } from '@lucide/vue'
 import type { Component } from 'vue'
 import { AccountChip, AuthShell, LoadingState } from '@/components/ui'
 import { useAuth } from '@/composables/auth/useAuth'
@@ -54,49 +48,46 @@ const subtitles: Record<TwoFactorMethod, string> = {
     <button
       v-if="t.step.value !== 'menu'"
       type="button"
-      class="setup-two-factor-view__button"
+      class="auth-form__button"
       @click="t.go('menu')"
     >
       <ArrowLeft :size="16" /> Other options
     </button>
     <AccountChip :email="state.identity" />
-    <h1 class="setup-two-factor-view__title">{{ titles[t.step.value] }}</h1>
-    <p class="setup-two-factor-view__text">{{ subtitles[t.step.value] }}</p>
+    <h1 class="auth-form__title">{{ titles[t.step.value] }}</h1>
+    <p class="auth-form__text">{{ subtitles[t.step.value] }}</p>
 
-    <div v-if="t.error.value" role="alert" class="setup-two-factor-view__row">
-      <AlertTriangle class="setup-two-factor-view__icon" :size="17" />
-      <span>{{ t.error.value }}</span>
-    </div>
+    <AlertBanner v-if="t.error.value" class="auth-form__alert">{{ t.error.value }}</AlertBanner>
 
-    <div v-if="t.step.value === 'menu'" class="setup-two-factor-view__box">
+    <div v-if="t.step.value === 'menu'" class="auth-form__box">
       <button
         v-for="o in options"
         :key="o.id"
         type="button"
         :disabled="t.enrolled[o.id]"
-        class="setup-two-factor-view__button-2"
+        class="setup-two-factor-view__button-method"
         @click="t.go(o.id)"
       >
-        <span class="setup-two-factor-view__icon-box">
+        <span class="setup-two-factor-view__method-icon">
           <component :is="o.icon" :size="20" />
         </span>
-        <span class="setup-two-factor-view__text-2">
-          <span class="setup-two-factor-view__text-3">{{ o.title }}</span>
-          <span class="setup-two-factor-view__text-4">{{ o.desc }}</span>
+        <span class="setup-two-factor-view__method-body">
+          <span class="setup-two-factor-view__method-title">{{ o.title }}</span>
+          <span class="setup-two-factor-view__method-description">{{ o.desc }}</span>
         </span>
-        <span v-if="t.enrolled[o.id]" class="setup-two-factor-view__row-2">
+        <span v-if="t.enrolled[o.id]" class="setup-two-factor-view__method-status">
           <Check :size="16" /> Enabled
         </span>
-        <ChevronRight v-else :size="18" class="setup-two-factor-view__icon-2" />
+        <ChevronRight v-else :size="18" class="setup-two-factor-view__method-chevron" />
       </button>
-      <button
+      <BaseButton
         type="button"
         :disabled="!t.canContinue.value"
-        class="setup-two-factor-view__button-3"
         @click="t.finish"
+        class="auth-form__action"
       >
         Continue
-      </button>
+      </BaseButton>
     </div>
 
     <LoadingState
@@ -106,7 +97,7 @@ const subtitles: Record<TwoFactorMethod, string> = {
 
     <form
       v-else-if="t.step.value === 'mfa' && t.otpauth.value"
-      class="setup-two-factor-view__form"
+      class="auth-form__form"
       @submit.prevent="t.confirmMfa"
     >
       <div class="setup-two-factor-view__card">
@@ -116,20 +107,21 @@ const subtitles: Record<TwoFactorMethod, string> = {
           class="setup-two-factor-view__qr"
         />
         <div class="setup-two-factor-view__eyebrow">Setup key</div>
-        <div class="setup-two-factor-view__row-3">
+        <div class="setup-two-factor-view__secret">
           <code class="setup-two-factor-view__code">{{ t.secret.value }}</code>
-          <button
-            type="button"
-            aria-label="Copy setup key"
-            class="setup-two-factor-view__button-4"
+          <BaseIconButton
+            label="Copy setup key"
+            class="setup-two-factor-view__button-copy"
             @click="copy(t.secret.value.replace(/ /g, ''))"
           >
             <Check v-if="copied" :size="14" />
             <Copy v-else :size="14" />
             {{ copied ? 'Copied' : 'Copy' }}
-          </button>
+          </BaseIconButton>
         </div>
-        <a :href="t.otpauth.value" class="setup-two-factor-view__link"> Open in authenticator app </a>
+        <a :href="t.otpauth.value" class="setup-two-factor-view__link">
+          Open in authenticator app
+        </a>
       </div>
       <input
         :value="t.code.value"
@@ -138,30 +130,31 @@ const subtitles: Record<TwoFactorMethod, string> = {
         placeholder="000000"
         aria-label="6-digit code"
         autofocus
-        class="setup-two-factor-view__input"
+        class="auth-form__input"
         @input="t.setCode(($event.target as HTMLInputElement).value)"
       />
-      <button :disabled="t.loading.value" class="setup-two-factor-view__button-5">
+      <BaseButton :disabled="t.loading.value" type="submit" class="auth-form__action">
         <template v-if="t.loading.value">
-          <Loader2 :size="18" class="setup-two-factor-view__spinner" /> Verifying...
+          <Loader2 :size="18" class="auth-form__spinner" /> Verifying...
         </template>
         <template v-else>Verify and enable</template>
-      </button>
+      </BaseButton>
     </form>
 
-    <button
+    <BaseButton
       v-else-if="t.step.value === 'passkey'"
       type="button"
       :disabled="t.loading.value"
-      class="setup-two-factor-view__button-6"
       @click="t.enroll('passkey')"
+      class="auth-form__action"
     >
       <template v-if="t.loading.value">
-        <Loader2 :size="18" class="setup-two-factor-view__spinner-2" /> Waiting for your device...
+        <Loader2 :size="18" class="auth-form__passkey-spinner" /> Waiting for your device...
       </template>
       <template v-else> <KeyRound :size="18" /> Create a passkey </template>
-    </button>
+    </BaseButton>
   </AuthShell>
 </template>
 
+<style scoped lang="scss" src="@/styles/auth.scss"></style>
 <style scoped lang="scss" src="./SetupTwoFactorView.style.scss"></style>

@@ -1,7 +1,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api, errorMessage } from '@/lib/api'
+import { getDisplayName } from '@/lib/utils'
 import type { ApiUser, Paged, UserAvatarTone, UserFormValues, UserViewModel } from '@/types'
 import { useDebounce } from '../useDebounce'
+import { useToast } from '../useToast'
 
 const API_PAGE_SIZE = 100
 const USERS_PER_PAGE = 10
@@ -10,8 +12,7 @@ const AVATAR_TONES: UserAvatarTone[] = ['sky', 'violet', 'amber', 'rose', 'emera
 const emptyForm = (): UserFormValues => ({ email: '', isDisabled: false, scopes: [] })
 
 function toViewModel(user: ApiUser, index: number): UserViewModel {
-  const localPart = user.email.split('@')[0] ?? user.email
-  const name = localPart.replace(/[._-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+  const name = getDisplayName(user.email)
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -29,6 +30,7 @@ function toViewModel(user: ApiUser, index: number): UserViewModel {
 }
 
 export function useUser() {
+  const { notify } = useToast()
   const search = ref('')
   const debouncedSearch = useDebounce(search, 300)
   const users = ref<UserViewModel[]>([])
@@ -48,9 +50,7 @@ export function useUser() {
     const term = debouncedSearch.value.trim().toLowerCase()
     if (!term) return users.value
 
-    return users.value.filter((user) =>
-      `${user.name} ${user.email}`.toLowerCase().includes(term),
-    )
+    return users.value.filter((user) => `${user.name} ${user.email}`.toLowerCase().includes(term))
   })
   const pageCount = computed(() => Math.max(1, Math.ceil(visible.value.length / USERS_PER_PAGE)))
   const pageUsers = computed(() => {
@@ -95,7 +95,11 @@ export function useUser() {
       const pageSize = Math.max(firstPage.take || API_PAGE_SIZE, 1)
       const requests: Promise<Paged<ApiUser> | ApiUser[]>[] = []
 
-      for (let skip = firstPage.skip + firstPage.items.length; skip < firstPage.total; skip += pageSize) {
+      for (
+        let skip = firstPage.skip + firstPage.items.length;
+        skip < firstPage.total;
+        skip += pageSize
+      ) {
         requests.push(api.users.list({ skip, take: pageSize }))
       }
 
@@ -191,6 +195,7 @@ export function useUser() {
         scopes: [...form.value.scopes],
       })
 
+      notify('success', `User "${email}" updated.`)
       await loadUsers()
       if (!apiError.value) closeModal()
     } catch (error) {
@@ -211,8 +216,9 @@ export function useUser() {
       await api.users.remove(user.id)
       users.value = users.value.filter((item) => item.id !== user.id)
       closeModal()
+      notify('success', `User "${user.email}" deleted.`)
     } catch (error) {
-      apiError.value = errorMessage(error)
+      notify('error', errorMessage(error))
     } finally {
       saving.value = false
     }

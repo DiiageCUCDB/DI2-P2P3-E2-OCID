@@ -18,7 +18,7 @@
   box-shadow: 0 25px 50px -12px var(--color-overlay-25);
 }
 
-.base-modal__row {
+.base-modal__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,12 +36,7 @@
   color: var(--color-secondary);
 }
 
-.base-modal__icon-button {
-  border-radius: 0.5rem;
-  padding: 0.375rem;
-  color: var(--color-text-subtle);
-  &:hover {
-    background-color: var(--color-surface-subtle);
-    color: var(--color-text-strong);
-  }
+.base-modal__subtitle {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
 }

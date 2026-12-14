@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
 import { Menu } from '@lucide/vue'
 import { PAGE_TITLES } from '@/lib/data/constants'
 import type { Page } from '@/types'
@@ -9,25 +10,20 @@ defineEmits<{ openMenu: [] }>()
 
 <template>
   <header class="app-header">
-    <div class="app-header__row">
-      <button
-        type="button"
-        aria-label="Open menu"
-        class="app-header__icon-button"
-        @click="$emit('openMenu')"
-      >
+    <div class="app-header__start">
+      <BaseIconButton label="Open menu" class="app-header__icon-button" @click="$emit('openMenu')">
         <Menu :size="21" />
-      </button>
-      <div class="app-header__text">
-        AccessFlow <span class="app-header__text-2">/</span>
-        <span class="app-header__text-3">{{ PAGE_TITLES[page][0] }}</span>
+      </BaseIconButton>
+      <div class="app-header__brand">
+        AccessFlow <span class="app-header__separator">/</span>
+        <span class="app-header__page-title">{{ PAGE_TITLES[page][0] }}</span>
       </div>
     </div>
-    <div class="app-header__row-2">
-      <span class="app-header__text-4" />
-      <div class="app-header__row-3">
-        <span class="app-header__icon-box"> SM </span>
-        <span class="app-header__text-5">Sophie Martin</span>
+    <div class="app-header__actions">
+      <span class="app-header__divider" />
+      <div class="app-header__account">
+        <span class="app-header__avatar"> SM </span>
+        <span class="app-header__account-name">Sophie Martin</span>
       </div>
     </div>
   </header>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { Loader2, RotateCw } from '@lucide/vue'
 import { AlertBanner } from '@/components/ui'
 import { useAccountSecurity } from '@/composables/account/useAccountSecurity'
@@ -40,9 +41,7 @@ const {
     <AlertBanner v-if="error">
       {{ error }}
       <template #action>
-        <button type="button" class="external-connections-view__retry" @click="load">
-          <RotateCw :size="15" /> Retry
-        </button>
+        <BaseButton variant="secondary" @click="load"> <RotateCw :size="15" /> Retry </BaseButton>
       </template>
     </AlertBanner>
 
@@ -84,9 +83,8 @@ const {
             </span>
           </div>
 
-          <button
-            type="button"
-            class="external-connections-view__connect"
+          <BaseButton
+            variant="primary"
             :class="{
               'external-connections-view__connect--danger': connectedProviderIds.has(
                 provider.id.toLowerCase(),
@@ -110,7 +108,7 @@ const {
                   ? 'Unlink'
                   : 'Connect account'
             }}
-          </button>
+          </BaseButton>
         </article>
       </div>
 

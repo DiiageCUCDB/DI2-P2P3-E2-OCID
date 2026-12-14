@@ -1,13 +1,16 @@
 <script setup lang="ts">
+import BaseTable from '@/components/ui/BaseTable/BaseTable.vue'
+import type { TableColumn } from '@/types/table'
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { Eye, Pencil, Plus, Search, Trash2 } from '@lucide/vue'
 import {
   AlertBanner,
   ConfirmModal,
   LoadingState,
   PageIntro,
-  ScopeChips,
   TablePagination,
 } from '@/components/ui'
+import { ScopeChips } from '@/components/business'
 import { useRoles } from '@/composables/role/useRoles'
 import { ROLE_ROUTES } from '@/types/routes'
 
@@ -27,6 +30,11 @@ const {
   cancelDelete,
   confirmDelete,
 } = useRoles()
+const columns: TableColumn[] = [
+  { key: 'role', label: 'Role' },
+  { key: 'scopes', label: 'Scopes' },
+  { key: 'actions', label: 'Actions', align: 'end' },
+]
 </script>
 
 <template>
@@ -57,7 +65,7 @@ const {
       <AlertBanner>
         {{ error }}
         <template #action>
-          <button type="button" class="roles-view__retry" @click="reload">Try again</button>
+          <BaseButton variant="secondary" @click="reload">Try again</BaseButton>
         </template>
       </AlertBanner>
     </div>
@@ -67,72 +75,62 @@ const {
       :class="{ 'roles-view__scroll--busy': loading && roles.length > 0 }"
       :aria-busy="loading"
     >
-      <table class="roles-view__table" data-testid="roles-table">
-        <thead class="roles-view__head">
-          <tr>
-            <th class="roles-view__th">Role</th>
-            <th class="roles-view__th">Scopes</th>
-            <th class="roles-view__th roles-view__th--end">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="role in roles" :key="role.id" class="roles-view__row" data-testid="role-row">
-            <td class="roles-view__cell roles-view__cell--role">
-              <RouterLink :to="ROLE_ROUTES.detail(role.id)" class="roles-view__name">
-                {{ role.name }}
+      <BaseTable :columns="columns" :rows="roles" row-testid="role-row" data-testid="roles-table">
+        <template #role="{ row: role }">
+          <RouterLink :to="ROLE_ROUTES.detail(role.id)" class="roles-view__name">
+            {{ role.name }}
+          </RouterLink>
+          <div class="roles-view__description">{{ role.description ?? 'No description' }}</div>
+        </template>
+        <template #scopes="{ row: role }">
+          <ScopeChips :scopes="role.scopes" />
+        </template>
+        <template #actions="{ row: role }">
+          <div class="table-actions">
+            <RouterLink
+              :to="ROLE_ROUTES.detail(role.id)"
+              title="View"
+              :aria-label="`View ${role.name}`"
+              class="table-action"
+            >
+              <Eye :size="17" />
+            </RouterLink>
+            <RouterLink
+              :to="ROLE_ROUTES.edit(role.id)"
+              title="Edit"
+              :aria-label="`Edit ${role.name}`"
+              class="table-action"
+            >
+              <Pencil :size="17" />
+            </RouterLink>
+            <button
+              type="button"
+              title="Delete"
+              :aria-label="`Delete ${role.name}`"
+              class="table-action table-action--danger"
+              @click="askDelete(role)"
+            >
+              <Trash2 :size="17" />
+            </button>
+          </div>
+        </template>
+        <template #empty>
+          <div v-if="roles.length === 0 && loading"><LoadingState label="Loading roles…" /></div>
+          <div
+            v-else-if="roles.length === 0 && !error"
+            class="roles-view__empty"
+            data-testid="empty"
+          >
+            <template v-if="searching">No role matches your search.</template>
+            <template v-else>
+              No roles yet.
+              <RouterLink :to="ROLE_ROUTES.create" class="roles-view__link">
+                Create the first one
               </RouterLink>
-              <div class="roles-view__description">{{ role.description ?? 'No description' }}</div>
-            </td>
-            <td class="roles-view__cell">
-              <ScopeChips :scopes="role.scopes" />
-            </td>
-            <td class="roles-view__cell">
-              <div class="roles-view__actions">
-                <RouterLink
-                  :to="ROLE_ROUTES.detail(role.id)"
-                  title="View"
-                  :aria-label="`View ${role.name}`"
-                  class="roles-view__action"
-                >
-                  <Eye :size="17" />
-                </RouterLink>
-                <RouterLink
-                  :to="ROLE_ROUTES.edit(role.id)"
-                  title="Edit"
-                  :aria-label="`Edit ${role.name}`"
-                  class="roles-view__action"
-                >
-                  <Pencil :size="17" />
-                </RouterLink>
-                <button
-                  type="button"
-                  title="Delete"
-                  :aria-label="`Delete ${role.name}`"
-                  class="roles-view__action roles-view__action--danger"
-                  @click="askDelete(role)"
-                >
-                  <Trash2 :size="17" />
-                </button>
-              </div>
-            </td>
-          </tr>
-
-          <tr v-if="roles.length === 0 && loading">
-            <td colspan="3"><LoadingState label="Loading roles…" /></td>
-          </tr>
-          <tr v-else-if="roles.length === 0 && !error">
-            <td colspan="3" class="roles-view__empty" data-testid="empty">
-              <template v-if="searching">No role matches your search.</template>
-              <template v-else>
-                No roles yet.
-                <RouterLink :to="ROLE_ROUTES.create" class="roles-view__link">
-                  Create the first one
-                </RouterLink>
-              </template>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </template>
+          </div>
+        </template>
+      </BaseTable>
     </div>
 
     <TablePagination v-model:page="page" :page-count="pageCount" :count="countLabel" />

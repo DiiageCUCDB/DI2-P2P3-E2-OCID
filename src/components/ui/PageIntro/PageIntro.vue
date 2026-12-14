@@ -12,7 +12,7 @@ defineProps<{ page: Page; title?: string; description?: string }>()
       <h1 class="page-intro__title">
         {{ title ?? PAGE_TITLES[page][0] }}
       </h1>
-      <p class="page-intro__text">{{ description ?? PAGE_TITLES[page][1] }}</p>
+      <p class="page-intro__description">{{ description ?? PAGE_TITLES[page][1] }}</p>
     </div>
     <slot name="action" />
   </div>

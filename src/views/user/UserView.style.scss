@@ -20,7 +20,7 @@
   }
 }
 
-.users-view__section {
+.users-view__panel {
   overflow: hidden;
   border-radius: 0.75rem;
   border-style: solid;
@@ -29,7 +29,7 @@
   background-color: var(--color-white);
 }
 
-.users-view__stack {
+.users-view__toolbar {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -43,7 +43,7 @@
   }
 }
 
-.users-view__field {
+.users-view__search {
   position: relative;
   max-width: 28rem;
   flex: 1;
@@ -96,34 +96,8 @@
   }
 }
 
-.users-view__button-2 {
-  display: flex;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.5rem;
-  border-style: solid;
-  border-width: 1px;
-  border-color: var(--color-border);
-  padding-inline: 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.4286;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  &:hover {
-    background-color: var(--color-surface-muted);
-  }
-}
-
 .users-view__scroll {
   overflow-x: auto;
-}
-
-.users-view__table {
-  width: 100%;
-  min-width: 760px;
-  text-align: left;
 }
 
 .users-view__message {
@@ -137,67 +111,13 @@
   color: var(--color-error);
 }
 
-.users-view__head {
-  background-color: var(--color-surface-muted);
-  font-size: var(--font-size-small);
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-}
-
-.users-view__head-cell {
-  padding-inline: 1.25rem;
-  padding-block: 0.75rem;
-  font-weight: 700;
-}
-
-.users-view__head-cell-2 {
-  padding-inline: 1.25rem;
-  padding-block: 0.75rem;
-  font-weight: 700;
-}
-
-.users-view__head-cell-3 {
-  padding-inline: 1.25rem;
-  padding-block: 0.75rem;
-  font-weight: 700;
-}
-
-.users-view__head-cell-4 {
-  padding-inline: 1.25rem;
-  padding-block: 0.75rem;
-  text-align: right;
-  font-weight: 700;
-}
-
-.users-view__body {
-  & > :not(:last-child) {
-    border-bottom-style: solid;
-    border-top-style: solid;
-    border-top-width: 0;
-    border-bottom-width: 1px;
-    border-color: var(--color-surface-subtle);
-  }
-}
-
-.users-view__row {
-  &:hover {
-    background-color: var(--color-surface-muted-70);
-  }
-}
-
-.users-view__cell {
-  padding-inline: 1.25rem;
-  padding-block: 1rem;
-}
-
-.users-view__row-2 {
+.users-view__identity {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.users-view__icon-box {
+.users-view__avatar {
   display: grid;
   height: 2.25rem;
   width: 2.25rem;
@@ -208,32 +128,27 @@
   font-weight: 700;
 }
 
-.users-view__text {
+.users-view__name {
   font-size: 0.875rem;
   line-height: 1.4286;
   font-weight: 600;
   color: var(--color-text-primary);
 }
 
-.users-view__hint {
+.users-view__email {
   margin-top: 0.125rem;
   font-size: var(--font-size-small);
   line-height: 1.3333;
   color: var(--color-text-subtle);
 }
 
-.users-view__cell-2 {
-  padding-inline: 1.25rem;
-  padding-block: 1rem;
-}
-
-.users-view__row-3 {
+.users-view__status-group {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
 }
 
-.users-view__card {
+.users-view__status {
   border-radius: 9999px;
   background-color: var(--color-surface-subtle);
   padding-inline: 0.625rem;
@@ -242,45 +157,6 @@
   line-height: 1.3333;
   font-weight: 600;
   color: var(--color-text-secondary);
-}
-
-.users-view__cell-3 {
-  padding-inline: 1.25rem;
-  padding-block: 1rem;
-  font-size: 0.875rem;
-  line-height: 1.4286;
-  color: var(--color-text-muted);
-}
-
-.users-view__cell-4 {
-  padding-inline: 1.25rem;
-  padding-block: 1rem;
-}
-
-.users-view__row-4 {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.users-view__icon-button {
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  color: var(--color-text-subtle);
-  &:hover {
-    background-color: var(--color-blue-50);
-    color: var(--color-primary);
-  }
-}
-
-.users-view__icon-button-2 {
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  color: var(--color-text-subtle);
-  &:hover {
-    background-color: var(--color-error-soft);
-    color: var(--color-error);
-  }
 }
 
 .users-view__strong {
@@ -311,4 +187,3 @@
   background-color: var(--color-success-soft-alt);
   color: var(--color-success-dark);
 }
- 

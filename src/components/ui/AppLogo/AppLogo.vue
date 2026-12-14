@@ -6,10 +6,7 @@ withDefaults(defineProps<{ light?: boolean }>(), { light: false })
 
 <template>
   <div class="app-logo">
-    <span
-      class="app-logo__icon-box"
-      :class="light ? 'app-logo__icon-box--light' : 'app-logo__icon-box--dark'"
-    >
+    <span class="app-logo__mark" :class="light ? 'app-logo__mark--light' : 'app-logo__mark--dark'">
       <ShieldCheck
         :class="light ? 'app-logo__icon--light' : 'app-logo__icon--dark'"
         :size="21"
@@ -17,7 +14,10 @@ withDefaults(defineProps<{ light?: boolean }>(), { light: false })
       />
     </span>
     <div>
-      <div class="app-logo__text" :class="light ? 'app-logo__text--light' : 'app-logo__text--dark'">
+      <div
+        class="app-logo__wordmark"
+        :class="light ? 'app-logo__wordmark--light' : 'app-logo__wordmark--dark'"
+      >
         AccessFlow
       </div>
     </div>

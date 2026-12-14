@@ -71,12 +71,6 @@
   padding: 1rem 1rem 0;
 }
 
-.applications-view__retry {
-  flex-shrink: 0;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 .applications-view__scroll {
   overflow-x: auto;
   transition: opacity 150ms;
@@ -84,49 +78,6 @@
 
 .applications-view__scroll--busy {
   opacity: 0.6;
-}
-
-.applications-view__table {
-  width: 100%;
-  min-width: 640px;
-  text-align: left;
-}
-
-.applications-view__head {
-  background-color: var(--color-surface-muted);
-}
-
-.applications-view__th {
-  padding-inline: 1.25rem;
-  padding-block: 0.75rem;
-  font-size: var(--font-size-small);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.applications-view__th--end {
-  text-align: right;
-}
-
-.applications-view__row {
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-color: var(--color-surface-subtle);
-  &:hover {
-    background-color: var(--color-surface-muted-70);
-  }
-}
-
-.applications-view__cell {
-  padding-inline: 1.25rem;
-  padding-block: 1rem;
-  vertical-align: middle;
-}
-
-.applications-view__cell--application {
-  max-width: 24rem;
 }
 
 .applications-view__name {
@@ -147,29 +98,6 @@
   font-size: var(--font-size-small);
   line-height: 1.3333;
   color: var(--color-text-subtle);
-}
-
-.applications-view__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.25rem;
-}
-
-.applications-view__action {
-  display: grid;
-  place-items: center;
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  color: var(--color-text-subtle);
-  &:hover {
-    background-color: var(--color-blue-50);
-    color: var(--color-primary);
-  }
-}
-
-.applications-view__action--danger:hover {
-  background-color: var(--color-error-soft);
-  color: var(--color-error);
 }
 
 .applications-view__empty {

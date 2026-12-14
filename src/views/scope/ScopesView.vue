@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { Search } from '@lucide/vue'
 import { AlertBanner, LoadingState, PageIntro, TablePagination } from '@/components/ui'
 import { useScopes } from '@/composables/scope/useScopes'
@@ -29,7 +30,7 @@ const { pageItems, search, page, pageCount, loading, error, searching, countLabe
       <AlertBanner>
         {{ error }}
         <template #action>
-          <button type="button" class="scopes-view__retry" @click="reload">Try again</button>
+          <BaseButton variant="secondary" @click="reload">Try again</BaseButton>
         </template>
       </AlertBanner>
     </div>

@@ -27,8 +27,8 @@ function go(page: number) {
 
 <template>
   <div class="table-pagination">
-    <span class="table-pagination__hint">{{ count }}</span>
-    <nav v-if="pageCount > 1" aria-label="Pagination" class="table-pagination__row">
+    <span class="table-pagination__count">{{ count }}</span>
+    <nav v-if="pageCount > 1" aria-label="Pagination" class="table-pagination__pages">
       <button
         type="button"
         aria-label="Previous page"

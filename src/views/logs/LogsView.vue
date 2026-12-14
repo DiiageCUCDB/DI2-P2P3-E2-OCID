@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
+import BaseTable from '@/components/ui/BaseTable/BaseTable.vue'
+import type { TableColumn } from '@/types/table'
+import AlertBanner from '@/components/ui/AlertBanner/AlertBanner.vue'
 import { computed, type Component } from 'vue'
-import { AlertTriangle, Ban, Check, ChevronLeft, ChevronRight, Pencil, Search } from '@lucide/vue'
+import { AlertTriangle, Ban, Check, Pencil, Search } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
-import { PageIntro } from '@/components/ui'
+import { PageIntro, TablePagination } from '@/components/ui'
 import { useLogs } from '@/composables/logs/useLogs'
 import type { LogType } from '@/types'
 
@@ -18,8 +22,7 @@ const {
   loading,
   error,
   refresh,
-  previousPage,
-  nextPage,
+  goToPage,
 } = useLogs()
 
 const stats = computed(() => [
@@ -59,22 +62,29 @@ function formatTimestamp(timestamp: string): string {
   const date = new Date(timestamp)
   return Number.isNaN(date.getTime()) ? timestamp : date.toLocaleString()
 }
+const columns: TableColumn[] = [
+  { key: 'event', label: 'Event' },
+  { key: 'actor', label: 'Actor' },
+  { key: 'application', label: 'Application' },
+  { key: 'ip', label: 'IP address' },
+  { key: 'date', label: 'Date' },
+]
 </script>
 
 <template>
   <PageIntro page="logs" />
   <div class="logs-view__grid">
-    <div v-for="stat in stats" :key="stat.label" class="logs-view__card">
-      <div class="logs-view__hint">{{ stat.label }}</div>
-      <div class="logs-view__row">
+    <div v-for="stat in stats" :key="stat.label" class="logs-view__stat">
+      <div class="logs-view__stat-label">{{ stat.label }}</div>
+      <div class="logs-view__stat-header">
         <span class="logs-view__heading">{{ stat.value }}</span>
       </div>
       <div class="logs-view__summary">{{ stat.detail }}</div>
     </div>
   </div>
-  <section class="logs-view__section">
-    <div class="logs-view__stack">
-      <div class="logs-view__field">
+  <section class="logs-view__panel">
+    <div class="logs-view__toolbar">
+      <div class="logs-view__search">
         <Search class="logs-view__icon" :size="18" />
         <input
           v-model="search"
@@ -83,97 +93,64 @@ function formatTimestamp(timestamp: string): string {
           class="logs-view__input"
         />
       </div>
-      <button type="button" class="logs-view__button" :disabled="loading" @click="refresh">
-        Refresh
-      </button>
+      <BaseButton variant="secondary" :disabled="loading" @click="refresh"> Refresh </BaseButton>
     </div>
-    <div v-if="error" class="logs-view__feedback" role="alert">
-      <AlertTriangle :size="17" />
-      <span>{{ error }}</span>
-    </div>
+    <AlertBanner v-if="error" class="logs-view__alert">{{ error }}</AlertBanner>
     <div class="logs-view__scroll">
-      <table class="logs-view__table">
-        <thead class="logs-view__head">
-          <tr>
-            <th class="logs-view__head-cell">Event</th>
-            <th class="logs-view__head-cell-2">Actor</th>
-            <th class="logs-view__head-cell-3">Application</th>
-            <th class="logs-view__head-cell-4">IP address</th>
-            <th class="logs-view__head-cell-5">Date</th>
-          </tr>
-        </thead>
-        <tbody class="logs-view__body">
-          <tr v-if="loading">
-            <td colspan="5" class="logs-view__message">Loading audit logs…</td>
-          </tr>
-          <tr v-else-if="error">
-            <td colspan="5" class="logs-view__message">Logs could not be loaded.</td>
-          </tr>
-          <tr v-else-if="logs.length === 0">
-            <td colspan="5" class="logs-view__message">No audit logs match your search.</td>
-          </tr>
-          <template v-else>
-            <tr
-              v-for="log in logs"
-              :key="log.id"
-              class="logs-view__row-2"
-              data-testid="log-row"
-              :data-type="getLogType(log.event)"
-            >
-              <td class="logs-view__cell">
-                <div class="logs-view__row-3">
-                  <span
-                    class="logs-view__icon-box"
-                    :class="logStyle[getLogType(log.event)].className"
-                  >
-                    <component :is="logStyle[getLogType(log.event)].icon" :size="16" />
-                  </span>
-                  <div>
-                    <RouterLink
-                      :to="{ name: 'log-detail', params: { id: log.id } }"
-                      class="logs-view__event-link"
-                    >
-                      {{ log.event }}
-                    </RouterLink>
-                    <div class="logs-view__hint-2">{{ log.id }}</div>
-                  </div>
-                </div>
-              </td>
-              <td class="logs-view__cell-2">{{ log.userId ?? 'System' }}</td>
-              <td class="logs-view__cell-3">{{ log.applicationId ?? '—' }}</td>
-              <td class="logs-view__cell-4">{{ log.ipAddress ?? '—' }}</td>
-              <td class="logs-view__cell-5">{{ formatTimestamp(log.timestamp) }}</td>
-            </tr>
-          </template>
-        </tbody>
-      </table>
-    </div>
-    <div class="logs-view__pagination">
-      <span class="logs-view__pagination-hint">
-        Showing {{ rangeStart }}–{{ rangeEnd }} of {{ total.toLocaleString() }} events
-      </span>
-      <div class="logs-view__pagination-controls">
-        <button
-          type="button"
-          aria-label="Previous page"
-          class="logs-view__page-button"
-          :disabled="page <= 1 || loading"
-          @click="previousPage"
+      <BaseTable
+        class="logs-view__table"
+        :columns="columns"
+        :rows="loading || error ? [] : logs"
+        row-testid="log-row"
+        :row-attrs="(log) => ({ 'data-type': getLogType(log.event) })"
+      >
+        <template #event="{ row: log }">
+          <div class="logs-view__event">
+            <span class="logs-view__icon-box" :class="logStyle[getLogType(log.event)].className">
+              <component :is="logStyle[getLogType(log.event)].icon" :size="16" />
+            </span>
+            <div>
+              <RouterLink
+                :to="{ name: 'log-detail', params: { id: log.id } }"
+                class="logs-view__event-link"
+              >
+                {{ log.event }}
+              </RouterLink>
+              <div class="logs-view__event-id">{{ log.id }}</div>
+            </div>
+          </div>
+        </template>
+        <template #actor="{ row: log }"
+          ><span class="logs-view__actor">{{ log.userId ?? 'System' }}</span></template
         >
-          <ChevronLeft :size="15" />
-        </button>
-        <span class="logs-view__page-label">Page {{ page }} of {{ pageCount }}</span>
-        <button
-          type="button"
-          aria-label="Next page"
-          class="logs-view__page-button"
-          :disabled="page >= pageCount || loading"
-          @click="nextPage"
+        <template #application="{ row: log }"
+          ><span class="logs-view__application">{{ log.applicationId ?? '—' }}</span></template
         >
-          <ChevronRight :size="15" />
-        </button>
-      </div>
+        <template #ip="{ row: log }"
+          ><span class="logs-view__ip">{{ log.ipAddress ?? '—' }}</span></template
+        >
+        <template #date="{ row: log }"
+          ><span class="logs-view__date">{{ formatTimestamp(log.timestamp) }}</span></template
+        >
+        <template #empty>
+          <div class="logs-view__message">
+            {{
+              loading
+                ? 'Loading audit logs…'
+                : error
+                  ? 'Logs could not be loaded.'
+                  : 'No audit logs match your search.'
+            }}
+          </div>
+        </template>
+      </BaseTable>
     </div>
+    <TablePagination
+      :count="`Showing ${rangeStart}–${rangeEnd} of ${total.toLocaleString()} events`"
+      :page="page"
+      :page-count="pageCount"
+      @update:page="goToPage"
+    />
   </section>
 </template>
 

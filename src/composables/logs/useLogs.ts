@@ -61,9 +61,6 @@ export function useLogs() {
     void load()
   }
 
-  const previousPage = () => goToPage(page.value - 1)
-  const nextPage = () => goToPage(page.value + 1)
-
   onMounted(() => void load())
   onBeforeUnmount(() => {
     latestRequestId++
@@ -82,7 +79,6 @@ export function useLogs() {
     loading,
     error,
     refresh: load,
-    previousPage,
-    nextPage,
+    goToPage,
   }
 }

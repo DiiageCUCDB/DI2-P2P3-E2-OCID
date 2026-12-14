@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
 import { Plus, Search, X } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useScopes } from '@/composables/scope/useScopes'
@@ -269,7 +270,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
         <li
           v-for="option in selectedOptions"
           :key="option.name"
-          class="scope-picker__row"
+          class="scope-picker__selected-item"
           data-testid="scope-selected"
           :data-scope="option.name"
         >
@@ -277,15 +278,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
             <span class="scope-picker__name">{{ option.name }}</span>
             <span class="scope-picker__description">{{ option.description }}</span>
           </span>
-          <button
-            type="button"
+          <BaseIconButton
             class="scope-picker__remove"
-            :aria-label="`Remove ${option.name}`"
+            :label="`Remove ${option.name}`"
             :disabled="props.disabled"
             @click="toggle(option.name)"
           >
             <X :size="16" />
-          </button>
+          </BaseIconButton>
         </li>
       </ul>
     </div>
