@@ -27,7 +27,24 @@ const corsHeaders = {
   'access-control-allow-credentials': 'true',
 }
 
-function stubSecurityApi(passwordConfigured: boolean, linkedProviders: string[]) {
+const macPasskey = {
+  id: '018f0000-0000-7000-8000-0000000001a1',
+  name: 'MacBook',
+  isBackedUp: true,
+  createdAt: '2026-01-02T09:00:00Z',
+  lastUsedAt: null,
+}
+
+function stubSecurityApi(
+  passwordConfigured: boolean,
+  linkedProviders: string[],
+  passkeys: (typeof macPasskey)[] = [],
+) {
+  cy.intercept('GET', '**/api/account/passkeys', {
+    statusCode: 200,
+    body: passkeys,
+    headers: corsHeaders,
+  })
   cy.intercept('GET', '**/api/account/me', {
     statusCode: 200,
     body: securityProfile,
@@ -54,6 +71,14 @@ Given('my account has a password and a linked Google account', () => {
   stubSecurityApi(true, ['google'])
 })
 
+Given('my account has a passkey named {string}', (name: string) => {
+  stubSecurityApi(true, [], [{ ...macPasskey, name }])
+  cy.intercept('DELETE', `**/api/account/passkeys/${macPasskey.id}`, {
+    statusCode: 204,
+    headers: corsHeaders,
+  }).as('removePasskey')
+})
+
 Given('my account has no configured sign-in methods', () => {
   stubSecurityApi(false, [])
 })
@@ -73,4 +98,20 @@ Then('my account email and configured sign-in methods are shown', () => {
 
 Then('I am told that no sign-in method is configured', () => {
   cy.contains('No sign-in method is configured.').should('be.visible')
+})
+
+Then('the passkey {string} is listed', (name: string) => {
+  cy.get('section[aria-label="Passkeys"]').should('contain', name).and('contain', 'Synced')
+})
+
+When('I remove the passkey {string}', (name: string) => {
+  cy.get(`button[aria-label="Remove passkey ${name}"]`).click()
+  cy.contains('button', /^Remove$/).click()
+  cy.wait('@removePasskey')
+})
+
+Then('the passkey {string} is no longer listed', (name: string) => {
+  cy.get('section[aria-label="Passkeys"]')
+    .should('not.contain', name)
+    .and('contain', 'No passkey yet.')
 })

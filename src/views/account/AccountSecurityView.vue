@@ -2,6 +2,7 @@
 import { Loader2, RotateCw } from '@lucide/vue'
 import { AlertBanner } from '@/components/ui'
 import { useAccountSecurity } from '@/composables/account/useAccountSecurity'
+import PasskeysSection from './passkeys/PasskeysSection.vue'
 
 const {
   providers,
@@ -117,6 +118,8 @@ const {
         No external providers are available right now.
       </p>
     </section>
+
+    <PasskeysSection />
 
     <section class="external-connections-view__account" aria-label="Account security methods">
       <div class="external-connections-view__account-card">

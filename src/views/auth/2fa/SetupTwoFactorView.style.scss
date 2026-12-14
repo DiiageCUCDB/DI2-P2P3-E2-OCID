@@ -233,3 +233,12 @@
 .setup-two-factor-view__submit--spaced {
   margin-top: 1.5rem !important;
 }
+
+.setup-two-factor-view__qr {
+  display: block;
+  margin: 0 auto 0.875rem;
+  height: 10rem;
+  width: 10rem;
+  border-radius: 0.5rem;
+  background-color: #fff;
+}

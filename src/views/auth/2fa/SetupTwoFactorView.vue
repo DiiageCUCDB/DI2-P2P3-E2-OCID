@@ -9,9 +9,8 @@ import {
   Loader2,
   ShieldCheck,
 } from '@lucide/vue'
-import { computed } from 'vue'
 import type { Component } from 'vue'
-import { AccountChip, AuthShell } from '@/components/ui'
+import { AccountChip, AuthShell, LoadingState } from '@/components/ui'
 import { useAuth } from '@/composables/auth/useAuth'
 import { useClipboard } from '@/composables/useClipboard'
 import { useSetupTwoFactor } from '@/composables/auth/useSetupTwoFactor'
@@ -20,11 +19,6 @@ import type { EnrollMethod, TwoFactorMethod } from '@/types'
 const { state } = useAuth()
 const t = useSetupTwoFactor()
 const { copied, copy } = useClipboard()
-
-const otpauth = computed(
-  () =>
-    `otpauth://totp/AccessFlow:${state.identity}?secret=${t.secret.replace(/ /g, '')}&issuer=AccessFlow`,
-)
 
 const options: { id: EnrollMethod; title: string; desc: string; icon: Component }[] = [
   {
@@ -105,27 +99,37 @@ const subtitles: Record<TwoFactorMethod, string> = {
       </button>
     </div>
 
+    <LoadingState
+      v-else-if="t.step.value === 'mfa' && t.loadingSetup.value"
+      label="Preparing your QR code…"
+    />
+
     <form
-      v-else-if="t.step.value === 'mfa'"
+      v-else-if="t.step.value === 'mfa' && t.otpauth.value"
       class="setup-two-factor-view__form"
       @submit.prevent="t.confirmMfa"
     >
       <div class="setup-two-factor-view__card">
+        <img
+          :src="t.qr.value"
+          alt="QR code to add this account to your authenticator app"
+          class="setup-two-factor-view__qr"
+        />
         <div class="setup-two-factor-view__eyebrow">Setup key</div>
         <div class="setup-two-factor-view__row-3">
-          <code class="setup-two-factor-view__code">{{ t.secret }}</code>
+          <code class="setup-two-factor-view__code">{{ t.secret.value }}</code>
           <button
             type="button"
             aria-label="Copy setup key"
             class="setup-two-factor-view__button-4"
-            @click="copy(t.secret.replace(/ /g, ''))"
+            @click="copy(t.secret.value.replace(/ /g, ''))"
           >
             <Check v-if="copied" :size="14" />
             <Copy v-else :size="14" />
             {{ copied ? 'Copied' : 'Copy' }}
           </button>
         </div>
-        <a :href="otpauth" class="setup-two-factor-view__link"> Open in authenticator app </a>
+        <a :href="t.otpauth.value" class="setup-two-factor-view__link"> Open in authenticator app </a>
       </div>
       <input
         :value="t.code.value"
@@ -146,7 +150,7 @@ const subtitles: Record<TwoFactorMethod, string> = {
     </form>
 
     <button
-      v-else
+      v-else-if="t.step.value === 'passkey'"
       type="button"
       :disabled="t.loading.value"
       class="setup-two-factor-view__button-6"

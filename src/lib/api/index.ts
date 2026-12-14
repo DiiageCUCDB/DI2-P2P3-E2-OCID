@@ -12,11 +12,17 @@ import type {
   UpdateApplicationRequest,
   ApiUser,
   EnrollMethod,
+  LoginRequest,
+  LoginResult,
+  MfaSetupResult,
   ExternalConnection,
   ExternalProvider,
   AccountProfile,
   AccountSecurity,
   UpdateUserRequest,
+  Passkey,
+  PasskeyOptions,
+  PasskeySignInResult,
 } from '@/types'
 import { API_URL } from './request'
 import { client, USE_MOCK } from './client'
@@ -29,10 +35,58 @@ export const api = {
   // ---- Auth ----
   // Auth endpoints use VITE_USE_MOCK by default; pass false for live API requests.
   auth: {
-    login: (email: string, password: string, clientId: string, mock = USE_MOCK) =>
-      client.post<void>('/api/auth/login', { email, password, clientId }, mock),
+    /** Step 1: password. 401 when email, password or client id are wrong. */
+    login: (body: LoginRequest, mock = USE_MOCK) =>
+      client.post<LoginResult>('/api/auth/login', body, mock),
+    /** First sign-in only: new secret as a QR code. */
+    mfaSetup: (mfaToken: string, mock = USE_MOCK) =>
+      client.post<MfaSetupResult>('/api/auth/2mfa/setup', undefined, mock, mfaToken),
+    /** First sign-in only: checks the first code and activates the secret. */
+    mfaConfirm: (mfaToken: string, code: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2mfa/confirm', { code }, mock, mfaToken),
+    /** First sign-in: a passkey as the second factor (instead of the authenticator app). */
+    mfaPasskeyRegisterOptions: <T>(mfaToken: string, mock = false) =>
+      client.post<PasskeyOptions<T>>(
+        '/api/auth/2mfa/passkey/register/options',
+        undefined,
+        mock,
+        mfaToken,
+      ),
+    /** On success the API finishes the 2FA setup and opens the session cookie. */
+    mfaPasskeyRegisterVerify: (
+      mfaToken: string,
+      flowId: string,
+      credential: unknown,
+      mock = false,
+    ) =>
+      client.post<Passkey>(
+        '/api/auth/2mfa/passkey/register/verify',
+        { flowId, credential },
+        mock,
+        mfaToken,
+      ),
+    /** Next sign-ins: a passkey of this account as the second factor. */
+    mfaPasskeyLoginOptions: <T>(mfaToken: string, mock = false) =>
+      client.post<PasskeyOptions<T>>(
+        '/api/auth/2mfa/passkey/login/options',
+        undefined,
+        mock,
+        mfaToken,
+      ),
+    /** On success the API opens the session cookie. */
+    mfaPasskeyLoginVerify: (mfaToken: string, flowId: string, credential: unknown, mock = false) =>
+      client.post<void>(
+        '/api/auth/2mfa/passkey/login/verify',
+        { flowId, credential },
+        mock,
+        mfaToken,
+      ),
+    /** Next sign-ins: checks the code. */
+    mfaVerify: (mfaToken: string, code: string, mock = USE_MOCK) =>
+      client.post<void>('/api/auth/2mfa/verify', { code }, mock, mfaToken),
+    /** Not implemented by the API yet (mocked). Answers like login, to enroll the second factor. */
     register: (email: string, password: string, mock = USE_MOCK) =>
-      client.post<void>('/api/auth/register', { email, password }, mock),
+      client.post<LoginResult>('/api/auth/register', { email, password }, mock),
     verifyTwoFactor: (method: EnrollMethod, code?: string, mock = USE_MOCK) =>
       client.post<void>('/api/auth/2fa/verify', { method, code }, mock),
     logout: (mock = USE_MOCK) => client.post<void>('/api/auth/logout', undefined, mock),
@@ -48,6 +102,26 @@ export const api = {
       client.get<ExternalConnection[]>('/api/external/connections', mock),
     disconnect: (provider: string, mock = false) =>
       client.delete<void>(`/api/external/connections/${encodeURIComponent(provider)}`, mock),
+  },
+  // ---- Passkeys (WebAuthn) ----
+  // Each ceremony is two calls: "options" returns a single-use challenge, "verify" sends the signed answer.
+  passkeys: {
+    registerOptions: <T>(mock = false) =>
+      client.post<PasskeyOptions<T>>('/api/auth/passkey/register/options', undefined, mock),
+    registerVerify: (flowId: string, credential: unknown, name?: string, mock = false) =>
+      client.post<Passkey>('/api/auth/passkey/register/verify', { flowId, credential, name }, mock),
+    loginOptions: <T>(mock = false) =>
+      client.post<PasskeyOptions<T>>('/api/auth/passkey/login/options', undefined, mock),
+    /** On success the API opens the session cookie, like an external sign-in. */
+    loginVerify: (flowId: string, credential: unknown, mock = false) =>
+      client.post<PasskeySignInResult>(
+        '/api/auth/passkey/login/verify',
+        { flowId, credential },
+        mock,
+      ),
+    list: (mock = false) => client.get<Passkey[]>('/api/account/passkeys', mock),
+    remove: (id: string, mock = false) =>
+      client.delete<void>(`/api/account/passkeys/${encodeURIComponent(id)}`, mock),
   },
   // ---- Account ----
   account: {

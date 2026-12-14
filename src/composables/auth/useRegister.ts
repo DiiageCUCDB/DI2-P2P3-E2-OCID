@@ -32,8 +32,8 @@ export function useRegister() {
     error.value = ''
     loading.value = true
     try {
-      await api.auth.register(value, password.value)
-      if (active) void auth.register(value)
+      const result = await api.auth.register(value, password.value)
+      if (active) void auth.register(value, result.mfaToken)
     } catch (e) {
       if (active) error.value = errorMessage(e)
     } finally {

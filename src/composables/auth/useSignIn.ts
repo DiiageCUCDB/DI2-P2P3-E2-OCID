@@ -1,14 +1,23 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useAuth } from '@/composables/auth/useAuth'
-import { api, errorMessage } from '@/lib/api'
+import { api, ApiError, errorMessage } from '@/lib/api'
 import { DEMO_EMAIL, DEMO_PASSWORD, OIDC_CLIENT_ID } from '@/lib/data/oidc'
+import {
+  passkeyCancelled,
+  passkeyErrorMessage,
+  passkeysSupported,
+  signInWithPasskey,
+} from '@/lib/passkey'
 import type { ExternalProvider } from '@/types'
+import { ACCOUNT_ROUTES } from '@/types/routes'
 
 type Step = 'identifier' | 'password'
 
 // Identifier-first sign-in (email, then password), like a hosted OIDC login page.
 export function useSignIn() {
   const auth = useAuth()
+  const router = useRouter()
 
   const step = ref<Step>('identifier')
   const email = ref(DEMO_EMAIL)
@@ -39,10 +48,17 @@ export function useSignIn() {
     error.value = ''
     loading.value = true
     try {
-      await api.auth.login(email.value.trim(), password.value, OIDC_CLIENT_ID)
-      if (active) void auth.authenticate(email.value.trim())
+      const value = email.value.trim()
+      const result = await api.auth.login({
+        email: value,
+        password: password.value,
+        clientId: OIDC_CLIENT_ID,
+      })
+      if (active) void auth.authenticate(value, result)
     } catch (e) {
-      if (active) error.value = errorMessage(e)
+      if (active)
+        error.value =
+          e instanceof ApiError && e.status === 401 ? 'Invalid email or password.' : errorMessage(e)
     } finally {
       loading.value = false
     }
@@ -59,6 +75,24 @@ export function useSignIn() {
     }
   }
   const federate = (provider: string) => window.location.assign(api.external.loginUrl(provider))
+
+  // Passkey sign-in: the device signs the API's challenge; on success the API opens the session cookie,
+  // like an external sign-in, so we land on the account area.
+  const passkeySupported = passkeysSupported()
+  const passkeyLoading = ref(false)
+  const passkey = async () => {
+    if (!passkeySupported || passkeyLoading.value) return
+    error.value = ''
+    passkeyLoading.value = true
+    try {
+      await signInWithPasskey()
+      if (active) await router.push(ACCOUNT_ROUTES.security)
+    } catch (e) {
+      if (active && !passkeyCancelled(e)) error.value = passkeyErrorMessage(e)
+    } finally {
+      passkeyLoading.value = false
+    }
+  }
 
   const back = () => {
     error.value = ''
@@ -83,6 +117,9 @@ export function useSignIn() {
     providers,
     loadProviders,
     federate,
+    passkeySupported,
+    passkeyLoading,
+    passkey,
     back,
   }
 }
