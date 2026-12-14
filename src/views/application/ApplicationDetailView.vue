@@ -11,7 +11,7 @@ import {
   PageIntro,
   StatusBadge,
 } from '@/components/ui'
-import { ClientSecretModal } from '@/components/business'
+import ClientSecretModal from '@/components/client/ClientSecretModal.vue'
 import { useApplication } from '@/composables/application/useApplication'
 import { describeScope } from '@/lib/data/scopes'
 import { APPLICATION_ROUTES } from '@/types/routes'

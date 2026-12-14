@@ -10,7 +10,7 @@ import {
   PageIntro,
   TablePagination,
 } from '@/components/ui'
-import { ScopeChips } from '@/components/business'
+import ScopeChips from '@/components/scopes/ScopeChips/ScopeChips.vue'
 import { useRoles } from '@/composables/role/useRoles'
 import { ROLE_ROUTES } from '@/types/routes'
 

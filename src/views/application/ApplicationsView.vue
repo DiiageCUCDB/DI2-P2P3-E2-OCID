@@ -11,7 +11,7 @@ import {
   StatusBadge,
   TablePagination,
 } from '@/components/ui'
-import { ScopeChips } from '@/components/business'
+import ScopeChips from '@/components/scopes/ScopeChips/ScopeChips.vue'
 import { useApplications } from '@/composables/application/useApplications'
 import { APPLICATION_ROUTES } from '@/types/routes'
 

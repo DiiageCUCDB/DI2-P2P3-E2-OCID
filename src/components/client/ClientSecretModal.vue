@@ -2,7 +2,7 @@
 import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
 import { Check, Copy, KeyRound } from '@lucide/vue'
 import { ref } from 'vue'
-import BaseModal from '../../ui/BaseModal/BaseModal.vue'
+import BaseModal from '../ui/BaseModal/BaseModal.vue'
 
 defineProps<{ title: string; clientId: string; clientSecret: string }>()
 defineEmits<{ close: [] }>()

@@ -3,7 +3,7 @@ import BaseTable from '@/components/ui/BaseTable/BaseTable.vue'
 import type { TableColumn } from '@/types/table'
 import { Pencil, Search, Trash2 } from '@lucide/vue'
 import { AlertBanner, ConfirmModal, PageIntro, TablePagination } from '@/components/ui'
-import { UserFormModal } from '@/components/business'
+import UserFormModal from '@/components/users/UserFormModal.vue'
 import { useUser } from '@/composables/user/useUser'
 
 const {

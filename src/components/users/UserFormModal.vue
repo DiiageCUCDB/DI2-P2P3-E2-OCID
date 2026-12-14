@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import AlertBanner from '../../ui/AlertBanner/AlertBanner.vue'
-import BaseButton from '../../ui/BaseButton/BaseButton.vue'
-import BaseModal from '../../ui/BaseModal/BaseModal.vue'
-import FormField from '../../ui/FormField/FormField.vue'
+import AlertBanner from '../ui/AlertBanner/AlertBanner.vue'
+import BaseButton from '../ui/BaseButton/BaseButton.vue'
+import BaseModal from '../ui/BaseModal/BaseModal.vue'
+import FormField from '../ui/FormField/FormField.vue'
 import type { UserFormValues } from '@/types'
-import ScopePicker from '../ScopePicker/ScopePicker.vue'
+import ScopePicker from '../scopes/ScopePicker/ScopePicker.vue'
 
 defineModel<UserFormValues>('form', { required: true })
 
