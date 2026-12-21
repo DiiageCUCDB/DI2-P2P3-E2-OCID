@@ -74,47 +74,6 @@
   gap: 0.75rem;
 }
 
-.role-form__button {
-  display: inline-flex;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.5rem;
-  border-style: solid;
-  border-width: 1px;
-  border-color: var(--color-border);
-  background-color: var(--color-white);
-  padding-inline: 1rem;
-  font-size: 0.875rem;
-  line-height: 1.4286;
-  font-weight: 600;
-  color: var(--color-text-strong);
-  &:hover {
-    background-color: var(--color-surface-muted);
-  }
-}
-
-.role-form__button--primary {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  font-weight: 700;
-  color: var(--color-white);
-  &:hover {
-    background-color: var(--color-primary-hover);
-  }
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-  }
-}
-
 .role-form__spinner {
   animation: spin 1s linear infinite;
-}
-
-.role-form__retry {
-  flex-shrink: 0;
-  font-weight: 700;
-  text-decoration: underline;
 }

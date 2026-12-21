@@ -16,10 +16,10 @@ onBeforeUnmount(() => window.clearTimeout(timer))
 
 <template>
   <AuthShell>
-    <div role="status" class="callback-view__stack">
+    <div role="status" class="callback-view__content">
       <Loader2 :size="34" class="callback-view__spinner" />
       <h1 class="callback-view__title">Signing you in...</h1>
-      <p class="callback-view__text">Exchanging the authorization code for tokens.</p>
+      <p class="callback-view__message">Exchanging the authorization code for tokens.</p>
     </div>
   </AuthShell>
 </template>

@@ -16,12 +16,12 @@ const links: [AnnexKind, string][] = [
   <!-- Shared layout for every screen of the hosted sign-in flow. -->
   <main class="auth-shell">
     <div class="auth-shell__avatar" />
-    <div class="auth-shell__avatar-2" />
+    <div class="auth-shell__blob--secondary" />
     <section
-      class="auth-shell__section"
-      :class="wide ? 'auth-shell__section--wide' : 'auth-shell__section--narrow'"
+      class="auth-shell__card"
+      :class="wide ? 'auth-shell__card--wide' : 'auth-shell__card--narrow'"
     >
-      <div class="auth-shell__box">
+      <div class="auth-shell__logo">
         <AppLogo />
       </div>
       <slot />
@@ -38,7 +38,7 @@ const links: [AnnexKind, string][] = [
           {{ label }}
         </button>
       </nav>
-      <p class="auth-shell__text"><Lock :size="12" /> AccessFlow · 2026</p>
+      <p class="auth-shell__copyright"><Lock :size="12" /> AccessFlow · 2026</p>
     </footer>
   </main>
 </template>

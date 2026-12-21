@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import AlertBanner from '@/components/ui/AlertBanner/AlertBanner.vue'
 import { onBeforeUnmount, ref, watch } from 'vue'
-import { AlertTriangle, ArrowLeft } from '@lucide/vue'
+import { ArrowLeft } from '@lucide/vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { PageIntro } from '@/components/ui'
 import { api, errorMessage } from '@/lib/api'
@@ -61,10 +62,7 @@ function formatTimestamp(timestamp: string): string {
 
   <section class="log-detail__card" aria-label="Audit log details">
     <p v-if="loading" class="log-detail__feedback" role="status">Loading log details…</p>
-    <div v-else-if="error" class="log-detail__feedback log-detail__feedback--error" role="alert">
-      <AlertTriangle :size="18" />
-      <span>{{ error }}</span>
-    </div>
+    <AlertBanner v-else-if="error" class="log-detail__alert">{{ error }}</AlertBanner>
     <article v-else-if="log">
       <header class="log-detail__header">
         <p class="log-detail__eyebrow">Audit event</p>

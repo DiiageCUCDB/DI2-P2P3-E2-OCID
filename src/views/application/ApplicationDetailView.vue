@@ -1,16 +1,17 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { KeyRound, Pencil, Trash2 } from '@lucide/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   AlertBanner,
   BackLink,
-  ClientSecretModal,
   ConfirmModal,
   LoadingState,
   PageIntro,
   StatusBadge,
 } from '@/components/ui'
+import ClientSecretModal from '@/components/client/ClientSecretModal.vue'
 import { useApplication } from '@/composables/application/useApplication'
 import { describeScope } from '@/lib/data/scopes'
 import { APPLICATION_ROUTES } from '@/types/routes'
@@ -54,15 +55,15 @@ const formatDate = (value: string) => dateFormat.format(new Date(value))
   >
     <h1 class="application-detail__empty-title">Application not found</h1>
     <p class="application-detail__empty-text">It may have been deleted.</p>
-    <RouterLink :to="APPLICATION_ROUTES.list" class="application-detail__button">
+    <BaseButton variant="secondary" :to="APPLICATION_ROUTES.list">
       Back to applications
-    </RouterLink>
+    </BaseButton>
   </section>
 
   <AlertBanner v-else-if="error">
     {{ error }}
     <template #action>
-      <button type="button" class="application-detail__retry" @click="reload">Try again</button>
+      <BaseButton variant="secondary" @click="reload">Try again</BaseButton>
     </template>
   </AlertBanner>
 
@@ -78,30 +79,24 @@ const formatDate = (value: string) => dateFormat.format(new Date(value))
     >
       <template #action>
         <div class="application-detail__actions">
-          <RouterLink
+          <BaseButton
+            variant="secondary"
             :to="APPLICATION_ROUTES.edit(application.id)"
-            class="application-detail__button"
             data-testid="edit"
           >
             <Pencil :size="16" /> Edit
-          </RouterLink>
-          <button
+          </BaseButton>
+          <BaseButton
+            variant="secondary"
             v-if="application.isConfidential"
-            type="button"
-            class="application-detail__button"
             data-testid="regenerate-secret"
             @click="askRegenerate"
           >
             <KeyRound :size="16" /> Regenerate secret
-          </button>
-          <button
-            type="button"
-            class="application-detail__button application-detail__button--danger"
-            data-testid="delete"
-            @click="askDelete"
-          >
+          </BaseButton>
+          <BaseButton variant="danger-outline" data-testid="delete" @click="askDelete">
             <Trash2 :size="16" /> Delete
-          </button>
+          </BaseButton>
         </div>
       </template>
     </PageIntro>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
 import {
   AppWindow,
   FileClock,
@@ -13,9 +14,10 @@ import {
 import type { Component } from 'vue'
 import AppLogo from '../AppLogo/AppLogo.vue'
 import type { Page } from '@/types'
+import { ROUTES } from '@/types/routes'
 
 defineProps<{ page: Page; open: boolean }>()
-const emit = defineEmits<{ page: [page: Page]; close: []; logout: [] }>()
+defineEmits<{ close: []; logout: [] }>()
 
 const nav: [Page, string, Component][] = [
   ['dashboard', 'Dashboard', LayoutDashboard],
@@ -26,11 +28,6 @@ const nav: [Page, string, Component][] = [
   ['account', 'Account', Link2],
   ['logs', 'Logs & monitoring', FileClock],
 ]
-
-const go = (id: Page) => {
-  emit('page', id)
-  emit('close')
-}
 </script>
 
 <template>
@@ -45,47 +42,41 @@ const go = (id: Page) => {
     class="app-sidebar__aside"
     :class="open ? 'app-sidebar__aside--open' : 'app-sidebar__aside--closed'"
   >
-    <div class="app-sidebar__row">
+    <div class="app-sidebar__header">
       <AppLogo light />
-      <button
-        type="button"
-        aria-label="Close menu"
-        class="app-sidebar__button"
-        @click="$emit('close')"
-      >
+      <BaseIconButton label="Close menu" class="app-sidebar__button-close" @click="$emit('close')">
         <X :size="21" />
-      </button>
+      </BaseIconButton>
     </div>
     <nav class="app-sidebar__nav" aria-label="Main navigation">
       <p class="app-sidebar__eyebrow">Workspace</p>
-      <button
+      <RouterLink
         v-for="[id, label, icon] in nav"
         :key="id"
-        type="button"
-        class="app-sidebar__button-2"
-        :class="page === id ? 'app-sidebar__button-2--active' : 'app-sidebar__button-2--idle'"
-        @click="go(id)"
+        :to="ROUTES[id]"
+        class="app-sidebar__link"
+        :class="page === id ? 'app-sidebar__link--active' : 'app-sidebar__link--idle'"
+        @click="$emit('close')"
       >
         <component :is="icon" :size="19" />
         <span>{{ label }}</span>
-      </button>
+      </RouterLink>
     </nav>
-    <div class="app-sidebar__box">
-      <div class="app-sidebar__row-2">
-        <span class="app-sidebar__icon-box"> SM </span>
-        <div class="app-sidebar__box-2">
-          <div class="app-sidebar__text">Sophie Martin</div>
-          <div class="app-sidebar__hint">Administrator</div>
+    <div class="app-sidebar__footer">
+      <div class="app-sidebar__account">
+        <span class="app-sidebar__avatar"> SM </span>
+        <div class="app-sidebar__account-details">
+          <div class="app-sidebar__account-name">Sophie Martin</div>
+          <div class="app-sidebar__account-role">Administrator</div>
         </div>
-        <button
-          type="button"
+        <BaseIconButton
           title="Sign out"
-          aria-label="Sign out"
-          class="app-sidebar__button-4"
+          label="Sign out"
+          class="app-sidebar__button-logout"
           @click="$emit('logout')"
         >
           <LogOut :size="18" />
-        </button>
+        </BaseIconButton>
       </div>
     </div>
   </aside>

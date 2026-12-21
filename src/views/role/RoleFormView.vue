@@ -1,15 +1,10 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { Info, LoaderCircle } from '@lucide/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import {
-  AlertBanner,
-  BackLink,
-  FormField,
-  LoadingState,
-  PageIntro,
-  ScopePicker,
-} from '@/components/ui'
+import { AlertBanner, BackLink, FormField, LoadingState, PageIntro } from '@/components/ui'
+import ScopePicker from '@/components/scopes/ScopePicker/ScopePicker.vue'
 import { useRoleForm } from '@/composables/role/useRoleForm'
 import { ROLE_DESCRIPTION_MAX, ROLE_NAME_MAX } from '@/lib/data/constants'
 import { ROLE_ROUTES } from '@/types/routes'
@@ -55,13 +50,13 @@ const backTo = computed(() => (id.value ? ROLE_ROUTES.detail(id.value) : ROLE_RO
     data-testid="not-found"
   >
     <p class="role-form__empty-text">Role not found. It may have been deleted.</p>
-    <RouterLink :to="ROLE_ROUTES.list" class="role-form__button">Back to roles</RouterLink>
+    <BaseButton variant="secondary" :to="ROLE_ROUTES.list">Back to roles</BaseButton>
   </section>
 
   <AlertBanner v-else-if="loadError">
     {{ loadError }}
     <template #action>
-      <button type="button" class="role-form__retry" @click="reload">Try again</button>
+      <BaseButton variant="secondary" @click="reload">Try again</BaseButton>
     </template>
   </AlertBanner>
 
@@ -104,16 +99,11 @@ const backTo = computed(() => (id.value ? ROLE_ROUTES.detail(id.value) : ROLE_RO
     </p>
 
     <div class="role-form__footer">
-      <RouterLink :to="backTo" class="role-form__button">Cancel</RouterLink>
-      <button
-        type="submit"
-        class="role-form__button role-form__button--primary"
-        :disabled="submitting"
-        data-testid="submit"
-      >
+      <BaseButton variant="secondary" :to="backTo">Cancel</BaseButton>
+      <BaseButton variant="primary" type="submit" :disabled="submitting" data-testid="submit">
         <LoaderCircle v-if="submitting" :size="16" class="role-form__spinner" />
         {{ isEdit ? 'Save changes' : 'Create role' }}
-      </button>
+      </BaseButton>
     </div>
   </form>
 </template>

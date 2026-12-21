@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import BaseTable from '@/components/ui/BaseTable/BaseTable.vue'
+import type { TableColumn } from '@/types/table'
 import { Pencil, Search, Trash2 } from '@lucide/vue'
-import { AlertBanner, ConfirmModal, PageIntro, TablePagination, UserFormModal } from '@/components/ui'
+import { AlertBanner, ConfirmModal, PageIntro, TablePagination } from '@/components/ui'
+import UserFormModal from '@/components/users/UserFormModal.vue'
 import { useUser } from '@/composables/user/useUser'
 
 const {
@@ -40,6 +43,12 @@ const formatDate = (date: string): string => {
     year: 'numeric',
   }).format(parsedDate)
 }
+const columns: TableColumn[] = [
+  { key: 'user', label: 'User' },
+  { key: 'status', label: 'Account status' },
+  { key: 'created', label: 'Created' },
+  { key: 'actions', label: 'Actions', align: 'end' },
+]
 </script>
 
 <template>
@@ -48,9 +57,9 @@ const formatDate = (date: string): string => {
 
     <AlertBanner v-if="apiError && !modal">{{ apiError }}</AlertBanner>
 
-    <section class="users-view__section">
-      <div class="users-view__stack">
-        <div class="users-view__field">
+    <section class="users-view__panel">
+      <div class="users-view__toolbar">
+        <div class="users-view__search">
           <Search class="users-view__icon" :size="18" />
 
           <input
@@ -64,95 +73,73 @@ const formatDate = (date: string): string => {
       </div>
 
       <div class="users-view__scroll">
-        <table class="users-view__table">
-          <thead class="users-view__head">
-            <tr>
-              <th class="users-view__head-cell">User</th>
-              <th class="users-view__head-cell-2">Account status</th>
-              <th class="users-view__head-cell-3">Created</th>
-              <th class="users-view__head-cell-4">Actions</th>
-            </tr>
-          </thead>
+        <BaseTable :columns="columns" :rows="pageUsers" row-testid="user-row">
+          <template #user="{ row: u }">
+            <div class="users-view__identity">
+              <span class="users-view__avatar" :class="`users-view__tone--${u.avatarTone}`">
+                {{ u.initials }}
+              </span>
 
-          <tbody class="users-view__body">
-            <tr v-if="loading">
-              <td colspan="4" class="users-view__message">Loading users...</td>
-            </tr>
-
-            <tr v-else-if="apiError && users.length === 0">
-              <td colspan="4" class="users-view__message users-view__message--error">
-                Unable to load users.
-              </td>
-            </tr>
-
-            <tr v-else-if="visible.length === 0">
-              <td colspan="4" class="users-view__message">No users found.</td>
-            </tr>
-
-            <tr v-for="u in pageUsers" :key="u.id" class="users-view__row" data-testid="user-row">
-              <td class="users-view__cell">
-                <div class="users-view__row-2">
-                  <span class="users-view__icon-box" :class="`users-view__tone--${u.avatarTone}`">
-                    {{ u.initials }}
-                  </span>
-
-                  <div>
-                    <div class="users-view__text">
-                      {{ u.name }}
-                    </div>
-
-                    <div class="users-view__hint">
-                      {{ u.email }}
-                    </div>
-                  </div>
+              <div>
+                <div class="users-view__name">
+                  {{ u.name }}
                 </div>
-              </td>
 
-              <td class="users-view__cell-2">
-                <div class="users-view__row-3">
-                  <span class="users-view__card">
-                    {{ u.isDisabled ? 'Disabled' : 'Active' }}
-                  </span>
+                <div class="users-view__email">
+                  {{ u.email }}
                 </div>
-              </td>
+              </div>
+            </div>
+          </template>
+          <template #status="{ row: u }">
+            <div class="users-view__status-group">
+              <span class="users-view__status">
+                {{ u.isDisabled ? 'Disabled' : 'Active' }}
+              </span>
+            </div>
+          </template>
+          <template #created="{ row: u }">
+            {{ formatDate(u.createdAt) }}
+          </template>
+          <template #actions="{ row: u }">
+            <div class="table-actions">
+              <button
+                type="button"
+                title="Edit"
+                :aria-label="`Edit ${u.name}`"
+                class="table-action"
+                @click="openEdit(u)"
+              >
+                <Pencil :size="17" />
+              </button>
 
-              <td class="users-view__cell-3">
-                {{ formatDate(u.createdAt) }}
-              </td>
-
-              <td class="users-view__cell-4">
-                <div class="users-view__row-4">
-                  <button
-                    type="button"
-                    title="Edit"
-                    :aria-label="`Edit ${u.name}`"
-                    class="users-view__icon-button"
-                    @click="openEdit(u)"
-                  >
-                    <Pencil :size="17" />
-                  </button>
-
-                  <button
-                    type="button"
-                    title="Delete"
-                    :aria-label="`Delete ${u.name}`"
-                    class="users-view__icon-button-2"
-                    @click="askDelete(u)"
-                  >
-                    <Trash2 :size="17" />
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              <button
+                type="button"
+                title="Delete"
+                :aria-label="`Delete ${u.name}`"
+                class="table-action table-action--danger"
+                @click="askDelete(u)"
+              >
+                <Trash2 :size="17" />
+              </button>
+            </div>
+          </template>
+          <template #empty>
+            <div v-if="loading" class="users-view__message">Loading users...</div>
+            <div
+              v-else-if="apiError && users.length === 0"
+              class="users-view__message users-view__message--error"
+            >
+              Unable to load users.
+            </div>
+            <div v-else-if="visible.length === 0" class="users-view__message">
+              No users found.
+            </div></template
+          >
+        </BaseTable>
       </div>
 
-      <TablePagination
-        v-model:page="page"
-        :count="paginationCount"
-        :page-count="pageCount"
-      />
+      <TablePagination v-model:page="page" :count="paginationCount" :page-count="pageCount" />
     </section>
   </div>
 
@@ -180,8 +167,6 @@ const formatDate = (date: string): string => {
 
     This action will permanently remove access for
     <strong class="users-view__strong"> {{ toDelete?.name }} </strong>. This cannot be undone.
-    <br v-if="apiError" />
-    <span v-if="apiError" class="users-view__modal-error" role="alert">{{ apiError }}</span>
   </ConfirmModal>
 </template>
 

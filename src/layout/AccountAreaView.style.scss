@@ -10,9 +10,9 @@
   max-width: 100%;
   gap: 4px;
   padding: 4px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 10px;
-  background: #f3f4f6;
+  background: var(--color-gray-100);
 }
 
 .connector-area-view__tab {
@@ -22,21 +22,24 @@
   justify-content: center;
   padding: 0 16px;
   border-radius: 7px;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .connector-area-view__tab:hover {
-  color: #111827;
+  color: var(--color-secondary);
 }
 
 .connector-area-view__tab--active {
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 1px 3px rgb(17 24 39 / 12%);
-  color: #111827;
+  color: var(--color-secondary);
 }
 
 .connector-area-view__tab:focus-visible {

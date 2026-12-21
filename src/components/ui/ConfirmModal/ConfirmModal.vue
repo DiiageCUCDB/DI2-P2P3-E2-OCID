@@ -1,31 +1,37 @@
 <script setup lang="ts">
+import type { ButtonVariant } from '@/types/button'
+import BaseButton from '../BaseButton/BaseButton.vue'
 import BaseModal from '../BaseModal/BaseModal.vue'
 
-withDefaults(defineProps<{ title: string; confirmLabel: string; confirmDisabled?: boolean }>(), {
-  confirmDisabled: false,
-})
+withDefaults(
+  defineProps<{
+    title: string
+    confirmLabel: string
+    confirmDisabled?: boolean
+    confirmVariant?: ButtonVariant
+  }>(),
+  {
+    confirmDisabled: false,
+    confirmVariant: 'danger',
+  },
+)
 defineEmits<{ confirm: []; cancel: [] }>()
 </script>
 
 <template>
   <BaseModal :title="title" @close="$emit('cancel')">
-    <div class="confirm-modal__box">
-      <div class="confirm-modal__row">
-        <span class="confirm-modal__icon-box">
+    <div class="confirm-modal__body">
+      <div class="confirm-modal__message">
+        <span class="confirm-modal__icon">
           <slot name="icon" />
         </span>
-        <p class="confirm-modal__text"><slot /></p>
+        <p class="confirm-modal__message-text"><slot /></p>
       </div>
-      <div class="confirm-modal__row-2">
-        <button type="button" class="confirm-modal__button" @click="$emit('cancel')">Cancel</button>
-        <button
-          type="button"
-          class="confirm-modal__button-2"
-          :disabled="confirmDisabled"
-          @click="$emit('confirm')"
-        >
+      <div class="confirm-modal__footer">
+        <BaseButton variant="secondary" @click="$emit('cancel')">Cancel</BaseButton>
+        <BaseButton :variant="confirmVariant" :disabled="confirmDisabled" @click="$emit('confirm')">
           {{ confirmLabel }}
-        </button>
+        </BaseButton>
       </div>
     </div>
   </BaseModal>

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { AlertTriangle, ArrowLeft, Eye, EyeOff, KeyRound, Info, Loader2 } from '@lucide/vue'
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
+import AlertBanner from '@/components/ui/AlertBanner/AlertBanner.vue'
+import { ArrowLeft, Eye, EyeOff, KeyRound, Loader2 } from '@lucide/vue'
 import { onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { AccountChip, AuthShell } from '@/components/ui'
@@ -38,15 +41,15 @@ onMounted(() => {
       v-if="s.step.value === 'password'"
       type="button"
       aria-label="Back"
-      class="sign-in-view__button"
+      class="auth-form__button"
       @click="s.back"
     >
       <ArrowLeft :size="16" /> Back
     </button>
-    <h1 class="sign-in-view__title">
+    <h1 class="auth-form__title">
       {{ s.step.value === 'identifier' ? 'Sign in' : 'Enter your password' }}
     </h1>
-    <p class="sign-in-view__text">
+    <p class="auth-form__text">
       {{
         s.step.value === 'identifier'
           ? `to continue to ${OIDC_CLIENT_NAME}`
@@ -54,17 +57,13 @@ onMounted(() => {
       }}
     </p>
 
-    <div v-if="s.notice.value && !s.error.value" role="alert" class="sign-in-view__row">
-      <Info class="sign-in-view__icon" :size="17" />
-      <span>{{ s.notice.value }}</span>
-    </div>
-    <div v-if="s.error.value" role="alert" class="sign-in-view__row-2">
-      <AlertTriangle class="sign-in-view__icon-2" :size="17" />
-      <span>{{ s.error.value }}</span>
-    </div>
+    <AlertBanner v-if="s.notice.value && !s.error.value" variant="info" class="auth-form__alert">{{
+      s.notice.value
+    }}</AlertBanner>
+    <AlertBanner v-if="s.error.value" class="auth-form__alert">{{ s.error.value }}</AlertBanner>
 
     <template v-if="s.step.value === 'identifier'">
-      <form class="sign-in-view__form" novalidate @submit.prevent="s.next">
+      <form class="auth-form__form" novalidate @submit.prevent="s.next">
         <input
           v-model="s.email.value"
           type="email"
@@ -72,18 +71,18 @@ onMounted(() => {
           aria-label="Email address"
           autocomplete="username"
           autofocus
-          class="sign-in-view__input"
+          class="auth-form__input"
         />
-        <button class="sign-in-view__button-2">Next</button>
+        <BaseButton type="submit" class="auth-form__action">Next</BaseButton>
       </form>
 
       <div v-if="s.providers.value.length || s.passkeySupported" class="sign-in-view__hint">
-        <span class="sign-in-view__text-2" />
+        <span class="sign-in-view__divider-label" />
         or
-        <span class="sign-in-view__text-3" />
+        <span class="sign-in-view__divider-line" />
       </div>
 
-      <div class="sign-in-view__box">
+      <div class="auth-form__box">
         <button
           v-if="s.passkeySupported"
           type="button"
@@ -91,7 +90,7 @@ onMounted(() => {
           :disabled="s.passkeyLoading.value"
           @click="s.passkey"
         >
-          <Loader2 v-if="s.passkeyLoading.value" :size="18" class="sign-in-view__spinner-2" />
+          <Loader2 v-if="s.passkeyLoading.value" :size="18" class="auth-form__passkey-spinner" />
           <KeyRound v-else :size="18" aria-hidden="true" />
           {{ s.passkeyLoading.value ? 'Waiting for your passkey...' : 'Sign in with a passkey' }}
         </button>
@@ -110,9 +109,9 @@ onMounted(() => {
       </div>
     </template>
 
-    <form v-else class="sign-in-view__form-2" @submit.prevent="s.submit">
+    <form v-else class="sign-in-view__password-form" @submit.prevent="s.submit">
       <AccountChip :email="s.email.value" />
-      <div class="sign-in-view__field">
+      <div class="sign-in-view__password-field">
         <input
           v-model="s.password.value"
           :type="s.showPassword.value ? 'text' : 'password'"
@@ -120,26 +119,26 @@ onMounted(() => {
           aria-label="Password"
           autocomplete="current-password"
           autofocus
-          class="sign-in-view__input-2"
+          class="auth-form__input auth-form__input--with-icon"
         />
-        <button
-          type="button"
-          :aria-label="s.showPassword.value ? 'Hide password' : 'Show password'"
-          class="sign-in-view__button-3"
+        <BaseIconButton
+          class="sign-in-view__reveal"
+          :label="s.showPassword.value ? 'Hide password' : 'Show password'"
           @click="s.toggleShowPassword"
         >
           <EyeOff v-if="s.showPassword.value" :size="17" />
           <Eye v-else :size="17" />
-        </button>
+        </BaseIconButton>
       </div>
-      <button :disabled="s.loading.value" class="sign-in-view__button-4">
+      <BaseButton :disabled="s.loading.value" type="submit" class="auth-form__action">
         <template v-if="s.loading.value">
-          <Loader2 :size="18" class="sign-in-view__spinner-2" /> Signing in...
+          <Loader2 :size="18" class="auth-form__passkey-spinner" /> Signing in...
         </template>
         <template v-else>Sign in</template>
-      </button>
+      </BaseButton>
     </form>
   </AuthShell>
 </template>
 
+<style scoped lang="scss" src="@/styles/auth.scss"></style>
 <style scoped lang="scss" src="./SignInView.style.scss"></style>

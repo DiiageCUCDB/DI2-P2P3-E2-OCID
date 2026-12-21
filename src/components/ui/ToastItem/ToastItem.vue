@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseIconButton from '@/components/ui/BaseIconButton/BaseIconButton.vue'
 import { AlertTriangle, Check, Info, X } from '@lucide/vue'
 import { onBeforeUnmount, onMounted } from 'vue'
 import type { ToastMessage } from '@/types'
@@ -37,15 +38,14 @@ onBeforeUnmount(() => window.clearTimeout(timer))
     <span class="toast-item__icon" :class="variants[toast.variant].iconClassName">
       <component :is="variants[toast.variant].icon" :size="18" />
     </span>
-    <p class="toast-item__text">{{ toast.message }}</p>
-    <button
-      type="button"
-      aria-label="Dismiss notification"
+    <p class="toast-item__message">{{ toast.message }}</p>
+    <BaseIconButton
+      label="Dismiss notification"
       class="toast-item__icon-button"
       @click="$emit('dismiss', toast.id)"
     >
       <X :size="18" />
-    </button>
+    </BaseIconButton>
   </div>
 </template>
 

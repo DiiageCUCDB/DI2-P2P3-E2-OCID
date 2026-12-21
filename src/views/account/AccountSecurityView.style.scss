@@ -17,21 +17,21 @@
 .external-connections-view__account-card {
   min-width: 0;
   padding: 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
 }
 
 .external-connections-view__section-title {
   margin: 0;
-  color: #111827;
+  color: var(--color-secondary);
   font-size: 16px;
   font-weight: 600;
 }
 
 .external-connections-view__account-email {
   margin: 8px 0 0;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 13px;
 }
 
@@ -48,13 +48,13 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #374151;
+  color: var(--color-text-gray-strong);
   font-size: 14px;
 }
 
 .external-connections-view__account-empty {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
@@ -70,9 +70,9 @@
   flex-direction: column;
   gap: 24px;
   padding: 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
 }
 
 .external-connections-view__card-header {
@@ -88,8 +88,8 @@
   flex: 0 0 42px;
   place-items: center;
   border-radius: 12px;
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-gray-100);
+  color: var(--color-text-gray-strong);
   font-size: 19px;
   font-weight: 700;
 }
@@ -101,7 +101,7 @@
 
 .external-connections-view__provider-name {
   margin: 0;
-  color: #111827;
+  color: var(--color-secondary);
   font-size: 16px;
   font-weight: 600;
 }
@@ -109,7 +109,7 @@
 .external-connections-view__provider-state {
   overflow: hidden;
   margin: 4px 0 0;
-  color: #6b7280;
+  color: var(--color-text-gray);
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -124,40 +124,15 @@
   font-weight: 600;
 }
 
-.external-connections-view__connect {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background: #fff;
-  color: #111827;
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.external-connections-view__connect:hover:not(:disabled) {
-  border-color: #9ca3af;
-  background: #f9fafb;
-}
-
 .external-connections-view__connect--danger {
-  border-color: #fecaca;
-  background: #fef2f2;
-  color: #b91c1c;
+  border-color: var(--color-error-border);
+  background: var(--color-error-soft);
+  color: var(--color-error-dark);
 }
 
 .external-connections-view__connect--danger:hover:not(:disabled) {
   border-color: #fca5a5;
   background: #fee2e2;
-}
-
-.external-connections-view__connect:disabled {
-  color: #6b7280;
-  cursor: not-allowed;
 }
 
 .external-connections-view__loading,
@@ -167,7 +142,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #6b7280;
+  color: var(--color-text-gray);
 }
 
 .external-connections-view__spinner {
@@ -183,28 +158,18 @@
 
 .external-connections-view__notice--success {
   border-color: #86efac;
-  background: #f0fdf4;
+  background: var(--color-success-soft-green);
   color: #166534;
 }
 
 .external-connections-view__notice--error {
   border-color: #fca5a5;
-  background: #fef2f2;
+  background: var(--color-error-soft);
   color: #991b1b;
 }
 
-.external-connections-view__retry {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-}
-
 @keyframes external-connections-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -10,13 +10,13 @@
   padding-block: 1rem;
 }
 
-.table-pagination__hint {
+.table-pagination__count {
   font-size: var(--font-size-small);
   line-height: 1.3333;
   color: var(--color-text-subtle);
 }
 
-.table-pagination__row {
+.table-pagination__pages {
   display: flex;
   align-items: center;
   gap: 0.25rem;

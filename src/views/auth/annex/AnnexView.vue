@@ -15,18 +15,19 @@ const page = computed(() => ANNEX_CONTENT[props.kind])
 
 <template>
   <AuthShell wide>
-    <button type="button" class="annex-view__button" @click="closeAnnex">
+    <button type="button" class="auth-form__button" @click="closeAnnex">
       <ArrowLeft :size="16" /> Back
     </button>
-    <h1 class="annex-view__title">{{ page.title }}</h1>
-    <p class="annex-view__text">{{ page.updated }}</p>
-    <div class="annex-view__box">
+    <h1 class="auth-form__title">{{ page.title }}</h1>
+    <p class="annex-view__updated-at">{{ page.updated }}</p>
+    <div class="annex-view__sections">
       <section v-for="section in page.sections" :key="section.heading">
-        <h2 class="annex-view__title-2">{{ section.heading }}</h2>
-        <p class="annex-view__text-2">{{ section.body }}</p>
+        <h2 class="annex-view__section-title">{{ section.heading }}</h2>
+        <p class="annex-view__section-body">{{ section.body }}</p>
       </section>
     </div>
   </AuthShell>
 </template>
 
+<style scoped lang="scss" src="@/styles/auth.scss"></style>
 <style scoped lang="scss" src="./AnnexView.style.scss"></style>

@@ -18,8 +18,19 @@
   flex-shrink: 0;
 }
 
-.alert-banner__text {
+.alert-banner__message {
   min-width: 0;
   flex: 1;
   overflow-wrap: anywhere;
+}
+
+.alert-banner--info {
+  border-color: var(--color-blue-200);
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-800);
+
+  :deep(*),
+  .alert-banner__icon {
+    color: inherit;
+  }
 }

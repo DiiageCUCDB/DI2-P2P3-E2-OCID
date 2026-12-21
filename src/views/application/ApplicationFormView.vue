@@ -1,16 +1,11 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { Info, LoaderCircle } from '@lucide/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import {
-  AlertBanner,
-  BackLink,
-  ClientSecretModal,
-  FormField,
-  LoadingState,
-  PageIntro,
-  ScopePicker,
-} from '@/components/ui'
+import { AlertBanner, BackLink, FormField, LoadingState, PageIntro } from '@/components/ui'
+import ClientSecretModal from '@/components/client/ClientSecretModal.vue'
+import ScopePicker from '@/components/scopes/ScopePicker/ScopePicker.vue'
 import { useApplicationForm } from '@/composables/application/useApplicationForm'
 import { APPLICATION_NAME_MAX, APPLICATION_REDIRECT_URIS_MAX } from '@/lib/data/constants'
 import { APPLICATION_ROUTES } from '@/types/routes'
@@ -60,15 +55,15 @@ const backTo = computed(() =>
     data-testid="not-found"
   >
     <p class="application-form__empty-text">Application not found. It may have been deleted.</p>
-    <RouterLink :to="APPLICATION_ROUTES.list" class="application-form__button">
+    <BaseButton variant="secondary" :to="APPLICATION_ROUTES.list">
       Back to applications
-    </RouterLink>
+    </BaseButton>
   </section>
 
   <AlertBanner v-else-if="loadError">
     {{ loadError }}
     <template #action>
-      <button type="button" class="application-form__retry" @click="reload">Try again</button>
+      <BaseButton variant="secondary" @click="reload">Try again</BaseButton>
     </template>
   </AlertBanner>
 
@@ -190,16 +185,11 @@ const backTo = computed(() =>
     </p>
 
     <div class="application-form__footer">
-      <RouterLink :to="backTo" class="application-form__button">Cancel</RouterLink>
-      <button
-        type="submit"
-        class="application-form__button application-form__button--primary"
-        :disabled="submitting"
-        data-testid="submit"
-      >
+      <BaseButton variant="secondary" :to="backTo">Cancel</BaseButton>
+      <BaseButton variant="primary" type="submit" :disabled="submitting" data-testid="submit">
         <LoaderCircle v-if="submitting" :size="16" class="application-form__spinner" />
         {{ isEdit ? 'Save changes' : 'Create application' }}
-      </button>
+      </BaseButton>
     </div>
   </form>
 

@@ -70,7 +70,7 @@ export function asAdministrator(actions: () => void) {
 }
 
 export function openPage(name: 'Users' | 'Roles' | 'Applications' | 'Logs') {
-  cy.get('nav[aria-label="Main navigation"]').contains('button', name).click()
+  cy.get('nav[aria-label="Main navigation"]').contains('a', name).click()
 }
 
 export function search(query: string, field = 'Search') {
@@ -102,7 +102,10 @@ export function confirm(button: string) {
 }
 
 export const roleBox = (role: string) =>
-  cy.get('[data-testid="role-picker"]').contains('label', capitalize(role)).find('input[type="checkbox"]')
+  cy
+    .get('[data-testid="role-picker"]')
+    .contains('label', capitalize(role))
+    .find('input[type="checkbox"]')
 
 export function openRoleDialog(person: Person) {
   openPage('Users')

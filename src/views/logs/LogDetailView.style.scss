@@ -24,15 +24,6 @@
   background-color: var(--color-white);
 }
 
-.log-detail__feedback {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 1.5rem;
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-}
-
 .log-detail__feedback--error {
   color: var(--color-error-deep);
 }
@@ -88,4 +79,8 @@
   color: var(--color-text-primary);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
+}
+
+.log-detail__alert {
+  margin-bottom: 1rem;
 }

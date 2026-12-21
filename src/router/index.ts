@@ -75,7 +75,7 @@ const router = createRouter({
     // Signed-in area: one sidebar + header shared by every page below, which keep their own URL.
     {
       path: '/',
-      component: () => import('@/layout/AdminLayoutView.vue'),
+      component: () => import('@/layout/AdminView.vue'),
       children: [
         { path: '', redirect: ROUTES.signin },
         {

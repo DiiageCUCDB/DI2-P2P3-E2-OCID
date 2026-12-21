@@ -1,8 +1,16 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/BaseButton/BaseButton.vue'
 import { Pencil, Trash2 } from '@lucide/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { AlertBanner, BackLink, ConfirmModal, LoadingState, PageIntro, TablePagination } from '@/components/ui'
+import {
+  AlertBanner,
+  BackLink,
+  ConfirmModal,
+  LoadingState,
+  PageIntro,
+  TablePagination,
+} from '@/components/ui'
 import { useRole } from '@/composables/role/useRole'
 import { describeScope } from '@/lib/data/scopes'
 import { ROLE_ROUTES } from '@/types/routes'
@@ -51,13 +59,13 @@ const {
   >
     <h1 class="role-detail__empty-title">Role not found</h1>
     <p class="role-detail__empty-text">It may have been deleted.</p>
-    <RouterLink :to="ROLE_ROUTES.list" class="role-detail__button">Back to roles</RouterLink>
+    <BaseButton variant="secondary" :to="ROLE_ROUTES.list">Back to roles</BaseButton>
   </section>
 
   <AlertBanner v-else-if="error">
     {{ error }}
     <template #action>
-      <button type="button" class="role-detail__retry" @click="reload">Try again</button>
+      <BaseButton variant="secondary" @click="reload">Try again</BaseButton>
     </template>
   </AlertBanner>
 
@@ -65,21 +73,12 @@ const {
     <PageIntro page="roles" :title="role.name" :description="role.description ?? 'No description'">
       <template #action>
         <div class="role-detail__actions">
-          <RouterLink
-            :to="ROLE_ROUTES.edit(role.id)"
-            class="role-detail__button"
-            data-testid="edit"
-          >
+          <BaseButton variant="secondary" :to="ROLE_ROUTES.edit(role.id)" data-testid="edit">
             <Pencil :size="16" /> Edit
-          </RouterLink>
-          <button
-            type="button"
-            class="role-detail__button role-detail__button--danger"
-            data-testid="delete"
-            @click="askDelete"
-          >
+          </BaseButton>
+          <BaseButton variant="danger-outline" data-testid="delete" @click="askDelete">
             <Trash2 :size="16" /> Delete
-          </button>
+          </BaseButton>
         </div>
       </template>
     </PageIntro>
@@ -117,18 +116,17 @@ const {
             type="search"
             placeholder="Search by email"
           />
-          <button
-            type="button"
-            class="role-detail__retry"
-            :disabled="roleUsersLoading"
-            @click="loadRoleUsers"
-          >
+          <BaseButton variant="secondary" :disabled="roleUsersLoading" @click="loadRoleUsers">
             {{ roleUsersLoading ? 'Loading…' : 'Refresh users' }}
-          </button>
+          </BaseButton>
         </div>
 
         <p v-if="roleUsersLoading" class="role-detail__users-message">Loading users…</p>
-        <p v-else-if="roleUsersError" class="role-detail__users-message role-detail__users-message--error" role="alert">
+        <p
+          v-else-if="roleUsersError"
+          class="role-detail__users-message role-detail__users-message--error"
+          role="alert"
+        >
           {{ roleUsersError }}
         </p>
         <p v-else-if="filteredRoleUsers.length === 0" class="role-detail__users-message">
@@ -140,28 +138,38 @@ const {
               <span class="role-detail__user-email">{{ user.email }}</span>
               <span v-if="user.isDisabled" class="role-detail__user-disabled">Disabled</span>
               <span v-if="assignmentActions[user.id]" class="role-detail__user-action">
-                {{ assignmentActions[user.id] === 'added' ? 'Added this session' : 'Removed this session' }}
+                {{
+                  assignmentActions[user.id] === 'added'
+                    ? 'Added this session'
+                    : 'Removed this session'
+                }}
               </span>
             </div>
             <div class="role-detail__user-actions">
-              <button
+              <BaseButton
+                variant="danger-outline"
                 v-if="isUserAssigned(user.id)"
-                type="button"
-                class="role-detail__member-button role-detail__member-button--remove"
                 :disabled="updatingUserId !== null"
                 @click="removeUser(user)"
               >
-                {{ updatingUserId === user.id && assignmentActions[user.id] !== 'removed' ? 'Removing…' : 'Remove' }}
-              </button>
-              <button
+                {{
+                  updatingUserId === user.id && assignmentActions[user.id] !== 'removed'
+                    ? 'Removing…'
+                    : 'Remove'
+                }}
+              </BaseButton>
+              <BaseButton
+                variant="secondary"
                 v-else-if="!user.isDisabled"
-                type="button"
-                class="role-detail__member-button"
                 :disabled="updatingUserId !== null"
                 @click="addUser(user)"
               >
-                {{ updatingUserId === user.id && assignmentActions[user.id] !== 'added' ? 'Adding…' : 'Add' }}
-              </button>
+                {{
+                  updatingUserId === user.id && assignmentActions[user.id] !== 'added'
+                    ? 'Adding…'
+                    : 'Add'
+                }}
+              </BaseButton>
             </div>
           </li>
         </ul>
