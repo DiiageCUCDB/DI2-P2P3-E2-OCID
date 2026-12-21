@@ -55,7 +55,7 @@ const emit = defineEmits<{
       </div>
 
       <div class="user-modal__scopes-field">
-        <label class="user-modal__label">Direct scopes</label>
+        <span id="user-modal-scopes-label" class="user-modal__label">Direct scopes</span>
         <ScopePicker
           v-model="form.scopes"
           :disabled="saving"
